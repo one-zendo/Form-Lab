@@ -419,3 +419,6 @@ Build 123 physical screenshots confirm FP/FL1/FL2 Safari headline alignment and 
 
 ## Build 125 — Revert scaled detection; fixed-scale review
 At user request revert Build 124 detection and diagnostic changes to Build 123, preserving all orientation labels and hardware/layout references. Request initial/minimum/maximum scale 1 and user-scalable=no through viewport meta. Browser may override restrictions; no guaranteed zoom lock or root-cause fix. Retest UP and UL on physical Duo. No data changes. Production accessibility review pending.
+
+## Build 130 — Studio Glass navigation
+Three destinations, empty Workouts page with shared headline, expanded horizontal bar and compact right rail, shared SVG highlight, pointer tracking and reduced-motion support. Physical acceptance pending.

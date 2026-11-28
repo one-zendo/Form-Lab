@@ -161,17 +161,7 @@ One shared header serves Home, Profile, Username, Diagnostics and future pages. 
 
 ### Global navigation
 
-One persistent navigation component, shared across all Duo orientations and environments. Current destinations are Home (house icon) and Profile (user-round icon); Profile remains selected for Username and Diagnostics. Use icon-only native buttons with explicit accessible labels, decorative nonfocusable SVG icons and exactly one aria-current=page destination. Destination changes are immediate, with existing Quick/Standard semantic selection fill crossfade, press, focus and reduced-motion behavior. No separate navigation palette, moving highlight or new page choreography. Retain card R24 container and standard R16 button surfaces, shared 48 px minimum visible height, 44 px minimum target and shared horizontal padding; do not override minimum target for the rail.
-
-| Profile | Native | Safari |
-| --- | --- | --- |
-| FP | Right rail | Bottom |
-| FL1 | Right rail | Right rail |
-| FL2 | Right rail | Right rail |
-| UP | Bottom | Bottom |
-| UL | Bottom | Bottom |
-
-Placement continues to use the existing layout.js profile mapping and existing CSS offsets, rail width and container spacing unchanged. These physical offsets remain provisional pending screen-layout calibration. Icons use their existing 24-unit Lucide-style coordinate system with a provisional 24 CSS px display box (fits existing 56 px rail interior minus shared horizontal padding); no new approved global icon size. Icon dimensions and optical alignment remain open for actual-screen review. Navigation and hardware geometry remain independent. Browser/device acceptance pending.
+Build 130 approved Studio Glass navigation: Home, Workouts, Profile, icon-only accessible buttons and exactly one aria-current page. Workouts contains only the shared headline. Profile remains selected for its subpages. One shared R24 card container and R16 moving button surface, using the global SVG renderer. Standard 48 px controls, 44 px minimum targets, 8 px associated padding and gap, existing provisional 24 px icons. Horizontal bar aligns to content margins; compact 64 px right rail reserves its width plus 8 px clearance. Preserve the ten existing orientation/environment placement profiles and bottom/top/right offsets. Horizontal in FP Safari, UP and UL; vertical in FP Native and FL1/FL2 in both environments. Selection tracks the pointer along the navigation axis, commits nearest destination on release, cancels on interruption or orientation changes. At rest use Studio selection fill; interaction permits temporary 5% lift and translucent SVG paint with subtle shadow, exclusive to navigation. Settle using global Standard motion, reduced motion disables scale and transitions. Native Liquid Glass is not available on the web; this is a web approximation. Physical calibration and browser acceptance pending.
 
 ## 02 · Appearance
 
