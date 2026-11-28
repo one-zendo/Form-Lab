@@ -491,3 +491,6 @@ Approved routine cards, emoji-free presentation and shared curated primary-muscl
 
 ## Build 153
 Moved Add routine to Workouts headline; removed redundant section label. No hardware or data changes. CI and physical acceptance pending.
+
+## Build 154
+Fix routine Start surface being resized to icon dimensions; use shared icon factory for dynamic icons. Actions remain disabled. Browser acceptance pending.
