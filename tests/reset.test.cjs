@@ -1,4 +1,4 @@
-const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset exposes Progress, empty Workouts and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Progress','Workouts','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="139"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,139);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset exposes Progress, empty Workouts and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Progress','Workouts','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="140"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,140);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
  test('approved global tokens have one CSS owner and curve consumes them',()=>{const js=fs.readFileSync('src/corners.js','utf8');const values={'card-radius':'24px','button-radius':'16px','curve-ratio':'.38','curve-multiplier':'1.25','outline-width':'1px','compact':'36px','standard':'48px','large':'56px','input':'54px','target':'44px','card-padding':'16px','inset':'calc(var(--card-padding) + var(--outline-width))'};const root=css.match(/^:root\{([^}]+)\}/)[1];for(const [key,value] of Object.entries(values)){const pattern=new RegExp('--'+key+':([^;}]*)','g');const entries=[...css.matchAll(pattern)];assert.equal(entries.length,1,key+' must have one declaration');assert.equal(entries[0][1],value,key);assert.ok(root.includes('--'+key+':'+value),key+' must be global');}for(const key of ['card-radius','button-radius','curve-ratio','curve-multiplier','outline-width'])assert.ok(js.includes("'--"+key+"'"),key+' consumed by renderer');assert.doesNotMatch(js,/\b1\.25\b|=\.38\b/);const {curve}=require('../src/corners.js');const number=key=>parseFloat(values[key]);const args=[100,100,number('card-radius'),number('outline-width')/2,number('curve-ratio'),number('curve-multiplier')];const path=curve(...args);assert.match(path,/^M 29.875 0.5/);assert.notEqual(curve(...args.slice(0,5),1),path);assert.notEqual(curve(...args.slice(0,4),.5,args[5]),path);assert.equal(curve(...args.slice(0,5)),'');assert.equal((css.match(/padding:var\(--inset\)/g)||[]).length,1);});
 
 test('surface families share explicit geometry and fractional dimensions',()=>{
@@ -112,7 +112,7 @@ test('active surfaces and page scope remain explicit',()=>{
 });
 
 test('approved typography roles have one relative token owner and no local numeric font sizes',()=>{
- const expected=[["display-metric",36,600,44],["display-headline",30,600,36],["large-title",24,600,30],["page-headline",22,500,28],["card-title",20,600,26],["body",19,400,27],["button",19,500,24],["secondary",16,400,22],["caption",14,400,20],["micro",11,400,16]];
+ const expected=[["display-metric",36,600,44],["display-headline",30,600,36],["large-title",24,600,30],["page-headline",20,500,26],["card-title",20,600,26],["body",19,400,27],["button",19,500,24],["secondary",16,400,22],["caption",14,400,20],["micro",11,400,16]];
  const root=css.match(/^:root\{([^}]+)\}/)[1];
  for(const [role,size,weight,line] of expected){
  const re=new RegExp('--type-'+role+':([^;}]*)','g');const matches=[...css.matchAll(re)];assert.equal(matches.length,1,role);assert.ok(root.includes(matches[0][0]));
@@ -157,7 +157,7 @@ test('interaction token ownership and layered rendering',()=>{
  assert.match(css,/stroke-width:calc\(var\(--outline-width\) \+ 2 \* \(var\(--focus-gap\) \+ var\(--focus-width\)\)\)/);
  const js=fs.readFileSync('src/corners.js','utf8');assert.match(js,/appendInteractionLayers/);assert.match(js,/maskUnits:'userSpaceOnUse'/);assert.match(js,/querySelectorAll\('path'\)/);
  const interaction=fs.readFileSync('src/interactions.js','utf8');assert.match(interaction,/aria-busy/);assert.match(interaction,/aria-disabled/);assert.match(interaction,/active\.has\(button\)/);assert.match(interaction,/addEventListener\('submit'/);assert.match(interaction,/role','status'/);
- assert.match(html,/src\/interactions\.js\?v=139/);assert.deepEqual([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m=>m[1]),['form-loading-spin']);
+ assert.match(html,/src\/interactions\.js\?v=140/);assert.deepEqual([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m=>m[1]),['form-loading-spin']);
  const {blocked}=require('../src/interactions.js');assert.equal(blocked(null),false);assert.equal(blocked({closest:s=>s.includes('[aria-busy=true]')?{}:null}),true);assert.equal(blocked({closest:()=>null}),false);
 });
 test('Studio pressed text and focus contrast including destructive exception',()=>{
@@ -189,7 +189,7 @@ test('approved global motion roles and reduced-motion overrides',()=>{
  assert.doesNotMatch(css,/transition:\s*all/);
  const m=require('../src/motion.js');assert.equal(m.milliseconds('240ms'),240);assert.equal(m.milliseconds('1s'),1000);assert.equal(m.milliseconds('0ms'),0);assert.equal(m.milliseconds('invalid'),0);
  const js=fs.readFileSync('src/motion.js','utf8');assert.match(js,/panel\.inert=!open/);assert.match(js,/panel\.contains\(document\.activeElement\)\)controller\.focus/);assert.match(js,/getComputedStyle\(highlight\)\.transform/);assert.match(js,/addEventListener\('labgeometry',onGeometry\)/);assert.match(js,/if\(e\.matches\)settle/);assert.doesNotMatch(js,/setTimeout|setInterval/);
- assert.match(html,/src\/motion\.js\?v=139/);
+ assert.match(html,/src\/motion\.js\?v=140/);
 });
 
 test('icon-only navigation inherits shared surfaces and preserves all ten placement profiles',()=>{
@@ -216,9 +216,9 @@ test('icon-only navigation inherits shared surfaces and preserves all ten placem
 test('shared headline structure, alignment and retained ten profile calibrations',()=>{
  const header=html.match(/<header>[\s\S]*?<\/header>/)[0];
  assert.equal((html.match(/<header>/g)||[]).length,1);
- assert.match(header,/<div class="headline-title"><h1><span id="headline">Progress<\/span><span class="headline-build-gap" aria-hidden="true"> <\/span><small class="headline-build" id="headline-build">Build 139 · Unknown<\/small><\/h1><\/div><div id="progress-date">/);
- assert.match(header,/<svg width="24" height="32" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 4V28" stroke="currentColor" stroke-width="3"/);
- assert.match(css,/\.headline-row\{display:grid;grid-template-columns:var\(--inset\) minmax\(0,1fr\) auto;align-items:start;min-height:44px;--headline-axis:max\(22px,\.875rem\);--headline-line:1\.75rem\}/);
+ assert.match(header,/<div class="headline-title"><h1><span id="headline">Progress<\/span><span class="headline-build-gap" aria-hidden="true"> <\/span><small class="headline-build" id="headline-build">Build 140 · Unknown<\/small><\/h1><\/div><div id="progress-date">/);
+ assert.match(header,/<svg width="24" height="32" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 6V26" stroke="currentColor" stroke-width="3"/);
+ assert.match(css,/\.headline-row\{display:grid;grid-template-columns:var\(--inset\) minmax\(0,1fr\) auto;align-items:start;min-height:44px;--headline-axis:max\(22px,\.875rem\);--headline-line:1\.625rem\}/);
  assert.match(css,/\.headline-row>svg\{margin-top:calc\(var\(--headline-axis\) - 16px\);transform:translateX\(calc\(\(3px - 24px\)\/2\)\);overflow:visible\}/);
  assert.match(css,/\.headline-title\{min-width:0;padding-top:calc\(var\(--headline-axis\) - var\(--headline-line\)\/2\)\}/);
  assert.match(css,/\.headline-row h1\{min-width:0;max-width:100%;margin:0;overflow-wrap:anywhere\}/);
@@ -232,7 +232,7 @@ test('shared headline structure, alignment and retained ten profile calibrations
  assert.match(css,/\.headline-build,pre,#performance-chart text,\[data-type=micro\]\{font:var\(--type-micro\)\}/);
  const H=require('../src/hardware.js'),L=require('../src/layout.js');
  for(const [id,angle,full,safari,offset,native,saf] of [
- ['FP',0,[466,678],[382,678],[0,0],[true,16,8],[false,16,26]],
+ ['FP',0,[466,678],[382,678],[0,0],[true,16,8],[false,16,5]],
  ['FL1',90,[678,466],[594,466],[84,0],[true,8,76],[true,8,26]],
  ['FL2',270,[678,466],[594,466],[0,0],[true,8,8],[true,8,26]],
  ['UP',0,[669,951],[669,869],[0,82],[false,8,8],[false,8,8]],
@@ -266,9 +266,9 @@ test('shared review metadata follows existing detector across all ten configurat
  const H=require('../src/hardware.js');
  for(const [id,ref] of Object.entries(H.refs))for(const [env,size] of [['Native',ref.full],['Safari',ref.safari]]){
  const angle=id==='FL1'?90:id==='FL2'?270:0;
- assert.equal(H.reviewLabel(139,H.detect(...size,angle)),'Build 139 · '+id+' '+env);
+ assert.equal(H.reviewLabel(140,H.detect(...size,angle)),'Build 140 · '+id+' '+env);
  }
- for(const h of [null,undefined,H.detect(1,1,0),{id:'FP',env:'Unknown'},{id:'Unknown',env:'Safari'},{id:'toString',env:'Native'}])assert.equal(H.reviewLabel(139,h),'Build 139 · Unknown');
+ for(const h of [null,undefined,H.detect(1,1,0),{id:'FP',env:'Unknown'},{id:'Unknown',env:'Safari'},{id:'toString',env:'Native'}])assert.equal(H.reviewLabel(140,h),'Build 140 · Unknown');
  assert.equal((html.match(/id="headline-build"/g)||[]).length,1);
  const app=fs.readFileSync('src/app.js','utf8');
  assert.match(app,/const build=document\.querySelector\('meta\[name="form-build"\]'\)\.content/);
@@ -289,13 +289,13 @@ test('review viewport requests fixed scale and strict reference detection',()=>{
 
 test('fixed shell isolates scrolling and preserves navigation anchors',()=>{assert.match(css,/#shell\{position:relative;width:var\(--viewport-width,100%\);height:var\(--viewport-height,100dvh\);overflow:hidden;/);assert.match(css,/html,body\{height:100%;overflow:hidden;overscroll-behavior:none\}/);assert.match(css,/#shell>#scroll\{overscroll-behavior:contain\}/);assert.match(html,/<\/section><nav aria-label="Navigation"/);assert.match(html,/apple-mobile-web-app-title" content="Lab"/);});
 
-test('Lab uses a raster Apple touch icon and manifest icons',()=>{assert.match(html,/rel="apple-touch-icon" sizes="180x180" href="lab-icon-180.png\?v=139"/);const m=JSON.parse(fs.readFileSync('manifest.webmanifest'));assert.equal(m.name,'Lab');for(const n of [180,192,512]){const p=fs.readFileSync(`lab-icon-${n}.png`);assert.equal(p.readUInt32BE(16),n);assert.equal(p.readUInt32BE(20),n);assert.equal(p.subarray(1,4).toString(),'PNG');}assert.deepEqual(m.icons.map(i=>i.sizes),['192x192','512x512']);});
+test('Lab uses a raster Apple touch icon and manifest icons',()=>{assert.match(html,/rel="apple-touch-icon" sizes="180x180" href="lab-icon-180.png\?v=140"/);const m=JSON.parse(fs.readFileSync('manifest.webmanifest'));assert.equal(m.name,'Lab');for(const n of [180,192,512]){const p=fs.readFileSync(`lab-icon-${n}.png`);assert.equal(p.readUInt32BE(16),n);assert.equal(p.readUInt32BE(20),n);assert.equal(p.subarray(1,4).toString(),'PNG');}assert.deepEqual(m.icons.map(i=>i.sizes),['192x192','512x512']);});
 
 test('shell uses measured layout viewport and disables noneditable selection',()=>{const {viewportSize}=require('../src/layout.js');for(const [w,h] of [[382,678],[594,466],[669,869],[867,669]])assert.deepEqual(viewportSize([w,h]),[w,h]);for(const bad of [null,[0,1],[1,-1],[NaN,1],[1,Infinity]])assert.equal(viewportSize(bad),null);assert.match(css,/-webkit-user-select:none;user-select:none/);assert.match(css,/-webkit-user-select:text;user-select:text/);});
 
-test('Lab checks every two seconds and only reloads for a newer valid release',()=>{const {interval,newer}=require('../src/update.js');assert.equal(interval,2000);for(const build of [138,139,140])assert.equal(newer(139,{series:'form-diagnostic',build}),build>139);assert.equal(newer(139,{series:'other',build:140}),false);assert.equal(newer(139,{series:'form-diagnostic',build:'140'}),false);assert.match(html,/src\/update\.js\?v=139/);});
+test('Lab checks every two seconds and only reloads for a newer valid release',()=>{const {interval,newer}=require('../src/update.js');assert.equal(interval,2000);for(const build of [139,140,141])assert.equal(newer(140,{series:'form-diagnostic',build}),build>140);assert.equal(newer(140,{series:'other',build:141}),false);assert.equal(newer(140,{series:'form-diagnostic',build:'141'}),false);assert.match(html,/src\/update\.js\?v=140/);});
 
-test('Studio Glass uses one shared indicator and empty Workouts',()=>{assert.match(html,/<div data-page="Workouts" hidden><\/div>/);assert.match(html,/id="nav-indicator" data-surface="button"/);const {nearest,clamp}=require('../src/navigation.js');assert.equal(nearest([8,64,120],90),1);assert.equal(nearest([8,64,120],119),2);assert.equal(clamp(-2,8,120),8);assert.equal(clamp(150,8,120),120);assert.match(css,/nav\[data-drag=true\] #nav-indicator/);assert.match(html,/src\/navigation\.js\?v=139/);});
+test('Studio Glass uses one shared indicator and empty Workouts',()=>{assert.match(html,/<div data-page="Workouts" hidden><\/div>/);assert.match(html,/id="nav-indicator" data-surface="button"/);const {nearest,clamp}=require('../src/navigation.js');assert.equal(nearest([8,64,120],90),1);assert.equal(nearest([8,64,120],119),2);assert.equal(clamp(-2,8,120),8);assert.equal(clamp(150,8,120),120);assert.match(css,/nav\[data-drag=true\] #nav-indicator/);assert.match(html,/src\/navigation\.js\?v=140/);});
 
 test('Safari landscape rails center within safe vertical bounds independently of Native',()=>{assert.ok(css.includes("#shell[data-env=Safari][data-rail=true]:is([data-profile=FL1],[data-profile=FL2]) nav{top:calc((100% + var(--safeT) - var(--safeB))/2);transform:translateY(-50%)}"));const {resolve}=require('../src/layout.js');for(const id of ['FL1','FL2'])assert.equal(resolve(id,'Safari').rail,true);for(const id of ['FP','UP','UL'])assert.equal(resolve(id,'Safari').rail,false);});
 
@@ -309,8 +309,10 @@ test('Studio Flow shares geometry and timing without changing history source',()
 
 test('Progress replaces Home without changing navigation structure or dashboard layout',()=>{assert.match(html,/data-nav="Progress"[^>]*aria-label="Progress"[^>]*aria-current="page"><svg data-lucide="chart-no-axes-combined" width="24" height="24"/);assert.doesNotMatch(html,/data-(?:page|nav)="Home"/);assert.match(html,/id="progress-dashboard"/);assert.match(css,/#progress-dashboard\{display:grid;grid-template-columns:minmax\(0,1fr\)/);assert.match(css,/#shell:is\(\[data-profile=FL1\],\[data-profile=FL2\],\[data-profile=UL\]\) #progress-dashboard\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);const app=fs.readFileSync('src/app.js','utf8');assert.match(app,/go\('Progress'\)/);assert.match(app,/textContent=page;/);});
 
-test('official Lucide registry covers all named SVGs and preserves CSS sizes',()=>{const icons=require('../src/icons.js');for(const m of html.matchAll(/<svg data-lucide="([^"]+)"[^>]*>([\s\S]*?)<\/svg>/g)){assert.ok(Object.hasOwn(icons,m[1]));assert.equal(m[2],'');}assert.match(html,/src\/icons\.js\?v=139/);assert.match(css,/--icon-nav:24px;--icon-card:16px;--icon-diagnostic:22px/);assert.ok(fs.readFileSync('licenses/lucide.txt','utf8').includes('ISC'));assert.ok(fs.readFileSync('licenses/feather.txt','utf8').includes('MIT'));});
+test('official Lucide registry covers all named SVGs and preserves CSS sizes',()=>{const icons=require('../src/icons.js');for(const m of html.matchAll(/<svg data-lucide="([^"]+)"[^>]*>([\s\S]*?)<\/svg>/g)){assert.ok(Object.hasOwn(icons,m[1]));assert.equal(m[2],'');}assert.match(html,/src\/icons\.js\?v=140/);assert.match(css,/--icon-nav:24px;--icon-card:16px;--icon-diagnostic:22px/);assert.ok(fs.readFileSync('licenses/lucide.txt','utf8').includes('ISC'));assert.ok(fs.readFileSync('licenses/feather.txt','utf8').includes('MIT'));});
 
 test('shared headline is a non-scrolling shell sibling and reserves natural wrapped height',()=>{assert.match(html,/<main id="shell"><header>[\s\S]*?<\/header><section id="scroll">/);assert.match(css,/#shell\{[^}]*display:grid;grid-template-rows:auto minmax\(0,1fr\)/);assert.match(css,/#shell>header\{margin: max\(var\(--top\),var\(--safeT\)\) calc\(var\(--safeR\) \+ var\(--rail\) \+ var\(--margin\)\) var\(--space-content\) calc\(var\(--safeL\) \+ var\(--margin\)\)/);assert.match(css,/#scroll\{min-height:0;overflow:auto;padding:0 /);});
 
-test('adaptive glass preserves header reserve and clips navigation to shared surface',()=>{const js=fs.readFileSync('src/glass.js','utf8');assert.match(html,/src\/glass\.js\?v=139/);assert.ok(css.includes('#shell[data-glass-ready=true]>#scroll{position:absolute;inset:0;padding-top:var(--headline-reserve)}'));assert.ok(css.includes('prefers-reduced-transparency:reduce'));assert.ok(css.includes('clip-path:var(--glass-nav-clip)'));assert.ok(css.includes('backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturation))'));assert.ok(js.includes('height+parseFloat(m.marginTop)+parseFloat(m.marginBottom)'));assert.ok(js.includes("scroll.scrollTop>0.5"));assert.ok(js.includes("querySelector(':scope > .form-surface > path')"));});
+test('adaptive glass preserves header reserve and clips navigation to shared surface',()=>{const js=fs.readFileSync('src/glass.js','utf8');assert.match(html,/src\/glass\.js\?v=140/);assert.ok(css.includes('#shell[data-glass-ready=true]>#scroll{position:absolute;inset:0;padding-top:var(--headline-reserve)}'));assert.ok(css.includes('prefers-reduced-transparency:reduce'));assert.ok(css.includes('clip-path:var(--glass-nav-clip)'));assert.ok(css.includes('backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturation))'));assert.ok(js.includes('height+parseFloat(m.marginTop)+parseFloat(m.marginBottom)'));assert.ok(js.includes("scroll.scrollTop>0.5"));assert.ok(js.includes("querySelector(':scope > .form-surface > path')"));});
+
+test('Build 140 raises FP Safari only and refines shared glass',()=>{const L=require('../src/layout.js');assert.equal(L.resolve('FP','Safari').top,5);assert.equal(L.resolve('FL1','Safari').top,26);assert.ok(css.includes('--glass-headline-saturation:125%'));assert.ok(css.includes('--glass-nav-tint:rgba(255,255,255,.54)'));assert.ok(css.includes('fill:url(#studio-glass-selection)'));assert.ok(css.includes('--headline-line:1.625rem'));});

@@ -449,3 +449,6 @@ Move shared header outside scrolling content; use a natural-height shell grid ro
 
 ## Build 139 — Adaptive Studio Glass
 Shared headline and navigation material tokens, measured headline reserve with content passing beneath, exact SVG navigation clip, light/dark and accessibility fallbacks. Preserve geometry, card surfaces and existing navigation motion.
+
+## Build 140 — Refined glass and headline
+Apply approved 20 px headline, 20 px signature and raised FP Safari alignment; refine glass tint, blur, directional illumination and selection gradient. Preserve other orientation offsets and accessibility fallback.
