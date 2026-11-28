@@ -348,3 +348,6 @@ Explicitly approved identical shared card geometry across all pages, orientation
 
 ## Restart design review — SVG/CSS ownership (documentation only)
 Approved explicit permanent separation of SVG surface rendering and CSS layout, typography and tokens in the single global component system. No competing CSS corner overrides. Runtime, root design authority, build and storage unchanged; implementation verification pending.
+
+## Restart review — retained card layout scope (documentation only)
+User requested complete reset while retaining card layouts. Pinned existing layout reference; global surface standard replaces legacy styles. No runtime change or storage modification in this commit.

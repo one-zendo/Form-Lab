@@ -59,6 +59,14 @@ Approved rule: define once, inherit everywhere, configure when necessary, and ne
 - Button radius, standard/compact/large sizes and capsule variants are approved cohesive FORM design choices, not measured ChatGPT button specifications. Settings row height is normalized to the large token, and input height is reference-inspired. Minimum touch target is an adopted accessibility convention.
 - Illustrative preview content, colors and unapproved layout measurements are not production data or approved screen specifications. Browser and physical acceptance remain pending.
 
+## Restart scope — complete reset with retained card layouts
+
+User-approved scope: rebuild the app on the new global component system rather than carrying forward legacy styling and competing component implementations. Retain existing card compositions as layout references, not legacy surface styles. Preserve card order, grouping, arrangement direction, column count and local layout relationships across screens and orientation/environment profiles. Existing dimensions and gaps are layout references; if they conflict with approved shared padding, minimum targets or accessible content fit, flag the conflict instead of adding local geometry overrides.
+
+Reference baseline: Build 107 at 57d5b6d8230147300a3a327d1a7db4adedf95a56. Home dashboard: stacked in FP/UP, two columns in FL1/FL2/UL; Workouts library: two equal columns in every profile; Profile: existing grouped settings sequence; routine editor and active workout: existing exercise-card order and expansion compositions. Preserve other existing card layouts from the pinned source rather than inventing replacements. Hardware assets and all existing user storage remain protected. Do not clear or migrate storage. Unreviewed typography, themes, navigation, timer, motion and functional implementation are not automatically approved by retaining layouts.
+
+This scope records the reset direction; it does not itself execute or verify the reset. Preserve the baseline in Git history, and separate reset implementation and acceptance from this documentation review.
+
 ## Review discipline
 
 Append or replace decisions in their owning section as they are approved. Do not add conflicting parallel definitions. Mark unresolved settings explicitly.
