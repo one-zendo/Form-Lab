@@ -9,3 +9,5 @@ const Demo=require('../src/demo-data.js');test('authorized demo seed and storage
 test('compact global headline retains camera clearance',()=>{for(const id of Object.keys(H.refs))for(const env of ['Native','Safari']){assert.equal(L.resolve(id,env).top,id==='FL1'&&env==='Native'?76:8);assert.equal(L.resolve(id,env).gap,12);}assert.equal(L.resolve('Unknown','Unknown').top,16);});
 
 const Corners=require('../src/corners.js');test('continuous paths clamp to narrow surfaces and keep outline inset',()=>{assert.match(Corners.curve(300,100,28),/^M 35 0 L 265 0 C /);assert.match(Corners.curve(100,40,32),/^M 20 0 L 80 0 C /);assert.match(Corners.curve(300,100,28,.5),/^M 34.875 0.5 L /);assert.equal(Corners.curve(0,40,28),'');});
+
+test('FP Safari headline camera alignment',()=>{assert.equal(L.resolve('FP','Safari').top+22,H.refs.FP.camera[1]);assert.equal(L.resolve('FP','Native').top,8);});

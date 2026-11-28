@@ -103,3 +103,5 @@ Build 88 derives routine presentation and last-trained labels from existing data
 Build 89 refines existing appearance tokens, matching startup Safari tint and routine Start presentation. No new state, layout ownership or controllers.
 
 Build 90 changes Home chart presentation in history.js and card paint in style.css only.
+
+Build 91 changes FP Safari shared headline calibration and shell diagnostic stacking only; date presentation already matches approval. No storage or hardware changes.

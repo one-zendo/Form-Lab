@@ -288,3 +288,6 @@ Approved FORM art direction: Apple-native clarity, architectural precision and a
 
 ## Build 90
 Home performance chart uses a chronological blue opacity ramp from 35% to 100%, matching the approved reference’s graduated bars. Bar heights, zero handling, bucket labels and metrics remain unchanged. Performance card uses canvas-colored material with a subtle inset outline; consistency retains filled material with the same outline. Preserve card geometry, chart dimensions, timer, navigation, theme selection and all data. No circular timer redesign in this change. Browser and physical verification pending.
+
+## Build 91
+FP Safari headline nominal center aligned with provisional camera Y48; date retains bold weekday above abbreviated date. Diagnostics raised above shell UI. Other layouts and storage unchanged. Browser, deployment and physical acceptance pending.

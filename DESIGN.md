@@ -271,3 +271,6 @@ Approved FORM art direction: Apple-native clarity, architectural precision and a
 
 ## Build 90 — Home chart and card art direction (approved)
 Home performance chart uses a chronological blue opacity ramp from 35% to 100%, matching the approved reference’s graduated bars. Bar heights, zero handling, bucket labels and metrics remain unchanged. Performance card uses canvas-colored material with a subtle inset outline; consistency retains filled material with the same outline. Preserve card geometry, chart dimensions, timer, navigation, theme selection and all data. No circular timer redesign in this change. Browser and physical verification pending.
+
+## Build 91 — FP Safari headline camera alignment (approved)
+FP Safari shared headline row top 26 CSS px, 44px height, nominal center Y48 matching provisional camera axis; top safe inset is a minimum rather than added twice. Other profiles/environments unchanged. Preserve existing vertical signature, 22px/500 greeting, right-aligned bold weekday above regular abbreviated date (13px, two 16px lines), 8px dashboard inset and 12px headline-to-content gap. Diagnostics foreground above ordinary shell UI, pointer-transparent; browser modal top layer remains separate. Physical calibration and browser acceptance pending.
