@@ -369,3 +369,6 @@ Moved the curve extent multiplier into the root CSS tokens and removed JavaScrip
 
 ## Build 110 — Step 03: shared SVG geometry
 Removed rounded integer measurements and local token reads; use fractional bounds and root geometry tokens. Added explicit surface family dispatch, invalid geometry handling, true circular/capsule support and lifecycle registration for inserted/revealed/resized surfaces. Scoped nested SVG paint selectors to direct children. Added reset-integrity geometry regressions. No approved token, layout, semantic appearance, hardware or storage changes. Step 04 deferred; browser and physical acceptance pending.
+
+## Build 111 — Step 04: semantic button appearances
+Implemented global Primary, Secondary, Selection and Destructive CSS variants; removed conflicting generic selected paint and page-local selection text styles. Assigned existing Home selectors and navigation to Selection, Save name to Primary and back actions to Secondary. Kept settings rows on grouped surfaces; no destructive action introduced. Added static appearance/assignment and calculated contrast checks. Geometry renderer, layouts, sizes, hardware and storage unchanged. Step 05 deferred; reset integrity, deployment and physical verification separate.

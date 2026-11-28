@@ -63,7 +63,7 @@ Purpose determines appearance and behavior independently of geometry and size. A
 | Selection | Mutually exclusive options | Selected: Studio selection fill; unselected: transparent; neither has a visible outline | Selected: foreground; unselected: muted |
 | Destructive | Removal action | Subtle red tint; no visible outline | Red, with sufficient contrast |
 
-Selection groups expose selection accessibly (e.g. aria-pressed), retain one selected option and update only their own selection. Home metric and period selectors use this variant. Preserve keyboard accessibility and the shared interactive target. Resolve fill, stroke and foreground through the Studio appearance tokens below.
+Selection groups expose selection accessibly (e.g. aria-pressed), retain one selected option and update only their own selection. Home metric and period selectors use this variant. Implementation: explicit data-variant attributes select the shared CSS appearance rules; selection also supports aria-current for navigation. Save name uses Primary; Profile back actions use Secondary; Home and Profile navigation use Selection. Destructive is available globally but has no active removal action in the current page scope. Settings rows retain their grouped surface instead of nested button paint. Appearance tokens affect only the direct SVG path and foreground, never geometry or dimensions. Preserve keyboard accessibility and the shared interactive target. Resolve fill, stroke and foreground through the Studio appearance tokens below.
 
 ## 02 · Appearance
 
