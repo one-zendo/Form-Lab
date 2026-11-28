@@ -389,3 +389,6 @@ Build 114 deployed but reset CI failed because the button typography declaration
 
 ## Build 116 — Global spacing
 Saved approved 4/8/12/16/24/32 spacing scale and component defaults. Shared button/capsule horizontal padding and centered labels, input 17 px inset without double native padding, compact card opt-in, stack roles, metric baseline gap, settings row alignment and label-axis dividers, and 32 px settings group separation. Removed local button padding overrides including rail; narrow rail may wrap pending navigation review. Preserved local screen arrangements, existing diagnostic icon size, geometry, typography, semantic paint, hardware and storage. Added reset-scope spacing checks. Physical/browser layout and accessibility acceptance pending.
+
+## Build 117 — Global interaction states
+Approved pressed, focus, disabled and loading tokens saved. Shared same-contour overlay and masked focus ring, native outline fallback, disabled opacity and capture guards, static radial busy lifecycle with accessible status. Contrast check exposed Light destructive pressed failure (3.68/3.97); suppress overlay only there until a visible alternative is approved. No artificial loading, animation, geometry, typography, spacing or storage changes. Browser and physical acceptance pending.

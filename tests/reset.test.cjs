@@ -1,4 +1,4 @@
-const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset only exposes Home and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Home','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="116"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,116);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset only exposes Home and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Home','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="117"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,117);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
  test('approved global tokens have one CSS owner and curve consumes them',()=>{const js=fs.readFileSync('src/corners.js','utf8');const values={'card-radius':'24px','button-radius':'16px','curve-ratio':'.38','curve-multiplier':'1.25','outline-width':'1px','compact':'36px','standard':'48px','large':'56px','input':'54px','target':'44px','card-padding':'16px','inset':'calc(var(--card-padding) + var(--outline-width))'};const root=css.match(/^:root\{([^}]+)\}/)[1];for(const [key,value] of Object.entries(values)){const pattern=new RegExp('--'+key+':([^;}]*)','g');const entries=[...css.matchAll(pattern)];assert.equal(entries.length,1,key+' must have one declaration');assert.equal(entries[0][1],value,key);assert.ok(root.includes('--'+key+':'+value),key+' must be global');}for(const key of ['card-radius','button-radius','curve-ratio','curve-multiplier','outline-width'])assert.ok(js.includes("'--"+key+"'"),key+' consumed by renderer');assert.doesNotMatch(js,/\b1\.25\b|=\.38\b/);const {curve}=require('../src/corners.js');const number=key=>parseFloat(values[key]);const args=[100,100,number('card-radius'),number('outline-width')/2,number('curve-ratio'),number('curve-multiplier')];const path=curve(...args);assert.match(path,/^M 29.875 0.5/);assert.notEqual(curve(...args.slice(0,5),1),path);assert.notEqual(curve(...args.slice(0,4),.5,args[5]),path);assert.equal(curve(...args.slice(0,5)),'');assert.equal((css.match(/padding:var\(--inset\)/g)||[]).length,1);});
 
 test('surface families share explicit geometry and fractional dimensions',()=>{
@@ -144,4 +144,34 @@ test('global spacing tokens and component consumers',()=>{
  assert.equal((html.match(/data-content-stack/g)||[]).length,2);
  assert.equal((html.match(/class="settings-label"/g)||[]).length,10);
  assert.doesNotMatch(css,/\.progress-segments button\{/);
+});
+
+test('interaction token ownership and layered rendering',()=>{
+ const root=css.match(/^:root\{([^}]+)\}/)[1];
+ for(const [k,v] of Object.entries({'press-opacity':'.12','disabled-opacity':'.4','focus-width':'2px','focus-gap':'2px','loading-size':'20px'})){
+ assert.ok(root.includes('--'+k+':'+v+';'));assert.equal([...css.matchAll(new RegExp('--'+k+':','g'))].length,1);
+ }
+ assert.match(css,/--focus-color:#007aff/);assert.match(css,/--focus-color:#0a84ff/);
+ assert.match(css,/--destructive-press-opacity:0;/);assert.match(css,/--destructive-press-opacity:var\(--press-opacity\)/);
+ assert.match(css,/opacity:var\(--disabled-opacity\)/);assert.match(css,/opacity:var\(--press-opacity\)/);
+ assert.match(css,/stroke-width:calc\(var\(--outline-width\) \+ 2 \* \(var\(--focus-gap\) \+ var\(--focus-width\)\)\)/);
+ const js=fs.readFileSync('src/corners.js','utf8');assert.match(js,/appendInteractionLayers/);assert.match(js,/maskUnits:'userSpaceOnUse'/);assert.match(js,/querySelectorAll\('path'\)/);
+ const interaction=fs.readFileSync('src/interactions.js','utf8');assert.match(interaction,/aria-busy/);assert.match(interaction,/aria-disabled/);assert.match(interaction,/active\.has\(button\)/);assert.match(interaction,/addEventListener\('submit'/);assert.match(interaction,/role','status'/);
+ assert.match(html,/src\/interactions\.js\?v=117/);assert.doesNotMatch(css,/@keyframes/);
+ const {blocked}=require('../src/interactions.js');assert.equal(blocked(null),false);assert.equal(blocked({closest:s=>s.includes('[aria-busy=true]')?{}:null}),true);assert.equal(blocked({closest:()=>null}),false);
+});
+test('Studio pressed text and focus contrast including destructive exception',()=>{
+ const rgb=s=>s.length===4?[...s.slice(1)].map(x=>parseInt(x+x,16)):[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
+ const mix=(a,b,t)=>a.map((v,i)=>v*(1-t)+b[i]*t);
+ const lum=a=>a.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+ const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+ const base=css.match(/^:root\{([^}]+)\}/)[1],dark=css.match(/@media\(prefers-color-scheme:dark\)\{:root\{([^}]+)\}/)[1];
+ const tokens=s=>Object.fromEntries([...s.matchAll(/--([\w-]+):([^;]+)/g)].map(m=>[m[1],m[2]]));
+ for(const isDark of [false,true]){
+ const t={...tokens(base),...(isDark?tokens(dark):{})},[canvas,surface,ink,muted,selected,red,focus]=['canvas','surface','ink','muted','selected','destructive-ink','focus-color'].map(k=>rgb(t[k]));
+ const press=Number(t['press-opacity']),destructive=isDark?press:Number(t['destructive-press-opacity']);
+ for(const [fg,bg] of [[surface,ink],[ink,surface],[ink,selected],[muted,canvas],[muted,surface]])assert.ok(contrast(fg,mix(bg,fg,press))>=4.5);
+ for(const bg of [canvas,surface]){const tint=mix(bg,[255,59,48],.07);assert.ok(contrast(red,mix(tint,red,destructive))>=4.5);if(!isDark)assert.ok(contrast(red,mix(tint,red,press))<4.5);}
+ for(const bg of [canvas,surface,selected])assert.ok(contrast(focus,bg)>=3);
+ }
 });

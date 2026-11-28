@@ -101,6 +101,21 @@ Approved FORM typography, inspired by the supplied ChatGPT screenshots; not veri
 
 Body/settings and text inputs use Body; standalone buttons use Button; page heading uses Page headline; card and diagnostic section titles use Card title; metric values use Display metric; units and username value use Secondary; date, feedback and weekday labels use Caption; build marker, diagnostic report and chart labels use Micro. The existing narrow provisional navigation rail uses Micro until navigation review, while bottom navigation uses Button. Existing emphasis on current day and date weekday uses semibold (600). Large title and display headline are available for future components. Text can change measured content heights without changing nominal component sizes. Native font and accessibility behavior still require device acceptance.
 
+### Global interaction states
+
+| State token | Approved value |
+| --- | --- |
+| Pressed | 12% semantic foreground overlay on actionable region |
+| Focus | 2 px ring, 2 px clear separation, Studio Light #007AFF / Dark #0A84FF |
+| Disabled | 40% opacity, no activation |
+| Loading | 20 × 20 px 12-segment radial indicator, semantic foreground, shared 12 px label gap |
+
+Normal and selected semantic appearance remains underneath. Press is immediate, no scale or layout shift; release restores normal state. Only actions receive press feedback; grouped rows highlight only their own region. Disabled and busy suppress press; busy retains full opacity and existing eligible focus. Focus is independent: keyboard-visible focus for actions, active text entry focus on input wrapper, no persistent ordinary-touch button ring. Surface focus follows the existing renderer path using an independent masked outer stroke; ordinary non-surface native controls retain outline fallback. No geometry, typography, spacing or motion timing changes. Focus clipping and device/browser behavior require acceptance.
+
+Contrast exception: Studio Light destructive text on tinted canvas/surface fails 4.5:1 with the approved 12% foreground overlay (approximately 3.68/3.97); keep its normal appearance during press (0% overlay) pending separate approval of a visible contrast-safe destructive press appearance. Dark destructive retains 12%. All other tested pressed semantic foreground/background pairs exceed 4.5:1; focus colors exceed 3:1 against canvas, surface and selected backgrounds. Disabled controls are inactive, not subject to normal text contrast minimum; explanations remain legible outside disabled region. Read-only is not disabled.
+
+Use native disabled where applicable; intentionally focusable unavailable actions use aria-disabled and activation guard. Loading uses the shared FormInteraction.begin/end API for real asynchronous button operations only: contextual label, static radial spinner pending motion review (also reduced-motion safe), aria-busy and aria-disabled, live status, no duplicate activation or implicit form submission, original content retained for layout and restored on outcome. Icon-only controls opt in. Do not fake latency for synchronous username save or navigation; existing reset scope has no asynchronous submit action. Loading label fit, focus, keyboard, touch, cancellation and browser accessibility require later acceptance; no success is announced without actual caller outcome.
+
 ## 02 · Appearance
 
 Studio is the only theme; it follows system light/dark appearance. Retain the existing Studio palette as implementation reference.
@@ -121,7 +136,7 @@ Baseline: bcf08ad02ebc12e466a7dfc466ab005844bb87d1.
 
 ## Open review items
 
-Icon dimensions; remaining local screen spacing and navigation calibration; focus, disabled and pressed appearances; motion; minimal two-destination navigation and unfinished detail actions. Implementation defaults and illustrative previews do not constitute approval.
+Icon dimensions; remaining local screen spacing and navigation calibration; Studio Light destructive pressed alternative; motion; minimal two-destination navigation and unfinished detail actions. Implementation defaults and illustrative previews do not constitute approval.
 
 ## Calibration and acceptance
 

@@ -35,6 +35,13 @@ function readTokens(){
 const s=getComputedStyle(document.documentElement),n=k=>parseFloat(s.getPropertyValue(k));
 return {card:n('--card-radius'),button:n('--button-radius'),ratio:n('--curve-ratio'),multiplier:n('--curve-multiplier'),outline:n('--outline-width'),compact:n('--compact'),target:n('--target')};
 }
+let maskSequence=0;
+function appendInteractionLayers(svg){
+ const make=(tag,attrs={})=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;};
+ const press=make('g',{class:'form-press-layer'});press.append(make('path',{class:'form-press'}));svg.append(press);
+ const id='form-focus-mask-'+(++maskSequence),focus=make('g',{class:'form-focus'}),defs=make('defs'),mask=make('mask',{id,maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse',x:'-100%',y:'-100%',width:'300%',height:'300%','mask-type':'luminance'});
+ mask.append(make('rect',{x:'-100%',y:'-100%',width:'300%',height:'300%',fill:'white'}),make('path',{class:'form-focus-cut'}));defs.append(mask);focus.append(defs,make('path',{class:'form-focus-ring',mask:'url(#'+id+')'}));svg.append(focus);
+}
 function render(el,t=readTokens()){
 if(!el.isConnected)return;
 const {width:w,height:hostHeight}=el.getBoundingClientRect();
@@ -45,8 +52,8 @@ if(!path){el.querySelector(':scope > .form-surface')?.remove();cache.delete(el);
 let svg=el.querySelector(':scope > .form-surface');
 const key=[w,h,path].join(':');
 if(svg&&cache.get(el)===key)return;
-if(!svg){svg=document.createElementNS(ns,'svg');svg.classList.add('form-surface');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.append(document.createElementNS(ns,'path'));el.prepend(svg);}
-svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.firstChild.setAttribute('d',path);cache.set(el,key);
+if(!svg){svg=document.createElementNS(ns,'svg');svg.classList.add('form-surface');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.append(document.createElementNS(ns,'path'));appendInteractionLayers(svg);el.prepend(svg);}
+svg.setAttribute('viewBox','0 0 '+w+' '+h);for(const layer of svg.querySelectorAll('path'))layer.setAttribute('d',path);cache.set(el,key);
 }
 const resize=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{const t=readTokens();for(const e of entries)render(e.target,t);}):null;
 function refresh(){
