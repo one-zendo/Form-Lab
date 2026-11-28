@@ -110,11 +110,32 @@ Body/settings and text inputs use Body; standalone buttons use Button; page head
 | Disabled | 40% opacity, no activation |
 | Loading | 20 × 20 px 12-segment radial indicator, semantic foreground, shared 12 px label gap |
 
-Normal and selected semantic appearance remains underneath. Press is immediate, no scale or layout shift; release restores normal state. Only actions receive press feedback; grouped rows highlight only their own region. Disabled and busy suppress press; busy retains full opacity and existing eligible focus. Focus is independent: keyboard-visible focus for actions, active text entry focus on input wrapper, no persistent ordinary-touch button ring. Surface focus follows the existing renderer path using an independent masked outer stroke; ordinary non-surface native controls retain outline fallback. No geometry, typography, spacing or motion timing changes. Focus clipping and device/browser behavior require acceptance.
+Normal and selected semantic appearance remains underneath. Press is immediate, no scale or layout shift; release restores normal state. Only actions receive press feedback; grouped rows highlight only their own region. Disabled and busy suppress press; busy retains full opacity and existing eligible focus. Focus is independent: keyboard-visible focus for actions, active text entry focus on input wrapper, no persistent ordinary-touch button ring. Surface focus follows the existing renderer path using an independent masked outer stroke; ordinary non-surface native controls retain outline fallback. No geometry, typography or spacing changes; motion follows the shared roles below. Focus clipping and device/browser behavior require acceptance.
 
 Contrast exception: Studio Light destructive text on tinted canvas/surface fails 4.5:1 with the approved 12% foreground overlay (approximately 3.68/3.97); keep its normal appearance during press (0% overlay) pending separate approval of a visible contrast-safe destructive press appearance. Dark destructive retains 12%. All other tested pressed semantic foreground/background pairs exceed 4.5:1; focus colors exceed 3:1 against canvas, surface and selected backgrounds. Disabled controls are inactive, not subject to normal text contrast minimum; explanations remain legible outside disabled region. Read-only is not disabled.
 
-Use native disabled where applicable; intentionally focusable unavailable actions use aria-disabled and activation guard. Loading uses the shared FormInteraction.begin/end API for real asynchronous button operations only: contextual label, static radial spinner pending motion review (also reduced-motion safe), aria-busy and aria-disabled, live status, no duplicate activation or implicit form submission, original content retained for layout and restored on outcome. Icon-only controls opt in. Do not fake latency for synchronous username save or navigation; existing reset scope has no asynchronous submit action. Loading label fit, focus, keyboard, touch, cancellation and browser accessibility require later acceptance; no success is announced without actual caller outcome.
+Use native disabled where applicable; intentionally focusable unavailable actions use aria-disabled and activation guard. Loading uses the shared FormInteraction.begin/end API for real asynchronous button operations only: contextual label, radial spinner following the shared motion role (static with reduced motion), aria-busy and aria-disabled, live status, no duplicate activation or implicit form submission, original content retained for layout and restored on outcome. Icon-only controls opt in. Do not fake latency for synchronous username save or navigation; existing reset scope has no asynchronous submit action. Loading label fit, focus, keyboard, touch, cancellation and browser accessibility require later acceptance; no success is announced without actual caller outcome.
+
+### Global motion
+
+| Timing role | Duration |
+| --- | --- |
+| Instant | 0 ms |
+| Quick | 120 ms |
+| Standard | 240 ms |
+| Extended | 320 ms |
+
+| Easing role | Curve |
+| --- | --- |
+| Standard | cubic-bezier(.2, 0, 0, 1) |
+| Entry | cubic-bezier(0, 0, .2, 1) |
+| Linear | linear |
+
+Initial press and essential state feedback are immediate; release and small appearance crossfades use Quick/Standard easing. Independent selection buttons crossfade fill over Quick; dedicated continuous selection tracks use Standard/Standard easing movement. Selection and associated data update immediately. Inline expansion and collapse use natural grid height over Standard with Quick content fade; surface renderer recalculates actual bounds and text is never scaled. Content reveal uses Standard/Entry, fade and 8 px upward travel, only on intentional entry, not routine data refreshes. Extended duration is reserved for larger presentations; navigation choreography remains unapproved. No default overshoot.
+
+Loading: 1000 ms per clockwise full rotation, Linear, only while a real operation is pending. No start delay or artificial minimum duration; restore immediately on completion, failure or cancellation. System reduced-motion preference makes nonessential transitions immediate and loading static, including when preference changes during movement. Preserve accessible status and functional state independent of animation.
+
+Interruptions: latest valid input wins; CSS transitions reverse from current rendered value, programmatic transitions capture current rendered appearance before cancelling obsolete movement. Collapsed content is inert and focus returns to its controller if necessary. Cancel obsolete motion on hardware profile/environment changes, settle to current logical layout; hardware itself never animates. Use CSS root-owned roles and derived reduced-motion duration aliases; no local numeric durations or transition-all. Reusable FormMotion.expand/reveal/selection helpers are opt-in; existing reset Home selectors and press release use shared CSS, loading lifecycle consumes shared spinner animation. Future expansion/track/reveal components may use the helpers without introducing new page features. Dedicated track placement is a layout responsibility: equal-size highlight movement interpolates translation only; when target dimensions differ, settle to correct bounds rather than stretch geometry. Actual track and navigation layout remain for review. Browser and physical performance, clipping and accessibility acceptance remain pending.
 
 ## 02 · Appearance
 
@@ -136,7 +157,7 @@ Baseline: bcf08ad02ebc12e466a7dfc466ab005844bb87d1.
 
 ## Open review items
 
-Icon dimensions; remaining local screen spacing and navigation calibration; Studio Light destructive pressed alternative; motion; minimal two-destination navigation and unfinished detail actions. Implementation defaults and illustrative previews do not constitute approval.
+Icon dimensions; remaining local screen spacing and navigation calibration; Studio Light destructive pressed alternative; minimal two-destination navigation and unfinished detail actions. Implementation defaults and illustrative previews do not constitute approval.
 
 ## Calibration and acceptance
 
