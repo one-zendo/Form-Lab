@@ -1,5 +1,5 @@
 # FORM architecture
-Build 121 (stable headline axis). Shared SVG surface renderer and CSS tokens; hardware detection retained, layout profiles retained, Home read-only metrics, Profile username and diagnostics. No workout editor, timer or import runtime. Existing storage untouched except explicit username saves. Static reset integrity checks only; browser and physical acceptance pending.
+Build 122 (wrapped build alignment). Shared SVG surface renderer and CSS tokens; hardware detection retained, layout profiles retained, Home read-only metrics, Profile username and diagnostics. No workout editor, timer or import runtime. Existing storage untouched except explicit username saves. Static reset integrity checks only; browser and physical acceptance pending.
 Approved geometry and size tokens are owned by :root in src/style.css. The SVG renderer consumes the CSS curve multiplier and ratio explicitly; its pure curve helper has no independent design defaults. Card content inset is derived in CSS and applied by one shared selector. Local screen layout remains independent; component spacing and typography are globally tokenized. 
 
 The shared surface renderer reads root tokens, measures fractional bounds and explicitly dispatches card/input/settings, continuous button and true arc families. Resize and DOM observers register/release surfaces, refresh on reveal and skip unchanged paths. Direct-child SVG paint selectors isolate nested surfaces. 
@@ -25,3 +25,5 @@ The active DESIGN.md section 00 records the retained Duo physical display refere
 Shared header grid uses the card inset as its signature column, glyph offset derived from existing SVG width/stroke, and a wrapping baseline-aligned title/build group with shared spacing. The existing page-title update changes only h1 text; Home date visibility is unchanged. Orientation profiles and safe-area scroll padding are unchanged.
 
 Build 121 anchors the first title line and signature independently of subsequent text lines. Layout profiles own effective side margin and top, eliminating unused left references. Static integrity checks do not certify browser line boxes or physical alignment.
+
+Build 122 replaces the persistent build-marker margin with collapsible inline whitespace using the shared associated spacing. The gap disappears at a line break; first-line anchoring and layout profiles remain unchanged.

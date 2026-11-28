@@ -407,3 +407,6 @@ Approved shared headline alignment and inline build indicator. Signature aligns 
 
 ## Build 121 — Stable headline alignment
 Separate first-line alignment from wrapping build text; preserve all ten top references and effective margins, consolidate margin ownership in layout.js. FP Safari screenshot revealed whole-row centering defect. Native and physical browser acceptance remain pending. No hardware, card or navigation changes.
+
+## Build 122 — Wrapped build marker alignment
+FP Safari Build 121 screenshot confirms primary headline and signature alignment to camera-center guide. Remove wrapped build indentation via collapsible inline whitespace, retaining shared 8 px inline gap. No change to first-line anchor, calibration, navigation, storage or card design. Static checks and device wrapping acceptance are separate.
