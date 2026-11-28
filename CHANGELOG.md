@@ -458,3 +458,6 @@ FP Safari and UP Native/Safari navigation use zero additional bottom clearance w
 
 ## Build 142 — Adaptive Glass Rim
 Increase navigation edge separation globally with theme-adaptive 1 px shared SVG stroke and subtle directional highlight. Preserve all geometry and safe-area anchors.
+
+## Build 143 — Single-line Progress date
+Use a compact muted weekday/date caption on the shared headline axis; preserve title, build metadata wrapping, glass, geometry and orientation calibration.
