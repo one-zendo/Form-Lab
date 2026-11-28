@@ -300,3 +300,6 @@ Small muted build number below shared primary and detail headlines; camera row p
 
 ## Build 94
 Adopt approved ChatGPT-inspired Home typography (20px card titles, 32px metrics, 17px units and segments, 15px trend, 14px weekly summary). Existing headline/date/build sizes and specialized compact screens retained. Browser, deployment and physical acceptance pending.
+
+## Build 95
+Compact green consistency card, shared filled Home surfaces and continuous corner outline repair. Updated stale headline regression to reflect approved Builds 91–92. No training data or streak logic changes. Browser, deployment and physical acceptance pending.

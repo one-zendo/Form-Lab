@@ -21,8 +21,8 @@ const d=curve(w,h,r);if(!d)return;
 el.style.setProperty('--continuous-path','path("'+d+'")');
 const sw=parseFloat(s.borderTopWidth),uniform=['Right','Bottom','Left'].every(side=>s['border'+side+'Width']===s.borderTopWidth&&s['border'+side+'Color']===s.borderTopColor);
 if(sw>0&&uniform){
-const outline=curve(w,h,r,sw/2),color=s.borderTopColor.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
-const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'"><path d="'+outline+'" fill="none" stroke="'+color+'" stroke-width="'+sw+'"/></svg>';
+const outline=d,color=s.borderTopColor.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'"><path d="'+outline+'" fill="none" stroke="'+color+'" stroke-width="'+(2*sw)+'"/></svg>';
 el.style.setProperty('--continuous-outline','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
 el.setAttribute('data-continuous-corner','outlined');
 }else if(!sw&&['Right','Bottom','Left'].every(side=>parseFloat(s['border'+side+'Width'])===0)){el.setAttribute('data-continuous-corner','plain');}

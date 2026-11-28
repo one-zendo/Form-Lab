@@ -60,14 +60,14 @@ button{font-weight:var(--weight-medium)}nav button,#timer button,#week-days butt
 :root{--progress-blue:#3487f6;--progress-green:#34c759;--progress-amber:#f5aa42;--progress-purple:#a18af5;--progress-pink:#ff375f}
 
 :root[data-theme=graphite] #home-dashboard{--home-surface:#282b2d;--home-text:#f5f5f5;--home-muted:#999c9e;--home-selection:#2a2a2a;--home-divider:#414446;--home-day-bg:#333537;--home-day-ink:#f5f5f5;--home-day-check:#191b1d;--home-blue:#3487f6;--home-green:#65c466;--progress-blue:#3487f6;--progress-green:#65c466;--line:#414446}
-#home-dashboard article{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--home-surface);color:var(--home-text);justify-content:flex-start;box-shadow:inset 0 0 0 1px var(--surface-outline)}#home-dashboard #performance-card{background:var(--canvas)}
+#home-dashboard article{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--home-surface);color:var(--home-text);justify-content:flex-start;border:var(--outline-width) solid var(--home-divider)}
 #home-dashboard .home-card-label{display:flex;align-items:center;gap:8px;flex:none;min-width:0;line-height:1.2}
 #home-dashboard .progress-detail{background:transparent;color:var(--home-text);min-height:0;padding:0;text-align:left;font-size:var(--home-heading);font-weight:var(--weight-semibold);letter-spacing:-.25px;width:100%}
 #home-dashboard .progress-detail>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
 #home-dashboard .progress-detail>span:last-child{color:var(--home-muted);font-size:20px;font-weight:400;line-height:1}
 #home-dashboard .progress-detail svg{width:16px;height:16px}
 #performance-detail svg{color:var(--home-blue)}
-#streak-card .home-card-label svg{color:var(--home-flame)}
+#streak-card .home-card-label svg{color:var(--home-green)}
 #performance-card{min-height:324px}
 #performance-card .progress-segments{display:flex;align-items:center;justify-content:flex-start;gap:4px;flex-wrap:wrap;min-width:0}
 .progress-segments button{flex:0 1 auto;background:transparent;color:var(--home-muted);border-radius:var(--capsule);min-height:32px;padding:4px 14px;font-size:var(--type-body);line-height:1.2;white-space:nowrap;font-weight:500}
@@ -80,15 +80,15 @@ button{font-weight:var(--weight-medium)}nav button,#timer button,#week-days butt
 #home-dashboard #performance-change.negative{color:var(--progress-pink)}
 #performance-chart{display:block;flex:none;height:100px;width:100%;margin:0}
 #period-select{margin-top:auto}
-#home-dashboard .streak-week{border-top:var(--separator-width) solid var(--home-divider);padding-top:16px;margin-top:8px}
+#home-dashboard .streak-week{border-top:var(--separator-width) solid var(--home-divider);padding-top:12px;margin-top:0}
 #week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 #week-days button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:0;padding:0;background:transparent;color:var(--home-muted);font-size:14px;line-height:1.2}
 #week-days button .day-dot{display:grid;place-items:center;width:100%;max-width:32px;aspect-ratio:1;border-radius:var(--capsule);background:var(--home-day-bg);color:var(--home-muted)}
-#week-days button.trained .day-dot{background:var(--home-day-ink);color:var(--home-day-check)}
+#week-days button.trained .day-dot{background:var(--streak-complete);color:#fff}
 #week-days .day-dot svg{width:16px;height:16px;max-width:65%}
 #week-days .day-dot i{width:4px;height:4px;border-radius:50%;background:currentColor}
 #week-days .today{color:var(--home-text);font-weight:600}
-#week-days .today .day-dot{box-shadow:inset 0 0 0 2px var(--home-flame)}
+#week-days .today .day-dot{box-shadow:inset 0 0 0 2px var(--home-green)}#week-days .today.trained .day-dot{box-shadow:inset 0 0 0 2px var(--home-text)}
 #week-summary:not([hidden]){font-size:var(--type-support);line-height:1.2;color:var(--home-muted)}
 nav button[data-destination]{display:flex;flex-direction:column;justify-content:center;gap:1px}
 nav .nav-label{font-size:10px;line-height:1.1}
@@ -192,3 +192,6 @@ nav button[data-destination]{position:relative;z-index:1;transition:transform 15
 
 /* Build 93: quiet build metadata below the unchanged headline row. */
 :root{--headline-build-line:14px}.headline-build{display:block;font-size:var(--type-micro);line-height:var(--headline-build-line);font-weight:400;color:var(--muted);white-space:nowrap}#scroll>header>.headline-build{margin-left:calc(var(--headline-glyph-width) + var(--headline-optical-offset))}.routine-headline{grid-template-rows:var(--headline-action) var(--headline-build-line);height:calc(var(--headline-action) + var(--headline-build-line));min-height:calc(var(--headline-action) + var(--headline-build-line));max-height:calc(var(--headline-action) + var(--headline-build-line))}.routine-headline>.headline-build{grid-column:2;grid-row:2;translate:var(--headline-optical-offset) 0}
+
+/* Build 95: compact green streak, common Home material. */
+#home-dashboard{--streak-complete:#248a3d}#home-dashboard #streak-card{gap:12px}
