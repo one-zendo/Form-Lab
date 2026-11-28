@@ -452,3 +452,6 @@ Shared headline and navigation material tokens, measured headline reserve with c
 
 ## Build 140 — Refined glass and headline
 Apply approved 20 px headline, 20 px signature and raised FP Safari alignment; refine glass tint, blur, directional illumination and selection gradient. Preserve other orientation offsets and accessibility fallback.
+
+## Build 141 — Portrait navigation safe-area alignment
+FP Safari and UP Native/Safari navigation use zero additional bottom clearance while retaining system safe insets. Preserve landscape and rail anchors, content clearance, glass, and geometry.
