@@ -1,4 +1,4 @@
-const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset only exposes Home and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Home','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="123"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,123);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset only exposes Home and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Home','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="124"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,124);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
  test('approved global tokens have one CSS owner and curve consumes them',()=>{const js=fs.readFileSync('src/corners.js','utf8');const values={'card-radius':'24px','button-radius':'16px','curve-ratio':'.38','curve-multiplier':'1.25','outline-width':'1px','compact':'36px','standard':'48px','large':'56px','input':'54px','target':'44px','card-padding':'16px','inset':'calc(var(--card-padding) + var(--outline-width))'};const root=css.match(/^:root\{([^}]+)\}/)[1];for(const [key,value] of Object.entries(values)){const pattern=new RegExp('--'+key+':([^;}]*)','g');const entries=[...css.matchAll(pattern)];assert.equal(entries.length,1,key+' must have one declaration');assert.equal(entries[0][1],value,key);assert.ok(root.includes('--'+key+':'+value),key+' must be global');}for(const key of ['card-radius','button-radius','curve-ratio','curve-multiplier','outline-width'])assert.ok(js.includes("'--"+key+"'"),key+' consumed by renderer');assert.doesNotMatch(js,/\b1\.25\b|=\.38\b/);const {curve}=require('../src/corners.js');const number=key=>parseFloat(values[key]);const args=[100,100,number('card-radius'),number('outline-width')/2,number('curve-ratio'),number('curve-multiplier')];const path=curve(...args);assert.match(path,/^M 29.875 0.5/);assert.notEqual(curve(...args.slice(0,5),1),path);assert.notEqual(curve(...args.slice(0,4),.5,args[5]),path);assert.equal(curve(...args.slice(0,5)),'');assert.equal((css.match(/padding:var\(--inset\)/g)||[]).length,1);});
 
 test('surface families share explicit geometry and fractional dimensions',()=>{
@@ -157,7 +157,7 @@ test('interaction token ownership and layered rendering',()=>{
  assert.match(css,/stroke-width:calc\(var\(--outline-width\) \+ 2 \* \(var\(--focus-gap\) \+ var\(--focus-width\)\)\)/);
  const js=fs.readFileSync('src/corners.js','utf8');assert.match(js,/appendInteractionLayers/);assert.match(js,/maskUnits:'userSpaceOnUse'/);assert.match(js,/querySelectorAll\('path'\)/);
  const interaction=fs.readFileSync('src/interactions.js','utf8');assert.match(interaction,/aria-busy/);assert.match(interaction,/aria-disabled/);assert.match(interaction,/active\.has\(button\)/);assert.match(interaction,/addEventListener\('submit'/);assert.match(interaction,/role','status'/);
- assert.match(html,/src\/interactions\.js\?v=123/);assert.deepEqual([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m=>m[1]),['form-loading-spin']);
+ assert.match(html,/src\/interactions\.js\?v=124/);assert.deepEqual([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m=>m[1]),['form-loading-spin']);
  const {blocked}=require('../src/interactions.js');assert.equal(blocked(null),false);assert.equal(blocked({closest:s=>s.includes('[aria-busy=true]')?{}:null}),true);assert.equal(blocked({closest:()=>null}),false);
 });
 test('Studio pressed text and focus contrast including destructive exception',()=>{
@@ -189,7 +189,7 @@ test('approved global motion roles and reduced-motion overrides',()=>{
  assert.doesNotMatch(css,/transition:\s*all/);
  const m=require('../src/motion.js');assert.equal(m.milliseconds('240ms'),240);assert.equal(m.milliseconds('1s'),1000);assert.equal(m.milliseconds('0ms'),0);assert.equal(m.milliseconds('invalid'),0);
  const js=fs.readFileSync('src/motion.js','utf8');assert.match(js,/panel\.inert=!open/);assert.match(js,/panel\.contains\(document\.activeElement\)\)controller\.focus/);assert.match(js,/getComputedStyle\(highlight\)\.transform/);assert.match(js,/addEventListener\('labgeometry',onGeometry\)/);assert.match(js,/if\(e\.matches\)settle/);assert.doesNotMatch(js,/setTimeout|setInterval/);
- assert.match(html,/src\/motion\.js\?v=123/);
+ assert.match(html,/src\/motion\.js\?v=124/);
 });
 
 test('icon-only navigation inherits shared surfaces and preserves all ten placement profiles',()=>{
@@ -216,7 +216,7 @@ test('icon-only navigation inherits shared surfaces and preserves all ten placem
 test('shared headline structure, alignment and retained ten profile calibrations',()=>{
  const header=html.match(/<header>[\s\S]*?<\/header>/)[0];
  assert.equal((html.match(/<header>/g)||[]).length,1);
- assert.match(header,/<div class="headline-title"><h1><span id="headline">FORM<\/span><span class="headline-build-gap" aria-hidden="true"> <\/span><small class="headline-build" id="headline-build">Build 123 · Unknown<\/small><\/h1><\/div><div id="home-date">/);
+ assert.match(header,/<div class="headline-title"><h1><span id="headline">FORM<\/span><span class="headline-build-gap" aria-hidden="true"> <\/span><small class="headline-build" id="headline-build">Build 124 · Unknown<\/small><\/h1><\/div><div id="home-date">/);
  assert.match(header,/<svg width="24" height="32" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 4V28" stroke="currentColor" stroke-width="3"/);
  assert.match(css,/\.headline-row\{display:grid;grid-template-columns:var\(--inset\) minmax\(0,1fr\) auto;align-items:start;min-height:44px;--headline-axis:max\(22px,\.875rem\);--headline-line:1\.75rem\}/);
  assert.match(css,/\.headline-row>svg\{margin-top:calc\(var\(--headline-axis\) - 16px\);transform:translateX\(calc\(\(3px - 24px\)\/2\)\);overflow:visible\}/);
@@ -266,9 +266,9 @@ test('shared review metadata follows existing detector across all ten configurat
  const H=require('../src/hardware.js');
  for(const [id,ref] of Object.entries(H.refs))for(const [env,size] of [['Native',ref.full],['Safari',ref.safari]]){
  const angle=id==='FL1'?90:id==='FL2'?270:0;
- assert.equal(H.reviewLabel(123,H.detect(...size,angle)),'Build 123 · '+id+' '+env);
+ assert.equal(H.reviewLabel(124,H.detect(...size,angle)),'Build 124 · '+id+' '+env);
  }
- for(const h of [null,undefined,H.detect(1,1,0),{id:'FP',env:'Unknown'},{id:'Unknown',env:'Safari'},{id:'toString',env:'Native'}])assert.equal(H.reviewLabel(123,h),'Build 123 · Unknown');
+ for(const h of [null,undefined,H.detect(1,1,0),{id:'FP',env:'Unknown'},{id:'Unknown',env:'Safari'},{id:'toString',env:'Native'}])assert.equal(H.reviewLabel(124,h),'Build 124 · Unknown');
  assert.equal((html.match(/id="headline-build"/g)||[]).length,1);
  const app=fs.readFileSync('src/app.js','utf8');
  assert.match(app,/const build=document\.querySelector\('meta\[name="form-build"\]'\)\.content/);
@@ -277,4 +277,24 @@ test('shared review metadata follows existing detector across all ten configurat
  assert.match(app,/visualViewport\?\.addEventListener\('resize',refresh\)/);
  assert.match(app,/orientation\?\.addEventListener\('change',refresh\)/);
  assert.match(app,/headline\(\);refresh\(\)/);
+});
+
+test('measured unfolded Safari scale fallback preserves reference geometry and rejects unverified viewports',()=>{
+ const H=require('../src/hardware.js'),scale=.9818799495697021;
+ assert.deepEqual(H.refs.UP.full,[669,951]);assert.deepEqual(H.refs.UP.safari,[669,869]);
+ assert.deepEqual(H.refs.UL.full,[951,669]);assert.deepEqual(H.refs.UL.safari,[867,669]);
+ for(const [w,h,angle,id] of [[681,885,0,'UP'],[883,681,270,'UL']]){
+ assert.deepEqual(H.detect(w,h,angle,scale),{id,env:'Safari'});
+ assert.equal(H.reviewLabel(124,H.detect(w,h,angle,scale)),'Build 124 · '+id+' Safari');
+ for(const invalid of [undefined,1,0,-1,NaN,Infinity,.9])assert.equal(H.detect(w,h,angle,invalid).id,'Unknown');
+ assert.equal(H.detect(w,h,angle===0?270:0,scale).id,'Unknown');
+ assert.equal(H.detect(w+10,h,angle,scale).id,'Unknown');
+ }
+ for(const [id,ref] of Object.entries(H.refs))for(const [env,size] of [['Native',ref.full],['Safari',ref.safari]]){
+ const angle=id==='FL1'?90:id==='FL2'?270:0;
+ assert.deepEqual(H.detect(...size,angle,scale),{id,env});
+ }
+ assert.equal(H.detect(389,690,0,scale).id,'Unknown');
+ const js=fs.readFileSync('src/hardware.js','utf8');assert.match(js,/detect\(innerWidth,innerHeight,angle,v\?\.scale\)/);
+ const diag=fs.readFileSync('src/diagnostics.js','utf8');for(const key of ['normalizedLayout','detectionSource','documentViewport','documentScroll','shellBox','visualViewportValid'])assert.ok(diag.includes(key));
 });

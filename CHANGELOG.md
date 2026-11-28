@@ -413,3 +413,6 @@ FP Safari Build 121 screenshot confirms primary headline and signature alignment
 
 ## Build 123 — Review orientation metadata
 Add detected orientation and environment beside the build number globally, using the existing detector, shared header and current wrap styles. Unknown fallback, all ten configurations covered by static/unit integrity checks. Build 122 FP Safari wrapped alignment visually accepted from screenshot; longer Build 123 metadata and remaining configurations need physical acceptance. No storage, navigation, hardware or layout changes.
+
+## Build 124 — Unfolded Safari detection
+Build 123 physical screenshots confirm FP/FL1/FL2 Safari headline alignment and label behavior. UP/UL reported Unknown: layout 681×885 / 883×681 at scale .9818799495697021, angles 0/270 respectively, bottom safe inset 34. Add tightly constrained observed-scale fallback, keeping canonical reference sizes and folded/native detection unchanged. Expose normalized layout, classification source, raw visual validity and document/shell bounds. Nonpositive visual heights (-83.5/0) and scale root cause remain unresolved; no navigation or geometry changes. Physical revalidation pending.

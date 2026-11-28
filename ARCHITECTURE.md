@@ -1,5 +1,5 @@
 # FORM architecture
-Build 123 (review orientation metadata). Shared SVG surface renderer and CSS tokens; hardware detection retained, layout profiles retained, Home read-only metrics, Profile username and diagnostics. No workout editor, timer or import runtime. Existing storage untouched except explicit username saves. Static reset integrity checks only; browser and physical acceptance pending.
+Build 124 (observed unfolded Safari detection). Shared SVG surface renderer and CSS tokens; hardware detection retained, layout profiles retained, Home read-only metrics, Profile username and diagnostics. No workout editor, timer or import runtime. Existing storage untouched except explicit username saves. Static reset integrity checks only; browser and physical acceptance pending.
 Approved geometry and size tokens are owned by :root in src/style.css. The SVG renderer consumes the CSS curve multiplier and ratio explicitly; its pure curve helper has no independent design defaults. Card content inset is derived in CSS and applied by one shared selector. Local screen layout remains independent; component spacing and typography are globally tokenized. 
 
 The shared surface renderer reads root tokens, measures fractional bounds and explicitly dispatches card/input/settings, continuous button and true arc families. Resize and DOM observers register/release surfaces, refresh on reveal and skip unchanged paths. Direct-child SVG paint selectors isolate nested surfaces. 
@@ -29,3 +29,5 @@ Build 121 anchors the first title line and signature independently of subsequent
 Build 122 replaces the persistent build-marker margin with collapsible inline whitespace using the shared associated spacing. The gap disappears at a line break; first-line anchoring and layout profiles remain unchanged.
 
 Build 123 uses the existing hardware read result and HTML build meta to populate one shared headline-build node on every refresh. Hardware.reviewLabel formats the existing classification, with Unknown fallback; no detection or layout geometry changes. Review-only metadata uses existing styles unchanged.
+
+Build 124 retains nominal profile matching and adds a constrained scaled Safari fallback for the two physical diagnostic reports (UP 681×885 at 0°, UL 883×681 at 270°). Scale-normalized layout must match canonical references within the existing tolerance. Visual height is not used for detection; diagnostics expose invalid values and document/shell bounds without modifying layout. Underlying browser scale and navigation clearance remain open.
