@@ -65,6 +65,25 @@ Purpose determines appearance and behavior independently of geometry and size. A
 
 Selection groups expose selection accessibly (e.g. aria-pressed), retain one selected option and update only their own selection. Home metric and period selectors use this variant. Implementation: explicit data-variant attributes select the shared CSS appearance rules; selection also supports aria-current for navigation. Save name uses Primary; Profile back actions use Secondary; Home and Profile navigation use Selection. Destructive is available globally but has no active removal action in the current page scope. Settings rows retain their grouped surface instead of nested button paint. Appearance tokens affect only the direct SVG path and foreground, never geometry or dimensions. Preserve keyboard accessibility and the shared interactive target. Resolve fill, stroke and foreground through the Studio appearance tokens below.
 
+### Global typography
+
+Approved FORM typography, inspired by the supplied ChatGPT screenshots; not verified proprietary font tokens. Reference sizes and line heights below are CSS logical pixels at the default 16 px browser root. Use the Apple system font stack (-apple-system, BlinkMacSystemFont, system-ui, sans-serif), default letter spacing, relative rem font sizes and unitless line-height ratios. Respect user text scaling and allow content to grow; do not alter approved surface geometry or semantic paint. Numeric metrics, weights, repetitions and timers use tabular numerals (opt in with data-numerals=tabular). Each role is defined once at the CSS root; consumers inherit or select the role using data-type. No page-local font sizes or line heights.
+
+| Role | Size | Weight | Line height |
+| --- | ---: | ---: | ---: |
+| display metric | 36 | 600 | 44 |
+| display headline | 30 | 600 | 36 |
+| large title | 24 | 600 | 30 |
+| page headline | 22 | 500 | 28 |
+| card title | 20 | 600 | 26 |
+| body | 19 | 400 | 27 |
+| button | 19 | 500 | 24 |
+| secondary | 16 | 400 | 22 |
+| caption | 14 | 400 | 20 |
+| micro | 11 | 400 | 16 |
+
+Body/settings and text inputs use Body; standalone buttons use Button; page heading uses Page headline; card and diagnostic section titles use Card title; metric values use Display metric; units and username value use Secondary; date, feedback and weekday labels use Caption; build marker, diagnostic report and chart labels use Micro. The existing narrow provisional navigation rail uses Micro until navigation review, while bottom navigation uses Button. Existing emphasis on current day and date weekday uses semibold (600). Large title and display headline are available for future components. Text can change measured content heights without changing nominal component sizes. Native font and accessibility behavior still require device acceptance.
+
 ## 02 · Appearance
 
 Studio is the only theme; it follows system light/dark appearance. Retain the existing Studio palette as implementation reference.
@@ -85,7 +104,7 @@ Baseline: bcf08ad02ebc12e466a7dfc466ab005844bb87d1.
 
 ## Open review items
 
-Compact card padding; button, input and settings internal padding; other unapproved spacing; typography; focus, disabled and pressed appearances; motion; minimal two-destination navigation and unfinished detail actions. Implementation defaults and illustrative previews do not constitute approval.
+Compact card padding; button, input and settings internal padding; other unapproved spacing; focus, disabled and pressed appearances; motion; minimal two-destination navigation and unfinished detail actions. Implementation defaults and illustrative previews do not constitute approval.
 
 ## Calibration and acceptance
 
