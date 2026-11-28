@@ -416,3 +416,6 @@ Add detected orientation and environment beside the build number globally, using
 
 ## Build 124 — Unfolded Safari detection
 Build 123 physical screenshots confirm FP/FL1/FL2 Safari headline alignment and label behavior. UP/UL reported Unknown: layout 681×885 / 883×681 at scale .9818799495697021, angles 0/270 respectively, bottom safe inset 34. Add tightly constrained observed-scale fallback, keeping canonical reference sizes and folded/native detection unchanged. Expose normalized layout, classification source, raw visual validity and document/shell bounds. Nonpositive visual heights (-83.5/0) and scale root cause remain unresolved; no navigation or geometry changes. Physical revalidation pending.
+
+## Build 125 — Revert scaled detection; fixed-scale review
+At user request revert Build 124 detection and diagnostic changes to Build 123, preserving all orientation labels and hardware/layout references. Request initial/minimum/maximum scale 1 and user-scalable=no through viewport meta. Browser may override restrictions; no guaranteed zoom lock or root-cause fix. Retest UP and UL on physical Duo. No data changes. Production accessibility review pending.
