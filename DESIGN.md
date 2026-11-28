@@ -259,3 +259,6 @@ Emoji-free display names; primary groups from shared template-ID catalog, sorted
 
 ### Build 153 — Workouts headline
 Remove My routines section label; move Add routine to shared headline trailing column, compact shared button with 44px target, Workouts only. Existing disabled action remains.
+
+### Build 155 — Empty workout action
+Move Start empty workout to the end of scrollable Workouts content. Centered plain text action with shared blue focus color and standalone Lucide play icon, no surface, circle or outline. Retain global minimum touch target and disabled state until runtime exists. Routine Start buttons unchanged.

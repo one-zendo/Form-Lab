@@ -494,3 +494,6 @@ Moved Add routine to Workouts headline; removed redundant section label. No hard
 
 ## Build 154
 Fix routine Start surface being resized to icon dimensions; use shared icon factory for dynamic icons. Actions remain disabled. Browser acceptance pending.
+
+## Build 155
+Move empty workout action to bottom, remove filled surface, use standalone play icon. No data or hardware changes. CI and physical acceptance pending.
