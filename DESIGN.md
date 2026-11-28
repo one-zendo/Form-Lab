@@ -112,15 +112,15 @@ Use official Lucide 0.468.0, pinned locally. `src/icons.js` is the single regist
 
 ### Global typography
 
-Approved FORM typography, inspired by the supplied ChatGPT screenshots; not verified proprietary font tokens. Reference sizes and line heights below are CSS logical pixels at the default 16 px browser root. Use the Apple system font stack (-apple-system, BlinkMacSystemFont, system-ui, sans-serif), default letter spacing, relative rem font sizes and unitless line-height ratios. Respect user text scaling and allow content to grow; do not alter approved surface geometry or semantic paint. Numeric metrics, weights, repetitions and timers use tabular numerals (opt in with data-numerals=tabular). Each role is defined once at the CSS root; consumers inherit or select the role using data-type. No page-local font sizes or line heights.
+Approved FORM typography, inspired by the supplied ChatGPT screenshots; not verified proprietary font tokens. Reference sizes and line heights below are CSS logical pixels at the default 16 px browser root. Use the Apple system font stack (-apple-system, BlinkMacSystemFont, system-ui, sans-serif), default letter spacing except the signature page headline, relative rem font sizes and unitless line-height ratios. Respect user text scaling and allow content to grow; do not alter approved surface geometry or semantic paint. Numeric metrics, weights, repetitions and timers use tabular numerals (opt in with data-numerals=tabular). Each role is defined once at the CSS root; consumers inherit or select the role using data-type. No page-local font sizes or line heights.
 
 | Role | Size | Weight | Line height |
 | --- | ---: | ---: | ---: |
 | display metric | 36 | 600 | 44 |
 | display headline | 30 | 600 | 36 |
 | large title | 24 | 600 | 30 |
-| page headline | 20 | 500 | 26 |
-| card title | 20 | 600 | 26 |
+| page headline | 26 | 600 | 32 |
+| card title | 18 | 500 | 24 |
 | body | 19 | 400 | 27 |
 | button | 19 | 500 | 24 |
 | secondary | 16 | 400 | 22 |
@@ -247,3 +247,6 @@ Only FL1 Safari top offset changes from 26 to 5 px, with local headline axis 18 
 
 ### Build 149 — FL1 Safari camera-centered composition
 Apply the proposed Native camera-aware composition to FL1 Safari only: align the shared 22 px headline axis to the physical camera center at y=48 using a 26 px top offset; retain 8 px content margin within the existing 84 px left Safari exclusion (physical leading edge 92 px). The camera remains outside the drawable viewport. Remove Build 148's FL1-specific 18 px CSS axis override entirely; use the shared headline rule. The 44 px minimum row and 12 px content gap place the initial card top at nominal y=82, subject to safe area and wrapping. Native and all other profiles unchanged. No attempt to draw into system-owned space. Physical acceptance pending.
+
+### Build 150 — Signature headline
+Supersedes prior headline typography: uppercase page title, 26 CSS px / 32 line height, weight 600, tracking −0.7 px; card title 18 / 24, weight 500. Signature path 22 px, stroke 3 px, rounded caps, 10 px leading column (7 px clear gap). Preserve SVG box, signature anchor, existing headline axes, top offsets, date and build baseline, wrapping and navigation. Browser and physical acceptance pending.

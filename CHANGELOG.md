@@ -479,3 +479,6 @@ Match FP Safari top and internal axis in FL1 Safari only; retain camera exclusio
 
 ## Build 149 — FL1 Safari camera-centered headline
 Apply Native camera-aware composition within Safari's protected viewport; remove obsolete FL1 headline-axis CSS override and retain shared typography and geometry.
+
+## Build 150 — Signature headline
+Approved uppercase shared page headline and lighter card title; tighter signature spacing, unchanged hardware and layout profiles. Updated release metadata and static assertions. Browser and physical acceptance pending.
