@@ -455,3 +455,6 @@ Apply approved 20 px headline, 20 px signature and raised FP Safari alignment; r
 
 ## Build 141 — Portrait navigation safe-area alignment
 FP Safari and UP Native/Safari navigation use zero additional bottom clearance while retaining system safe insets. Preserve landscape and rail anchors, content clearance, glass, and geometry.
+
+## Build 142 — Adaptive Glass Rim
+Increase navigation edge separation globally with theme-adaptive 1 px shared SVG stroke and subtle directional highlight. Preserve all geometry and safe-area anchors.

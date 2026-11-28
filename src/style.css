@@ -84,8 +84,8 @@ nav[data-drag=true] #nav-indicator>.form-surface>path{fill:color-mix(in srgb,var
 nav button>svg[data-lucide]{width:var(--icon-nav);height:var(--icon-nav)}
 
 /* Adaptive Studio Glass: shared material, independent of geometry. */
-:root{--glass-blur:24px;--glass-saturation:160%;--glass-headline-saturation:125%;--glass-headline-tint:rgba(245,245,247,.88);--glass-nav-tint:rgba(255,255,255,.54);--glass-nav-light:rgba(255,255,255,.19);--glass-rim:rgba(255,255,255,.85);--glass-shadow:0 4px 12px rgba(0,0,0,.06);--glass-selection-light:rgba(255,255,255,.56);--glass-selection-dark:rgba(161,161,172,.15);--glass-selection-rim:rgba(255,255,255,.69)}
-@media(prefers-color-scheme:dark){:root{--glass-headline-tint:rgba(0,0,0,.87);--glass-nav-tint:rgba(28,28,30,.57);--glass-nav-light:rgba(255,255,255,.06);--glass-rim:rgba(255,255,255,.16);--glass-shadow:0 4px 12px rgba(0,0,0,.25);--glass-selection-light:rgba(255,255,255,.16);--glass-selection-dark:rgba(255,255,255,.047);--glass-selection-rim:rgba(255,255,255,.15)}}
+:root{--glass-blur:24px;--glass-saturation:160%;--glass-headline-saturation:125%;--glass-headline-tint:rgba(245,245,247,.88);--glass-nav-tint:rgba(255,255,255,.54);--glass-nav-light:rgba(255,255,255,.19);--glass-rim:rgba(100,100,115,.27);--glass-rim-light:rgba(255,255,255,.44);--glass-shadow:0 4px 12px rgba(0,0,0,.06);--glass-selection-light:rgba(255,255,255,.56);--glass-selection-dark:rgba(161,161,172,.15);--glass-selection-rim:rgba(255,255,255,.69)}
+@media(prefers-color-scheme:dark){:root{--glass-headline-tint:rgba(0,0,0,.87);--glass-nav-tint:rgba(28,28,30,.57);--glass-nav-light:rgba(255,255,255,.06);--glass-rim:rgba(255,255,255,.30);--glass-rim-light:rgba(255,255,255,.09);--glass-shadow:0 4px 12px rgba(0,0,0,.25);--glass-selection-light:rgba(255,255,255,.16);--glass-selection-dark:rgba(255,255,255,.047);--glass-selection-rim:rgba(255,255,255,.15)}}
 /* Overlay both shell grid rows; reserve the measured header extent inside scrolling content. */
 #shell[data-glass-ready=true]>#scroll{position:absolute;inset:0;padding-top:var(--headline-reserve)}
 #shell[data-glass-ready=true]>header{grid-area:1/1/2/2;position:relative;z-index:4;pointer-events:none}
@@ -93,7 +93,7 @@ nav button>svg[data-lucide]{width:var(--icon-nav);height:var(--icon-nav)}
 /* The navigation clip uses the exact existing SVG surface path, never a second radius. */
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  #shell[data-glass-ready=true][data-scrolled=true]>header::before{background:var(--glass-headline-tint);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-headline-saturation));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-headline-saturation))}
- #shell>nav[data-glass-clip=true]::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:var(--glass-nav-clip);background:linear-gradient(160deg,var(--glass-nav-light),transparent 55%),var(--glass-nav-tint);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturation));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturation))}
+ #shell>nav[data-glass-clip=true]::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:var(--glass-nav-clip);background:linear-gradient(180deg,var(--glass-rim-light),transparent 4px),linear-gradient(160deg,var(--glass-nav-light),transparent 55%),var(--glass-nav-tint);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturation));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturation))}
  #shell>nav[data-glass-clip=true]>.form-surface>path{fill:transparent;stroke:var(--glass-rim)}
  #shell>nav[data-glass-clip=true]>.form-surface{filter:drop-shadow(var(--glass-shadow))}
 }
