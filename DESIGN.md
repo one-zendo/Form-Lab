@@ -289,3 +289,6 @@ Both Home cards use shared theme surface, 28px continuous radius, 16px internal 
 
 ## Build 96 — Home outline paint and orange today ring
 Safari fallback Home outline is painted on an independent unrounded, pointer-transparent foreground pseudo-element, aligned to the border box and clipped by the continuous path, not the rounded background paint area. Use fractional measured bounds. Keep 28px radius and 1px border, white/shared theme surfaces. Today uses a 2px orange #FF9500 outer ring with 2px separation, including completed days; green fill and white check remain. Physical acceptance pending.
+
+## Build 97 — Orange streak and independent Home card paint (approved)
+Completed days solid orange #D66A00 with white checks (darker than reference orange for check contrast), flame and current-day outer ring #FF9500, neutral inactive days and bold current weekday. Home cards retain 28px continuous cubic reference, 1px outline, shared theme surface and existing layout. Paint fill and inset stroke together in one unrounded SVG pseudo-element, without clipping the host or using its rounded background. This path is used for Home on both native-corner-capable and fallback browsers; ordinary round CSS border remains the no-script fallback. Other components keep their current corner behavior. Physical verification pending.

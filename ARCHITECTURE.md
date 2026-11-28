@@ -115,3 +115,5 @@ Build 94 adds shared metric, supporting and trend typography tokens and adopts s
 Build 95 unifies Home surfaces and uses the same continuous fallback path for border and clipping. CSS-only streak presentation changes; history controller untouched.
 
 Build 96 separates fallback Home outline paint from rounded background clipping; shared corner measurement uses fractional bounds. Streak date ring is CSS-only.
+
+Build 97 separates Home card material entirely into one SVG fill/stroke paint layer, preserving host layout and controls. No history or storage changes.

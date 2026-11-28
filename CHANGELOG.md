@@ -306,3 +306,6 @@ Compact green consistency card, shared filled Home surfaces and continuous corne
 
 ## Build 96
 Repair persistent Home corner outline clipping using independent foreground paint; orange current-day ring with green completed fill. No training or storage changes. Browser, deployment and physical acceptance pending.
+
+## Build 97
+Orange filled streak days and orange flame/current-day ring. Replace Home card host clipping with single independent SVG fill/stroke layer. Retain 28px radius and shared material. Browser/deployment/physical acceptance pending.

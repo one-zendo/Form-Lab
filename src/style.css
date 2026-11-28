@@ -67,7 +67,7 @@ button{font-weight:var(--weight-medium)}nav button,#timer button,#week-days butt
 #home-dashboard .progress-detail>span:last-child{color:var(--home-muted);font-size:20px;font-weight:400;line-height:1}
 #home-dashboard .progress-detail svg{width:16px;height:16px}
 #performance-detail svg{color:var(--home-blue)}
-#streak-card .home-card-label svg{color:var(--home-green)}
+#streak-card .home-card-label svg{color:var(--streak-accent)}
 #performance-card{min-height:324px}
 #performance-card .progress-segments{display:flex;align-items:center;justify-content:flex-start;gap:4px;flex-wrap:wrap;min-width:0}
 .progress-segments button{flex:0 1 auto;background:transparent;color:var(--home-muted);border-radius:var(--capsule);min-height:32px;padding:4px 14px;font-size:var(--type-body);line-height:1.2;white-space:nowrap;font-weight:500}
@@ -88,7 +88,7 @@ button{font-weight:var(--weight-medium)}nav button,#timer button,#week-days butt
 #week-days .day-dot svg{width:16px;height:16px;max-width:65%}
 #week-days .day-dot i{width:4px;height:4px;border-radius:50%;background:currentColor}
 #week-days .today{color:var(--home-text);font-weight:600}
-#week-days .today .day-dot{outline:2px solid #ff9500;outline-offset:2px;box-shadow:none}
+#week-days .today .day-dot{outline:2px solid var(--streak-accent);outline-offset:2px;box-shadow:none}
 #week-summary:not([hidden]){font-size:var(--type-support);line-height:1.2;color:var(--home-muted)}
 nav button[data-destination]{display:flex;flex-direction:column;justify-content:center;gap:1px}
 nav .nav-label{font-size:10px;line-height:1.1}
@@ -194,7 +194,10 @@ nav button[data-destination]{position:relative;z-index:1;transition:transform 15
 :root{--headline-build-line:14px}.headline-build{display:block;font-size:var(--type-micro);line-height:var(--headline-build-line);font-weight:400;color:var(--muted);white-space:nowrap}#scroll>header>.headline-build{margin-left:calc(var(--headline-glyph-width) + var(--headline-optical-offset))}.routine-headline{grid-template-rows:var(--headline-action) var(--headline-build-line);height:calc(var(--headline-action) + var(--headline-build-line));min-height:calc(var(--headline-action) + var(--headline-build-line));max-height:calc(var(--headline-action) + var(--headline-build-line))}.routine-headline>.headline-build{grid-column:2;grid-row:2;translate:var(--headline-optical-offset) 0}
 
 /* Build 95: compact green streak, common Home material. */
-#home-dashboard{--streak-complete:#248a3d}#home-dashboard #streak-card{gap:12px}
+#home-dashboard{--streak-complete:#d66a00;--streak-accent:#ff9500}#home-dashboard #streak-card{gap:12px}
 
 /* Build 96: paint Home outlines on an independent unrounded foreground, clipped only by the continuous path. */
-@supports not (corner-shape:squircle){#home-dashboard article[data-continuous-corner=outlined]:not(:focus-visible){position:relative;background-image:none}#home-dashboard article[data-continuous-corner=outlined]:not(:focus-visible)::after{content:'';position:absolute;inset:calc(-1 * var(--outline-width));border-radius:0;background:var(--continuous-outline) center/100% 100% no-repeat;pointer-events:none;z-index:1}}
+/* Home uses one SVG paint surface, independent of CSS rounded background clipping. */
+#home-dashboard article{corner-shape:round}
+#home-dashboard article[data-home-corner]{position:relative;isolation:isolate;clip-path:none;background:transparent;border-color:transparent}
+#home-dashboard article[data-home-corner]::before{content:'';position:absolute;inset:calc(-1 * var(--outline-width));border-radius:0;background:var(--home-corner-paint) center/100% 100% no-repeat;pointer-events:none;z-index:-1}
