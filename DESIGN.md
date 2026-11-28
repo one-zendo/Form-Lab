@@ -27,7 +27,7 @@ All dimensions are CSS logical pixels, not verified native points.
 | Continuous buttons (all sizes and semantic variants) | Button radius |
 | Circles and capsules | True circular arcs; radius equals half the shorter drawable dimension |
 
-Circles and capsules use the same renderer and geometry reference inset. No separate compact radius or legacy card radii.
+Circles and capsules use the same renderer and geometry reference inset. Renderer implementation reads geometry tokens from the document root, measures fractional rendered bounds, maps explicit surface families to the shared formula, and observes new, resized and revealed surfaces. Semantic state is not a geometry input. Circle hosts must be square; unknown or invalid geometry is not rendered. Existing control dimensions are unchanged until dimension enforcement. No separate compact radius or legacy card radii.
 
 ### Sizes
 
