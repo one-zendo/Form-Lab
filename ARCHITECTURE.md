@@ -31,3 +31,5 @@ Build 122 replaces the persistent build-marker margin with collapsible inline wh
 Build 123 uses the existing hardware read result and HTML build meta to populate one shared headline-build node on every refresh. Hardware.reviewLabel formats the existing classification, with Unknown fallback; no detection or layout geometry changes. Review-only metadata uses existing styles unchanged.
 
 Build 125 restores Build 123 hardware detector and diagnostics exactly, and changes only the viewport meta zoom request plus release metadata, documentation and tests. Browser enforcement and physical acceptance are pending; no gesture interception.
+
+Build 152: src/muscles.js owns read-only routine summaries and curated template-ID classification; unknown IDs remain unclassified. No external library or mutation. Recompute on render; future routine editing must invoke rendering.

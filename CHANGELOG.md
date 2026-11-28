@@ -485,3 +485,6 @@ Approved uppercase shared page headline and lighter card title; tighter signatur
 
 ## Build 151 — Workouts layout
 Added approved adaptive Workouts layout with read-only saved routines and explicit empty state. Shared global geometry and typography; unavailable actions disabled. No storage writes. Static assertions updated; browser and physical acceptance pending.
+
+## Build 152
+Approved routine cards, emoji-free presentation and shared curated primary-muscle classification. No runtime editing or start action. Static tests added; CI and physical acceptance pending.

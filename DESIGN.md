@@ -253,3 +253,6 @@ Supersedes prior headline typography: uppercase page title, 26 CSS px / 32 line 
 
 ### Build 151 — Workouts layout
 Supersedes empty Workouts scope: primary Start empty workout, My routines with add control, saved routine cards from the existing read-only history dataset, empty state, grouped library and history. Stack FP/UP; two-column routine grid FL1/FL2/UL. All surfaces inherit global tokens and renderer. Layout-only review: actions disabled until their respective workflows are implemented; no new storage or fabricated routines. Existing headline, hardware and navigation unchanged.
+
+### Build 152 — Routine cards
+Emoji-free display names; primary groups from shared template-ID catalog, sorted by working sets, unknowns explicit. Total set count includes warmups. Shared R24 card, primary R16 Start, caption counts, ellipsis and play icons, divider, adaptive content. Actions remain disabled pending workout runtime. No stored data changes.
