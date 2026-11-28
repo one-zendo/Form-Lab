@@ -47,6 +47,22 @@ Approved rule: define once, inherit everywhere, configure when necessary, and ne
 
 - Compact card padding may be an explicitly reviewed variant; exact values remain open. Button, input and settings padding and other internal spacing remain open. Inter-card spacing belongs to local screen/orientation layout.
 
+### 04 · Semantic button variants
+
+One global button component; semantic purpose selects appearance and behavior, independently of the approved geometry and size tokens. Every page, orientation and environment inherits these variants; no local redefinition.
+
+| Variant | Purpose | Surface | Text |
+| --- | --- | --- | --- |
+| Primary | Main action | Studio foreground fill; no visible outline | Contrasting surface color |
+| Secondary | Alternative action | Studio surface fill; shared outline | Studio foreground |
+| Selection | Mutually exclusive options | Selected: Studio selection fill, no visible outline; unselected: transparent, no outline | Selected: foreground; unselected: muted |
+| Destructive | Removal action | Subtle red tint, no visible outline | Red, with sufficient contrast |
+
+- All variants inherit the shared SVG renderer and standard continuous button radius; size is chosen independently from global size tokens. No new geometry engine or radius.
+- Selection groups expose their selected state accessibly (e.g. aria-pressed on mutually exclusive buttons), retain a single selected option, and update only the relevant selection. Volume/Reps/Time and 1W/1M/1Y use this variant.
+- CSS supplies semantic fill, stroke and foreground tokens to SVG; no competing CSS surface paint. Studio light/dark resolve semantic colors globally. The approved sample uses existing Studio foreground, surface, outline and selection colors; destructive tint reference #FF3B30 at approximately 7% opacity, foreground #D70015 in light and #FF6961 in dark. Check contrast before runtime acceptance.
+- Focus, disabled, pressed and motion details remain open for review; no page-specific state styling. Preserve keyboard accessibility and minimum interactive target.
+
 ## Reference and approval notes
 
 - The continuous curve and Studio outline were calibrated against ChatGPT screenshots; the curve is a squircle-style approximation, not verified ChatGPT internal or native iOS geometry. Studio Dark outline is a retained design value, not a measured guarantee.

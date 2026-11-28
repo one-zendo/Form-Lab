@@ -354,3 +354,6 @@ User requested complete reset while retaining card layouts. Pinned existing layo
 
 ## Build 108 — clean Home and Profile reset
 Promoted approved global system to sole root DESIGN.md; removed separate restart document. Studio only, system light/dark. Home layout and read-only metrics retained; Profile Username and Diagnostics only. Removed legacy interface modules and tests from active tree, available in Git history. No storage migration or deletion. Detail actions deferred; reset integrity CI, deployment and physical checks pending.
+
+## Global design review — semantic buttons (documentation only)
+Approved Primary, Secondary, Selection and Destructive as shared variants of the existing button component. Selection uses selected-only surface without outlines. Geometry and size tokens unchanged; runtime application and contrast verification pending.
