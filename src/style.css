@@ -60,7 +60,7 @@ button{font-weight:var(--weight-medium)}nav button,#timer button,#week-days butt
 :root{--progress-blue:#3487f6;--progress-green:#34c759;--progress-amber:#f5aa42;--progress-purple:#a18af5;--progress-pink:#ff375f}
 
 :root[data-theme=graphite] #home-dashboard{--home-surface:#282b2d;--home-text:#f5f5f5;--home-muted:#999c9e;--home-selection:#2a2a2a;--home-divider:#414446;--home-day-bg:#333537;--home-day-ink:#f5f5f5;--home-day-check:#191b1d;--home-blue:#3487f6;--home-green:#65c466;--progress-blue:#3487f6;--progress-green:#65c466;--line:#414446}
-#home-dashboard article{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--home-surface);color:var(--home-text);justify-content:flex-start}
+#home-dashboard article{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--home-surface);color:var(--home-text);justify-content:flex-start;box-shadow:inset 0 0 0 1px var(--surface-outline)}#home-dashboard #performance-card{background:var(--canvas)}
 #home-dashboard .home-card-label{display:flex;align-items:center;gap:8px;flex:none;min-width:0;line-height:1.2}
 #home-dashboard .progress-detail{background:transparent;color:var(--home-text);min-height:0;padding:0;text-align:left;font-size:var(--home-heading);font-weight:var(--weight-semibold);letter-spacing:-.25px;width:100%}
 #home-dashboard .progress-detail>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}

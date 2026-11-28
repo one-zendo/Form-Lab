@@ -101,3 +101,5 @@ Build 87 consolidates routine card radii into global --card and separates intern
 Build 88 derives routine presentation and last-trained labels from existing data; new active and completed sessions retain the originating routine_id. Legacy records are unchanged.
 
 Build 89 refines existing appearance tokens, matching startup Safari tint and routine Start presentation. No new state, layout ownership or controllers.
+
+Build 90 changes Home chart presentation in history.js and card paint in style.css only.

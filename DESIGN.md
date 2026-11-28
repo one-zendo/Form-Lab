@@ -267,3 +267,7 @@ Two equal columns across all profiles, 8px grid gap, stretched equal-height card
 
 ## Build 89 — FORM art direction (approved)
 Approved FORM art direction: Apple-native clarity, architectural precision and athletic energy. Studio porcelain canvas #F5F5F7, silver line #D8DADD, Graphite canvas #191B1D, surface #282B2D, lime #D5F578. Semantic chart blue #3487F6, green retains existing theme contrast variants, amber #F5AA42, purple #A18AF5. Routine Start uses shared primary/on-primary tokens. Preserve existing Studio system-following behavior, Obsidian option, text contrast tokens, typography sizes, motion, layout and hardware calibration; no storage or workout logic changes. Existing theme choice is retained. Browser, deployment and physical verification pending.
+
+
+## Build 90 — Home chart and card art direction (approved)
+Home performance chart uses a chronological blue opacity ramp from 35% to 100%, matching the approved reference’s graduated bars. Bar heights, zero handling, bucket labels and metrics remain unchanged. Performance card uses canvas-colored material with a subtle inset outline; consistency retains filled material with the same outline. Preserve card geometry, chart dimensions, timer, navigation, theme selection and all data. No circular timer redesign in this change. Browser and physical verification pending.
