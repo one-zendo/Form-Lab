@@ -33,7 +33,7 @@ assert.match(css,/\[data-variant\]>\.form-surface>path/);
 });
 
 test('semantic button appearances use a shared direct surface and explicit assignments',()=>{
- const rule=selector=>{const start=css.indexOf(selector+'{');assert.ok(start>=0,selector);return css.slice(start+selector.length+1,css.indexOf('}',start));};
+ const rule=selector=>{const matches=[...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m=>m[1].trim()===selector);assert.equal(matches.length,1,selector);return matches[0][2];};
  const expected={
  primary:['var(--ink)','none','var(--surface)'],
  secondary:['var(--surface)','var(--outline)','var(--ink)'],
@@ -66,7 +66,7 @@ test('destructive text contrast against tinted Studio surfaces',()=>{
 });
 
 test('shared component dimensions and independent compact hit targets',()=>{
- const rule=selector=>{const start=css.indexOf(selector+'{');assert.ok(start>=0,selector);return css.slice(start+selector.length+1,css.indexOf('}',start));};
+ const rule=selector=>{const matches=[...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m=>m[1].trim()===selector);assert.equal(matches.length,1,selector);return matches[0][2];};
  assert.match(rule('button'),/min-height:var\(--target\);min-width:var\(--target\)/);
  assert.match(rule('[data-surface=button],[data-surface=capsule],[data-surface=circle]'),/--visible-height:var\(--standard\);min-height:max\(var\(--visible-height\),var\(--target\)\)/);
  assert.equal(rule('[data-surface=button][data-size=compact],[data-surface=capsule][data-size=compact]'),'--visible-height:var(--compact)');

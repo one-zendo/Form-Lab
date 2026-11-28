@@ -375,3 +375,5 @@ Implemented global Primary, Secondary, Selection and Destructive CSS variants; r
 
 ## Build 112 — Step 05: component dimensions
 Removed Home selector height override; standard button/capsule size is inherited globally with compact and large configuration, independent compact paint and minimum hit host, standard square circles, shared input and settings minimums and 44-by-44 diagnostic checkbox targets. Centralized content-card/settings inset selector while retaining provisional navigation container padding. Renderer measures compact paint independently without changing the curve formula or semantic appearances. Existing internal padding, typography and local arrangements retained; no new controls, hardware or storage changes. Added static dimension regressions. Browser measurement and physical acceptance pending; Step 06 deferred.
+
+Build 112 verification correction: initial CI passed six tests but the new dimension assertion selected a comma-list suffix rather than the exact circle selector. Corrected the test helper to require an exact unique selector, preserving every dimension assertion; no runtime changes.
