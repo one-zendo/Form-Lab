@@ -339,3 +339,6 @@ Fix compact routine/editor article padding conflict; consolidate shared SVG surf
 
 ## Build 107 — Build 106 stabilization
 Chromium Build 106 failed at transient editor dialog removal after Escape; WebKit timed out returning Home after the editor sequence. Replace deferred-only modal cleanup with one idempotent synchronous dismissal path for Escape/outside/selection, retaining native close cleanup. Regression tests wait for detachment, assert removal/focus restoration, exercise outside dismissal and assert unchanged editor cancellation returns to library with no open modal. All original assertions retained; profile logging added. No CSS, design geometry, storage or workout engine changes. Browser and deployment verification pending; local repository access unavailable.
+
+## Restart design review — simplified global tokens (documentation only)
+Approved consolidation into Geometry, Sizes and Spacing in design/restart/DESIGN.md. All existing approved values and component inheritance retained; settings minimum row height references large size, and circular/capsule defaults reference standard size. Screenshot-derived estimates distinguished from FORM design choices. Existing runtime design authority, application, build number and storage unchanged. No runtime verification claimed.
