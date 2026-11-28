@@ -333,3 +333,6 @@ Align visible header signature to Home/Workouts outer card edge; consolidate dup
 
 ## Build 105
 Align Home greeting and build label to both cards' inner content edge using shared padding and outline tokens. No card size, hardware or data changes. Browser and physical acceptance pending.
+
+## Build 106
+Fix compact routine/editor article padding conflict; consolidate shared SVG surface class, redundant settings/date/theme declarations, remove nine unused tokens and redundant hidden selectors. Correct stale browser assertions to approved current Home/Workouts behavior; add explicit routine/editor padding and margin checks. Preserve legacy geometry for unmigrated cards. Archive full historical design and consolidate active standards. Browser/deployment and physical acceptance pending.

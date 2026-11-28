@@ -10,12 +10,12 @@ return 'M '+p(r,0)+' L '+p(w-r,0)+' C '+p(w-k,0)+' '+p(w,k)+' '+p(w,r)+' L '+p(w
 }
 function capsule(w,h,i=0){w-=2*i;h-=2*i;if(!(w>0&&h>0))return '';const r=Math.min(w,h)/2,p=(x,y)=>[+(x+i).toFixed(3),+(y+i).toFixed(3)].join(' '),a=' A '+r+' '+r+' 0 0 1 ';return 'M '+p(r,0)+' L '+p(w-r,0)+a+p(w,r)+' L '+p(w,h-r)+a+p(w-r,h)+' L '+p(r,h)+a+p(0,h-r)+' L '+p(0,r)+a+p(r,0)+' Z';}
 if(typeof module==='object'&&module.exports){module.exports={curve,capsule};return;}
-/* Home: one inline SVG owns fill and stroke; CSS tokens supply colors. */
+/* Shared opt-in surfaces: one SVG owns fill and stroke. */
 if(window.ResizeObserver){
 const cards=document.querySelectorAll('[data-form-card]');
 const sizes=new WeakMap();
 function renderCard(card){
-const svg=card.querySelector('.home-card-surface,.form-bar-surface'),s=getComputedStyle(card),w=card.getBoundingClientRect().width,h=card.getBoundingClientRect().height,r=parseFloat(s.getPropertyValue('--form-card-radius')),control=parseFloat(s.getPropertyValue('--form-card-curve')),sw=parseFloat(s.getPropertyValue('--outline-width'));
+const svg=card.querySelector('.form-surface'),s=getComputedStyle(card),w=card.getBoundingClientRect().width,h=card.getBoundingClientRect().height,r=parseFloat(s.getPropertyValue('--form-card-radius')),control=parseFloat(s.getPropertyValue('--form-card-curve')),sw=parseFloat(s.getPropertyValue('--outline-width'));
 if(!svg||!Number.isFinite(sw)||!Number.isFinite(r)||!Number.isFinite(control)||!w||!h)return;
 const isCapsule=card.dataset.formCard==='capsule';const key=[w,h,r,sw,control,isCapsule].join(':');if(sizes.get(card)===key)return;
 const d=isCapsule?capsule(w,h,sw/2):curve(w,h,r,sw/2,control);if(!d)return;
@@ -26,8 +26,8 @@ const cardResize=new ResizeObserver(entries=>{for(const e of entries)renderCard(
 for(const card of cards){renderCard(card);cardResize.observe(card);}
 }
 if(!window.CSS||!window.ResizeObserver||CSS.supports('corner-shape','squircle')||!CSS.supports('clip-path','path("M 0 0 L 1 0 L 1 1 Z")'))return;
-const selector='article,.settings-group,nav .destinations,.set,dialog,button,input:not([type=checkbox]):not([type=radio]),textarea,.theme-swatch,#theme-options label';
-const excluded='[data-form-card],#home-dashboard,#home-dashboard *,#timer,#timer *,nav,nav *:not(.destinations),#week-days *, .progress-segments *, .routine-headline>button';
+const selector='article,.settings-group,.set,dialog,button,input:not([type=checkbox]):not([type=radio]),textarea,.theme-swatch,#theme-options label';
+const excluded='[data-form-card],#home-dashboard,#home-dashboard *,#timer,#timer *,nav,nav *,#week-days *, .progress-segments *, .routine-headline>button';
 const watched=new Set();let frame=0;
 function paint(el){
 el.removeAttribute('data-continuous-corner');
