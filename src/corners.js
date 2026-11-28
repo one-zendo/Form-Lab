@@ -9,6 +9,20 @@ const k=r*.48,p=(x,y)=>[+(x+i).toFixed(3),+(y+i).toFixed(3)].join(' ');
 return 'M '+p(r,0)+' L '+p(w-r,0)+' C '+p(w-k,0)+' '+p(w,k)+' '+p(w,r)+' L '+p(w,h-r)+' C '+p(w,h-k)+' '+p(w-k,h)+' '+p(w-r,h)+' L '+p(r,h)+' C '+p(k,h)+' '+p(0,h-k)+' '+p(0,h-r)+' L '+p(0,r)+' C '+p(0,k)+' '+p(k,0)+' '+p(r,0)+' Z';
 }
 if(typeof module==='object'&&module.exports){module.exports={curve};return;}
+/* Home: one inline SVG owns fill and stroke; CSS tokens supply colors. */
+if(window.ResizeObserver){
+const cards=document.querySelectorAll('#home-dashboard .home-card');
+const sizes=new WeakMap();
+function renderCard(card){
+const svg=card.querySelector('.home-card-surface'),s=getComputedStyle(card),w=card.getBoundingClientRect().width,h=card.getBoundingClientRect().height,r=parseFloat(s.getPropertyValue('--card')),sw=parseFloat(s.getPropertyValue('--outline-width'));
+if(!svg||!Number.isFinite(sw)||!Number.isFinite(r)||!w||!h)return;
+const key=[w,h,r,sw].join(':');if(sizes.get(card)===key)return;
+const d=curve(w,h,r,sw/2);if(!d)return;
+svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.querySelector('path').setAttribute('d',d);card.setAttribute('data-card-ready','');sizes.set(card,key);
+}
+const cardResize=new ResizeObserver(entries=>{for(const e of entries)renderCard(e.target);});
+for(const card of cards){renderCard(card);cardResize.observe(card);}
+}
 if(!window.CSS||!window.ResizeObserver||CSS.supports('corner-shape','squircle')||!CSS.supports('clip-path','path("M 0 0 L 1 0 L 1 1 Z")'))return;
 const selector='article,.settings-group,nav .destinations,.set,dialog,button,input:not([type=checkbox]):not([type=radio]),textarea,.theme-swatch,#theme-options label';
 const excluded='#home-dashboard,#home-dashboard *,#timer,#timer *,nav,nav *:not(.destinations),#week-days *, .progress-segments *, .routine-headline>button';

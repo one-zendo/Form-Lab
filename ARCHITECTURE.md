@@ -119,3 +119,5 @@ Build 96 separates fallback Home outline paint from rounded background clipping;
 Build 97 separates Home card material entirely into one SVG fill/stroke paint layer, preserving host layout and controls. No history or storage changes.
 
 Build 98 removes Home-specific SVG painting from corners.js and makes Home dashboard surfaces CSS-only. Existing non-Home progressive enhancement remains isolated. No state or storage changes.
+
+Build 99 introduces one opt-in inline SVG card surface in corners.js for Home. ResizeObserver updates measured path/viewBox only on dimension/token changes; inherited CSS colors update directly. Legacy renderer excludes Home. No state or storage changes.

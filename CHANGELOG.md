@@ -312,3 +312,6 @@ Orange filled streak days and orange flame/current-day ring. Replace Home card h
 
 ## Build 98
 Home CSS-first simplification: one material/border/radius, native continuous corners with standard rounded fallback, no Home JS painting, consolidated streak tokens and stale date declarations. Browser checks now assert actual CSS paint and lack of generated corner layers; Build 97 unit passed and both browser jobs failed, exact failure logs not available at edit time. No training data or layout calibration changes. Physical acceptance pending.
+
+## Build 99
+Unified responsive inline SVG Home card paint; generic CSS paint excluded; mutually exclusive initialization fallback. Retains existing layout and data. Build 98 unit passed, Chromium and WebKit failed (exact logs unverified). Build 99 browser/deployment and physical acceptance pending.
