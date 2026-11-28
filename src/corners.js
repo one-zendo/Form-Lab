@@ -33,8 +33,10 @@ return {card:n('--card-radius'),button:n('--button-radius'),ratio:n('--curve-rat
 }
 function render(el,t=readTokens()){
 if(!el.isConnected)return;
-const {width:w,height:h}=el.getBoundingClientRect();
-if(!(w>0&&h>0))return;
+const {width:w,height:hostHeight}=el.getBoundingClientRect();
+if(!(w>0&&hostHeight>0))return;
+const compact=el.dataset.size==='compact'&&['button','capsule'].includes(el.dataset.surface);
+const h=compact?parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--compact')):hostHeight;
 const path=surfacePath(el.dataset.surface,w,h,t);
 if(!path){el.querySelector(':scope > .form-surface')?.remove();cache.delete(el);return;}
 let svg=el.querySelector(':scope > .form-surface');
@@ -52,6 +54,6 @@ for(const el of document.querySelectorAll(selector)){if(!watched.has(el)){watche
 let queued=false;function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();});}
 if(typeof MutationObserver==='function')new MutationObserver(records=>{
 if(records.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches(selector)||n.querySelector(selector)))))schedule();
-}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['data-surface','hidden','style','class']});
+}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['data-surface','data-size','hidden','style','class']});
 addEventListener('labgeometry',schedule);addEventListener('resize',schedule);refresh();
 })();
