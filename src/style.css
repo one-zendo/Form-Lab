@@ -63,3 +63,7 @@ nav[data-drag=true] #nav-indicator>.form-surface>path{fill:color-mix(in srgb,var
 /* Hide scroll indicators without disabling scrolling. */
 #shell>#scroll{scrollbar-width:none}
 #shell>#scroll::-webkit-scrollbar{display:none}
+
+/* Navigation has its own selection feedback; avoid native tap flash and duplicate press paint. */
+#shell{-webkit-tap-highlight-color:transparent}
+#shell>nav button[data-nav]>.form-surface>.form-press-layer>.form-press{opacity:0}

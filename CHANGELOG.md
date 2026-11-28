@@ -431,3 +431,6 @@ Explicit shell-owned navigation selector outranks the shared relative surface ru
 
 ## Build 133 — Hide scroll indicators
 Hide app content scrollbars in all orientations while retaining scrolling and navigation placement.
+
+## Build 134 — Tap feedback correction
+Suppress Safari native tap highlight within the shell and duplicate global press paint on navigation only; retain Studio Glass selection motion and normal press feedback elsewhere.
