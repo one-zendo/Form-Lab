@@ -260,3 +260,7 @@ Match horizontal dock to Diagnostics settings card geometry, retain rail calibra
 
 ## Build 83
 Approved compact Workouts cards and adaptive grid, shared tokens and Lucide controls. Browser and deployment verification pending.
+
+
+## Build 84
+Approved compact routine cards; obsolete count/play CSS and markup removed. Browser regression expectations updated for new approved measurements, wrapped summary and 44px hit targets. JavaScript syntax and static checks passed; CI, deployment and physical acceptance pending.

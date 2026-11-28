@@ -89,3 +89,5 @@ Build 74: navigation material consumes shared settings surface and outline token
 Build 80 shares headline-row/form-headline CSS between shell and dynamically generated detail headers; history retains navigation handlers.
 
 Build 83 replaces routine library inline presentation with shared CSS classes; existing create/edit/start/resume handlers and storage remain unchanged.
+
+Build 84 changes routine-library presentation only: summary text derived from existing exercise entries and compact CSS tokens; no storage or workout-engine changes.

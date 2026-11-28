@@ -243,3 +243,7 @@ Horizontal dock matches single-row settings card: 56px inner row plus 2px outlin
 
 ## Build 83 — Approved Workouts library
 Compact routine cards inherit 28px continuous corners, 16px padding, 1px outline, settings surface, 12px layout gap and 19px title. Exercise list 14/20px, count 13px, bottom-right Start pill 88×36px inside 44px target, top-right pencil 20px, plus 22px, play 16px. No redundant saved-routines heading. FP one column, FL1/FL2/UP two, UL three; calibrated content insets and natural scrolling. Existing handlers and storage retained. Browser and physical acceptance pending.
+
+
+## Build 84 — Compact Workouts cards (approved)
+Supersedes Build 83 card-specific measurements: 24px continuous radius, 12px padding, 8px card and internal gap, 16px medium title, 12px/16px wrapped comma-separated exercise summary, 16px pencil, text-only 64×28px Start capsule in a minimum 44px target. Remove exercise count and play icon. Use full stored names in summary to avoid ambiguous abbreviations; do not rename routines, omit entries, alter sets or mutate data. Existing profile columns, insets, scroll behavior, create/edit/start/resume handlers, themes and hardware calibration preserved. Browser and physical acceptance pending.
