@@ -105,3 +105,5 @@ Build 89 refines existing appearance tokens, matching startup Safari tint and ro
 Build 90 changes Home chart presentation in history.js and card paint in style.css only.
 
 Build 91 changes FP Safari shared headline calibration and shell diagnostic stacking only; date presentation already matches approval. No storage or hardware changes.
+
+Build 92 extends shared folded Safari headline calibration to FL1/FL2; FL2 uses mirrored top reference. No hardware or storage changes.

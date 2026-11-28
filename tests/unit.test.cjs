@@ -11,3 +11,5 @@ test('compact global headline retains camera clearance',()=>{for(const id of Obj
 const Corners=require('../src/corners.js');test('continuous paths clamp to narrow surfaces and keep outline inset',()=>{assert.match(Corners.curve(300,100,28),/^M 35 0 L 265 0 C /);assert.match(Corners.curve(100,40,32),/^M 20 0 L 80 0 C /);assert.match(Corners.curve(300,100,28,.5),/^M 34.875 0.5 L /);assert.equal(Corners.curve(0,40,28),'');});
 
 test('FP Safari headline camera alignment',()=>{assert.equal(L.resolve('FP','Safari').top+22,H.refs.FP.camera[1]);assert.equal(L.resolve('FP','Native').top,8);});
+
+test('folded landscape Safari headline camera reference',()=>{assert.equal(L.resolve('FL1','Safari').top+22,H.refs.FL1.camera[1]);assert.equal(L.resolve('FL2','Safari').top+22,H.refs.FL2.full[1]-H.refs.FL2.camera[1]);assert.equal(L.resolve('FL1','Native').top,76);assert.equal(L.resolve('FL2','Native').top,8);});

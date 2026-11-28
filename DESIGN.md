@@ -274,3 +274,6 @@ Home performance chart uses a chronological blue opacity ramp from 35% to 100%, 
 
 ## Build 91 — FP Safari headline camera alignment (approved)
 FP Safari shared headline row top 26 CSS px, 44px height, nominal center Y48 matching provisional camera axis; top safe inset is a minimum rather than added twice. Other profiles/environments unchanged. Preserve existing vertical signature, 22px/500 greeting, right-aligned bold weekday above regular abbreviated date (13px, two 16px lines), 8px dashboard inset and 12px headline-to-content gap. Diagnostics foreground above ordinary shell UI, pointer-transparent; browser modal top layer remains separate. Physical calibration and browser acceptance pending.
+
+## Build 92 — Folded landscape Safari headline alignment (approved)
+FL1 Safari shares FP nominal 26px headline top and 44px row, center Y48 matching upper camera axis. FL2 Safari mirrors the lower camera reference (466 − 418 = 48px from top), keeping the headline at the top rather than relocating it beside the bottom camera. Use top safe inset as a minimum, preserve existing horizontal insets, rail, date, typography and content gap. Native and unfolded profiles unchanged; physical and browser verification pending.

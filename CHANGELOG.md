@@ -291,3 +291,6 @@ Home performance chart uses a chronological blue opacity ramp from 35% to 100%, 
 
 ## Build 91
 FP Safari headline nominal center aligned with provisional camera Y48; date retains bold weekday above abbreviated date. Diagnostics raised above shell UI. Other layouts and storage unchanged. Browser, deployment and physical acceptance pending.
+
+## Build 92
+FL1/FL2 Safari headline nominal center Y48; FL2 uses mirrored lower camera reference. Preserve Native and unfolded calibration. Browser, deployment and physical acceptance pending.
