@@ -383,3 +383,6 @@ Reviewed authoritative DESIGN.md, shared CSS, renderer, page markup, selection h
 
 ## Build 114 — Global typography
 Saved approved ten-role typography hierarchy and line heights to DESIGN.md. Implemented root-owned relative font tokens, semantic role consumers, shared system font and tabular numeric formatting; removed local font sizes including chart labels. Existing constrained navigation rail maps provisionally to Micro, diagnostic report uses system Micro. Preserved nominal geometry, semantic paint, layout rules, hardware and storage. Added static typography ownership and scale regressions. Browser and physical typography/accessibility acceptance pending.
+
+## Build 115 — Typography verification correction
+Build 114 deployed but reset CI failed because the button typography declaration introduced a second identical button selector. Consolidated it into the existing shared button rule without changing the cascade outcome, approved values or assertions. Build markers advanced for the CSS change; DESIGN.md remains unchanged because its approved rules already require single ownership. Browser and physical verification remain pending.
