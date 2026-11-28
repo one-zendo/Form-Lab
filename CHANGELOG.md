@@ -410,3 +410,6 @@ Separate first-line alignment from wrapping build text; preserve all ten top ref
 
 ## Build 122 — Wrapped build marker alignment
 FP Safari Build 121 screenshot confirms primary headline and signature alignment to camera-center guide. Remove wrapped build indentation via collapsible inline whitespace, retaining shared 8 px inline gap. No change to first-line anchor, calibration, navigation, storage or card design. Static checks and device wrapping acceptance are separate.
+
+## Build 123 — Review orientation metadata
+Add detected orientation and environment beside the build number globally, using the existing detector, shared header and current wrap styles. Unknown fallback, all ten configurations covered by static/unit integrity checks. Build 122 FP Safari wrapped alignment visually accepted from screenshot; longer Build 123 metadata and remaining configurations need physical acceptance. No storage, navigation, hardware or layout changes.
