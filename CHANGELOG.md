@@ -488,3 +488,6 @@ Added approved adaptive Workouts layout with read-only saved routines and explic
 
 ## Build 152
 Approved routine cards, emoji-free presentation and shared curated primary-muscle classification. No runtime editing or start action. Static tests added; CI and physical acceptance pending.
+
+## Build 153
+Moved Add routine to Workouts headline; removed redundant section label. No hardware or data changes. CI and physical acceptance pending.

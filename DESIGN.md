@@ -256,3 +256,6 @@ Supersedes empty Workouts scope: primary Start empty workout, My routines with a
 
 ### Build 152 — Routine cards
 Emoji-free display names; primary groups from shared template-ID catalog, sorted by working sets, unknowns explicit. Total set count includes warmups. Shared R24 card, primary R16 Start, caption counts, ellipsis and play icons, divider, adaptive content. Actions remain disabled pending workout runtime. No stored data changes.
+
+### Build 153 — Workouts headline
+Remove My routines section label; move Add routine to shared headline trailing column, compact shared button with 44px target, Workouts only. Existing disabled action remains.
