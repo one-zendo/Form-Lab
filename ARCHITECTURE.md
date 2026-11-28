@@ -95,3 +95,5 @@ Build 84 changes routine-library presentation only: summary text derived from ex
 Build 85 extends the existing routine draft editor with scoped presentation classes and anchored dialogs. Existing save transaction retained; editor changes do not affect stored records until Done.
 
 Build 86 centralizes displayed workout-title normalization in history.js without storage migration.
+
+Build 87 consolidates routine card radii into global --card and separates internal spacing from inter-card spacing. No controller changes.

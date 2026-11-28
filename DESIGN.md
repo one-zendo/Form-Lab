@@ -255,3 +255,7 @@ Pencil opens dedicated routine-title editor with all exercises expanded, 24px ra
 
 ## Build 86 — Clean workout titles (approved)
 Remove emoji sequences from displayed routine and workout titles, including library, editor, active workout, resume and history. Preserve source records and identifiers; display-only normalization, with original stored title retained until an explicit name edit. No external Hevy changes.
+
+
+## Build 87 — Global card radius and internal measurements (approved)
+Workouts library and exercise-editor cards inherit global --card (28px continuous radius), superseding their local 24px radius. Library card padding 12px, inter-card gap 8px, internal gap 4px, routine title 16px/500, summary 12px/16px, pencil 16px inside 44×44px target, Start text-only 64×28px inside 64×44px target. Retain the final measurement diagram's separate right-aligned Start row, dynamic height, full exercise names, and calibrated profile columns. No storage, hardware or interaction changes.

@@ -272,3 +272,7 @@ Compact expanded exercise editor, set type and rep range menus, rest and notes. 
 
 ## Build 86
 Emoji-free displayed workout titles. Syntax and normalization examples passed; browser and deployment pending.
+
+
+## Build 87
+Apply approved global radius and compact internal alignment; update regression assertions. Static CSS and JavaScript syntax checks passed; CI and deployment pending.
