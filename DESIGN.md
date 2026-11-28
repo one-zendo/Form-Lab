@@ -1,10 +1,28 @@
 # FORM — Design Standard
 
+## 00 · Duo hardware and orientation standard
+
+The following reference dimensions are in points (width × height), distinct from component CSS logical pixels. Native denotes the full-display reference, not a verified native implementation.
+
+| Profile | Orientation | Full display (pt) | Safari drawable (pt) | Safari exclusion |
+| --- | --- | --- | --- | --- |
+| FP | Folded portrait; hinge left, curved edge right | 466 × 678 | 382 × 678 | Right 84 pt |
+| FL1 | Folded landscape; hinge bottom, curved edge top | 678 × 466 | 594 × 466 | Left 84 pt |
+| FL2 | Folded landscape; hinge top, curved edge bottom | 678 × 466 | 594 × 466 | Right 84 pt |
+| UP | Unfolded portrait; vertical fold | 669 × 951 | 669 × 869 | Top 82 pt |
+| UL | Unfolded landscape; horizontal fold | 951 × 669 | 867 × 669 | Right 84 pt |
+
+These are reference calibration targets, not independently measured guarantees. Use canonical SVGs in design/duo. Silver-gray chassis, no black bezel, circular camera. FP hinge left/curve right; FL1 hinge bottom/curve top; FL2 hinge top/curve bottom; UP vertical fold; UL horizontal fold. Folded hinge corner radius 8 pt, outer 59 pt; unfolded 28 pt provisional. Folded camera centers FP (418,48), FL1 (48,48), FL2 (630,418), radius 18.5 pt; unfolded camera unknown. Native safe areas unverified. Never invent geometry.
+
+Canonical hardware assets: `design/duo/FP.svg`, `FL1.svg`, `FL2.svg`, `UP.svg`, `UL.svg` (all in the same directory). Preserve aspect ratios and a consistent physical scale across orientations. Hardware, drawable viewport, application layout and diagnostic overlays are independent; never distort hardware to fit interface content. Keep all UI within the applicable drawable viewport and calibrated safe regions.
+
+Runtime reference: `src/hardware.js` contains full/Safari dimensions and offsets, and distinguishes FL1 at 90° from FL2 at 270° using reported screen orientation; matching tolerance is ±2 CSS px per dimension. These are browser detection conventions, not additional physical measurements. Unknown profiles must remain unknown rather than inventing calibration. `src/layout.js` retains independent orientation/environment placement profiles; do not infer Native calibration from Safari. The existing five hardware assets and ten layout configurations are unchanged.
+
 ## 01 · Global component system
 
 **Permanent rule:** Define once, inherit everywhere, configure when necessary, never duplicate. Every instance of a component family inherits the same geometry, renderer, size conventions and semantic appearance rules across pages, orientations, environments and themes. No local geometry or semantic-style overrides. Future changes require explicit approval at the global owner and propagate to all consumers. Verify inheritance across pages.
 
-All dimensions are CSS logical pixels, not verified native points.
+Component dimensions in this section are CSS logical pixels, not verified native points.
 
 ### Geometry
 

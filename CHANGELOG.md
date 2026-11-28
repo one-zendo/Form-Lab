@@ -398,3 +398,6 @@ Saved approved timing, easing, component transition, loading and reduced-motion/
 
 ## Build 119 — Global navigation
 Approved icon-only Home/Profile navigation with accessible names, decorative icons, shared geometry, sizes, semantic selection and motion. Removed rail text sizing/wrapping and minimum-target override. All ten placement profiles, existing offsets, storage and hardware unchanged. Provisional 24 CSS px icon box fits current rail; optical calibration, browser and physical acceptance pending. No new destinations or choreography.
+
+## Build 119 — Documentation amendment
+Restored the retained Duo hardware and orientation reference to active DESIGN.md section 00, cross-checked against src/hardware.js. Distinguishes physical point references from browser CSS dimensions and retains unverified Native safe areas and unknown unfolded camera positions. Documentation only; no runtime or build-number change.
