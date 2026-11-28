@@ -82,3 +82,24 @@ nav[data-drag=true] #nav-indicator>.form-surface>path{fill:color-mix(in srgb,var
 
 /* Official icon geometry is registry-owned; CSS owns rendered size. */
 nav button>svg[data-lucide]{width:var(--icon-nav);height:var(--icon-nav)}
+
+/* Adaptive Studio Glass: shared material, independent of geometry. */
+:root{--glass-blur:20px;--glass-saturation:160%;--glass-headline-tint:rgba(245,245,247,.78);--glass-nav-tint:rgba(255,255,255,.76);--glass-rim:rgba(255,255,255,.85);--glass-shadow:0 3px 6px rgba(0,0,0,.08)}
+@media(prefers-color-scheme:dark){:root{--glass-headline-tint:rgba(0,0,0,.78);--glass-nav-tint:rgba(28,28,30,.78);--glass-rim:rgba(255,255,255,.16);--glass-shadow:0 3px 12px rgba(0,0,0,.24)}}
+/* Overlay both shell grid rows; reserve the measured header extent inside scrolling content. */
+#shell[data-glass-ready=true]>#scroll{position:absolute;inset:0;padding-top:var(--headline-reserve)}
+#shell[data-glass-ready=true]>header{grid-area:1/1/2/2;position:relative;z-index:4;pointer-events:none}
+#shell[data-glass-ready=true]>header::before{content:'';position:absolute;z-index:-1;pointer-events:none;top:calc(-1 * max(var(--top),var(--safeT)));bottom:calc(-1 * var(--space-content));left:calc(-1 * (var(--safeL) + var(--margin)));right:calc(-1 * (var(--safeR) + var(--rail) + var(--margin)));background:var(--canvas);transition:background-color var(--duration-standard) var(--ease-standard)}
+/* The navigation clip uses the exact existing SVG surface path, never a second radius. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #shell[data-glass-ready=true][data-scrolled=true]>header::before{background:var(--glass-headline-tint);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturation));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturation))}
+ #shell>nav[data-glass-clip=true]::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:var(--glass-nav-clip);background:var(--glass-nav-tint);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturation));backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturation))}
+ #shell>nav[data-glass-clip=true]>.form-surface>path{fill:transparent;stroke:var(--glass-rim)}
+ #shell>nav[data-glass-clip=true]>.form-surface{filter:drop-shadow(var(--glass-shadow))}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ #shell[data-glass-ready=true][data-scrolled=true]>header::before{background:var(--canvas);-webkit-backdrop-filter:none;backdrop-filter:none}
+ #shell>nav[data-glass-clip=true]::before{display:none}
+ #shell>nav[data-glass-clip=true]>.form-surface>path{fill:var(--surface);stroke:var(--outline)}
+ #shell>nav[data-glass-clip=true]>.form-surface{filter:none}
+}

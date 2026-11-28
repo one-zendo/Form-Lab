@@ -446,3 +446,6 @@ Pin official Lucide 0.468.0 SVG geometry locally; centralize named UI icons and 
 
 ## Build 138 — Persistent shared headline
 Move shared header outside scrolling content; use a natural-height shell grid row with existing calibrated margins and gap. Preserve navigation anchors, scroll indicators, icons, and card alignment.
+
+## Build 139 — Adaptive Studio Glass
+Shared headline and navigation material tokens, measured headline reserve with content passing beneath, exact SVG navigation clip, light/dark and accessibility fallbacks. Preserve geometry, card surfaces and existing navigation motion.
