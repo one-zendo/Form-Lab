@@ -360,3 +360,6 @@ Approved Primary, Secondary, Selection and Destructive as shared variants of the
 
 ## Global design review — unified button radius (documentation only)
 Approved the existing 16 px nominal continuous squircle-style button radius for compact, standard and large buttons across all semantic variants. Shared dimension clamp retained; true circles/capsules unchanged. No new radius token or runtime change.
+
+## Step 01 — Design specification cleanup (documentation only)
+Consolidated global inheritance, rendering ownership, geometry, sizes, spacing and semantic variants; moved appearance colors to their single owner; grouped unresolved items and calibration notes. Clarified that outline visibility does not alter the shared geometry reference inset. All approved measurements, semantic variants, Studio-only behavior, page scope and layout baseline retained. No runtime code, build, hardware or storage changes; implementation verification reserved for subsequent approved steps.
