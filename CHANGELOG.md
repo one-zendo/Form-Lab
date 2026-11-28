@@ -443,3 +443,6 @@ Rename the existing Home analytics destination to Progress, including shared tit
 
 ## Build 137 — Official Lucide icon registry
 Pin official Lucide 0.468.0 SVG geometry locally; centralize named UI icons and CSS sizes, retain licenses, update SVG favicon. Existing raster launcher artwork retained pending regeneration. No navigation geometry changes.
+
+## Build 138 — Persistent shared headline
+Move shared header outside scrolling content; use a natural-height shell grid row with existing calibrated margins and gap. Preserve navigation anchors, scroll indicators, icons, and card alignment.
