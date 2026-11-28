@@ -434,3 +434,6 @@ Hide app content scrollbars in all orientations while retaining scrolling and na
 
 ## Build 134 — Tap feedback correction
 Suppress Safari native tap highlight within the shell and duplicate global press paint on navigation only; retain Studio Glass selection motion and normal press feedback elsewhere.
+
+## Build 135 — Studio Flow
+Training Performance uses shared moving selector surfaces, real-history line and gradient chart, coordinated metric transitions, reduced motion, and suppressed duplicate selector press paint. No storage or hardware changes. Browser and device acceptance pending.

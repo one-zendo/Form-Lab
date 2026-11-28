@@ -67,3 +67,15 @@ nav[data-drag=true] #nav-indicator>.form-surface>path{fill:color-mix(in srgb,var
 /* Navigation has its own selection feedback; avoid native tap flash and duplicate press paint. */
 #shell{-webkit-tap-highlight-color:transparent}
 #shell>nav button[data-nav]>.form-surface>.form-press-layer>.form-press{opacity:0}
+
+/* Studio Flow: selection tracks share the renderer and motion roles. */
+#performance-card .progress-segments{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-associated);isolation:isolate}
+#performance-card .progress-segments>button{padding:0;min-width:var(--target);overflow-wrap:anywhere;z-index:1}
+#performance-card [data-motion-highlight]{position:absolute;left:0;top:0;pointer-events:none;opacity:0}
+#performance-card [data-motion-highlight]>.form-surface>path{fill:var(--selected);stroke:none}
+#performance-card [data-track-ready=true]>[data-motion-highlight]{opacity:1}
+#performance-card [data-track-ready=true]>button>.form-surface>path{fill:transparent}
+#performance-card .progress-segments>button>.form-surface>.form-press-layer>.form-press{opacity:0}
+#performance-value{min-height:2.75rem}
+#performance-change{min-height:1.25rem}
+#performance-chart{height:142px}
