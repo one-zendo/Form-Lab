@@ -404,3 +404,6 @@ Restored the retained Duo hardware and orientation reference to active DESIGN.md
 
 ## Build 120 — Shared headline
 Approved shared headline alignment and inline build indicator. Signature aligns with outer card axis, title with inner axis, Home date with outer trailing axis. Preserve existing top calibration, effective margins, navigation and hardware. Static regression checks cover shared markup and all ten detection/layout configurations. Actual browser wrapping and physical calibration pending.
+
+## Build 121 — Stable headline alignment
+Separate first-line alignment from wrapping build text; preserve all ten top references and effective margins, consolidate margin ownership in layout.js. FP Safari screenshot revealed whole-row centering defect. Native and physical browser acceptance remain pending. No hardware, card or navigation changes.
