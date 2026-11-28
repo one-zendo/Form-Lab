@@ -1,11 +1,14 @@
 # FORM — Design standard
 Status: restart foundation specification; implementation and physical acceptance pending. This is the sole active design authority for the restart. Diagnostic Build 26 adds approved Home and timer refinements; verification and calibration remain pending. Native-sized browser previews are not native implementations.
 
-## Active global surface standard (Build 103)
+## Active global surface standard (Build 104)
 This section supersedes earlier conflicting card, dock and timer paint descriptions; earlier build entries are historical context. One surface, one geometry owner, one outline. Global tokens: --form-card-radius 24px; --form-card-curve .38; --outline-width 1px; --form-card-outline Studio #E5E5E5, Graphite #3D3F42, Studio Dark/Obsidian #363638. Shared responsive SVG owns surface fill and stroke on Home cards and navigation dock/rail; timer uses the same renderer with a true capsule (half shorter dimension), not the card cubic. CSS owns layout, theme tokens, content, and mutually exclusive startup fallback. Navigation preserves 94% material tint, 8px backdrop blur in a separate shape-matched noninteractive layer, existing selection lens, anchors and control sizes. Timer preserves liquid fill, inverted ink, 56px height, 44px targets and visibility/countdown; CSS capsule clips liquid only, not competing surface paint. Transparent bar borders reserve existing layout space; no hardware or position changes. Legacy non-migrated cards retain --card:28px until individually verified. Do not change hardware or other component radii through these tokens. SVG cubic is screenshot-calibrated approximation, not native iOS. Browser and physical acceptance pending.
 
 ## Active streak color standard
 Use classic Apple system orange #FF9500 as the single streak accent for completed day fills, flame and current-day ring in all themes. This supersedes the darker #D66A00 fill. White checkmarks and existing day states remain unchanged; white-on-orange contrast is reduced and requires accessibility review. No geometry, spacing or streak calculation changes.
+
+## Active header alignment standard
+Primary headline signature visible stroke leading edge aligns with the outer Home/Workouts card edge; trailing Home date aligns with the trailing outer card edge. Use shared content inset tokens and signature offset derived from glyph width and stroke width, not per-orientation offsets. Keep 24×32px glyph box, 3px stroke, 44px headline row, 22px greeting, build line alignment and existing vertical camera calibration. Other page layouts and detail action targets remain independently calibrated. Shared header margins derive from current scroll content inset; no duplicate Home or Workouts margin override. Physical verification pending.
 
 ## Hardware reference
 | Profile | Full display (pt) | Safari drawable (pt) | Safari exclusion |
@@ -316,3 +319,6 @@ Apply the active global surface standard above; replace old bar paint, exclude d
 
 ## Build 103 — Apple orange streak
 Consolidate completed-day fill, flame and current-day ring onto the single #FF9500 streak token. Preserve white checks and all behavior.
+
+## Build 104 — Shared headline alignment and CSS review
+Align visible signature stroke with dashboard outer leading axis. Consolidate shared header/scroll inset declarations and Home date display. Keep existing calibrated layout and typography. Remaining audit priorities: migrate legacy card surfaces individually, consolidate surface class names and redundant theme aliases after visual verification, review streak check contrast, organize historical design instructions. Do not silently change these other properties.

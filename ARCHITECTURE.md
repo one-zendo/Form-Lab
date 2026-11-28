@@ -129,3 +129,5 @@ Build 101 promotes card geometry and outline to global semantic tokens and makes
 Build 102 extends opt-in surface rendering to shared navigation and timer. Navigation uses calibrated cubic; timer true capsule. Existing selection lens, timer animation and state controllers remain independent. CSS-only clipping of timer liquid and shape-matched navigation blur are effects, not duplicate surface paint.
 
 Build 103 consolidates streak presentation colors in one CSS token. No controller changes.
+
+Build 104 centralizes scroll content inset ownership and shared header horizontal alignment; signature offset is derived from stroke and glyph width. No data or hardware changes.

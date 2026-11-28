@@ -327,3 +327,6 @@ Consolidate active global surface standard in DESIGN.md; migrate navigation/time
 
 ## Build 103
 Replace dark orange streak fill with classic Apple system orange #FF9500. Single accent token, regression expectation updated. White checkmarks retained as approved; contrast review and browser/deployment acceptance pending.
+
+## Build 104
+Align visible header signature to Home/Workouts outer card edge; consolidate duplicated scroll/header margins and date visibility. Preserve camera alignment, theme and training data. Browser and physical verification pending.
