@@ -342,3 +342,6 @@ Chromium Build 106 failed at transient editor dialog removal after Escape; WebKi
 
 ## Restart design review — simplified global tokens (documentation only)
 Approved consolidation into Geometry, Sizes and Spacing in design/restart/DESIGN.md. All existing approved values and component inheritance retained; settings minimum row height references large size, and circular/capsule defaults reference standard size. Screenshot-derived estimates distinguished from FORM design choices. Existing runtime design authority, application, build number and storage unchanged. No runtime verification claimed.
+
+## Restart design review — permanent component identity (documentation only)
+Explicitly approved identical shared card geometry across all pages, orientations, environments and themes; prohibit local radius overrides and require global changes to propagate. Existing dimension clamp retained. Runtime and build unchanged; implementation verification pending.

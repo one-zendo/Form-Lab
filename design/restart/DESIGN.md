@@ -5,7 +5,9 @@ The root DESIGN.md continues to govern the existing application. This document i
 
 ## Global component system
 
-Approved rule: define once, inherit everywhere, configure when necessary, and never duplicate. All component dimensions below are CSS logical pixels, not verified native points.
+Approved rule: define once, inherit everywhere, configure when necessary, and never duplicate.
+
+**Permanent global component identity:** A component of the same semantic family must inherit identical geometry tokens and the same renderer on every page, orientation, environment and theme. All content cards, including Home and Workouts cards, use the same nominal card radius, curve ratio, extent multiplier and outline width. Recalculate the shared curve for actual dimensions using the global clamp; different dimensions do not authorize different radius tokens. No page-local, orientation-local or theme-local radius overrides or alternate corner engines. Component size variants and local layout may differ only through approved shared tokens and layout rules. Any future geometry change must be explicitly approved at the global token owner and propagate to every inheriting component. This rule survives the restart and future feature additions. Verify token inheritance and geometry consistency across pages when implementing and testing the restart. All component dimensions below are CSS logical pixels, not verified native points.
 
 ### 01 · Geometry
 
