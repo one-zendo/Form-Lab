@@ -67,7 +67,7 @@ Shared CSS root scale; one numerical owner per approved spacing role. Component 
 | Settings divider | Label leading axis to trailing content inset; decorative, does not add row spacing |
 | Metric and unit | 8 px gap, baseline alignment |
 
-Use data-content-stack, data-related-stack and data-section-stack to select the shared vertical gap roles. Card spacing, form content, settings and metric alignment use these tokens. Diagnostic icon dimensions remain the existing provisional 22 px; divider offset derives from actual icon box plus shared gap. Do not approve new icon dimensions here. Existing navigation container placement and outer padding remain local; standalone navigation buttons inherit button padding, with narrow rail labels allowed to wrap. Screen margins, inter-card gaps, viewport exclusions and arrangement remain local. Compact padding, related text stacks and internal section stacks are available for future components without forcing new sections into current pages. Spacing choices are FORM standards informed by screenshot references, not confirmed proprietary ChatGPT layout tokens.
+Use data-content-stack, data-related-stack and data-section-stack to select the shared vertical gap roles. Card spacing, form content, settings and metric alignment use these tokens. Diagnostic icon dimensions remain the existing provisional 22 px; divider offset derives from actual icon box plus shared gap. Do not approve new icon dimensions here. Existing navigation container placement and outer padding remain local; standalone navigation buttons inherit button padding, with icon-only content. Screen margins, inter-card gaps, viewport exclusions and arrangement remain local. Compact padding, related text stacks and internal section stacks are available for future components without forcing new sections into current pages. Spacing choices are FORM standards informed by screenshot references, not confirmed proprietary ChatGPT layout tokens.
 
 ### Semantic button variants
 
@@ -99,7 +99,7 @@ Approved FORM typography, inspired by the supplied ChatGPT screenshots; not veri
 | caption | 14 | 400 | 20 |
 | micro | 11 | 400 | 16 |
 
-Body/settings and text inputs use Body; standalone buttons use Button; page heading uses Page headline; card and diagnostic section titles use Card title; metric values use Display metric; units and username value use Secondary; date, feedback and weekday labels use Caption; build marker, diagnostic report and chart labels use Micro. The existing narrow provisional navigation rail uses Micro until navigation review, while bottom navigation uses Button. Existing emphasis on current day and date weekday uses semibold (600). Large title and display headline are available for future components. Text can change measured content heights without changing nominal component sizes. Native font and accessibility behavior still require device acceptance.
+Body/settings and text inputs use Body; standalone buttons use Button; page heading uses Page headline; card and diagnostic section titles use Card title; metric values use Display metric; units and username value use Secondary; date, feedback and weekday labels use Caption; build marker, diagnostic report and chart labels use Micro. Navigation is icon-only; accessible names are independent of typography. Existing emphasis on current day and date weekday uses semibold (600). Large title and display headline are available for future components. Text can change measured content heights without changing nominal component sizes. Native font and accessibility behavior still require device acceptance.
 
 ### Global interaction states
 
@@ -137,6 +137,20 @@ Loading: 1000 ms per clockwise full rotation, Linear, only while a real operatio
 
 Interruptions: latest valid input wins; CSS transitions reverse from current rendered value, programmatic transitions capture current rendered appearance before cancelling obsolete movement. Collapsed content is inert and focus returns to its controller if necessary. Cancel obsolete motion on hardware profile/environment changes, settle to current logical layout; hardware itself never animates. Use CSS root-owned roles and derived reduced-motion duration aliases; no local numeric durations or transition-all. Reusable FormMotion.expand/reveal/selection helpers are opt-in; existing reset Home selectors and press release use shared CSS, loading lifecycle consumes shared spinner animation. Future expansion/track/reveal components may use the helpers without introducing new page features. Dedicated track placement is a layout responsibility: equal-size highlight movement interpolates translation only; when target dimensions differ, settle to correct bounds rather than stretch geometry. Actual track and navigation layout remain for review. Browser and physical performance, clipping and accessibility acceptance remain pending.
 
+### Global navigation
+
+One persistent navigation component, shared across all Duo orientations and environments. Current destinations are Home (house icon) and Profile (user-round icon); Profile remains selected for Username and Diagnostics. Use icon-only native buttons with explicit accessible labels, decorative nonfocusable SVG icons and exactly one aria-current=page destination. Destination changes are immediate, with existing Quick/Standard semantic selection fill crossfade, press, focus and reduced-motion behavior. No separate navigation palette, moving highlight or new page choreography. Retain card R24 container and standard R16 button surfaces, shared 48 px minimum visible height, 44 px minimum target and shared horizontal padding; do not override minimum target for the rail.
+
+| Profile | Native | Safari |
+| --- | --- | --- |
+| FP | Right rail | Bottom |
+| FL1 | Right rail | Right rail |
+| FL2 | Right rail | Right rail |
+| UP | Bottom | Bottom |
+| UL | Bottom | Bottom |
+
+Placement continues to use the existing layout.js profile mapping and existing CSS offsets, rail width and container spacing unchanged. These physical offsets remain provisional pending screen-layout calibration. Icons use their existing 24-unit Lucide-style coordinate system with a provisional 24 CSS px display box (fits existing 56 px rail interior minus shared horizontal padding); no new approved global icon size. Icon dimensions and optical alignment remain open for actual-screen review. Navigation and hardware geometry remain independent. Browser/device acceptance pending.
+
 ## 02 · Appearance
 
 Studio is the only theme; it follows system light/dark appearance. Retain the existing Studio palette as implementation reference.
@@ -157,7 +171,7 @@ Baseline: bcf08ad02ebc12e466a7dfc466ab005844bb87d1.
 
 ## Open review items
 
-Icon dimensions; remaining local screen spacing and navigation calibration; Studio Light destructive pressed alternative; minimal two-destination navigation and unfinished detail actions. Implementation defaults and illustrative previews do not constitute approval.
+Icon dimensions; remaining local screen spacing and navigation calibration; Studio Light destructive pressed alternative; future destination structure and unfinished detail actions. Implementation defaults and illustrative previews do not constitute approval.
 
 ## Calibration and acceptance
 

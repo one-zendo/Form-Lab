@@ -395,3 +395,6 @@ Approved pressed, focus, disabled and loading tokens saved. Shared same-contour 
 
 ## Build 118 — Global motion
 Saved approved timing, easing, component transition, loading and reduced-motion/interruption rules. Added shared CSS roles and reusable FormMotion helpers; applied release/crossfade and busy spinner motion to current component system. Existing reset has no real async submit or exercise expansion; helpers are available without fake operations. Track size changes settle rather than scale corners; navigation choreography remains pending. Replaced pre-motion no-keyframes assertion with exact approved animation whitelist and added motion integrity checks. Hardware, storage, typography, spacing, geometry and semantic palette unchanged. Browser and physical acceptance pending.
+
+## Build 119 — Global navigation
+Approved icon-only Home/Profile navigation with accessible names, decorative icons, shared geometry, sizes, semantic selection and motion. Removed rail text sizing/wrapping and minimum-target override. All ten placement profiles, existing offsets, storage and hardware unchanged. Provisional 24 CSS px icon box fits current rail; optical calibration, browser and physical acceptance pending. No new destinations or choreography.

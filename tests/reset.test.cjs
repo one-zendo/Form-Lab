@@ -1,4 +1,4 @@
-const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset only exposes Home and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Home','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="118"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,118);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset only exposes Home and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Home','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="119"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,119);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
  test('approved global tokens have one CSS owner and curve consumes them',()=>{const js=fs.readFileSync('src/corners.js','utf8');const values={'card-radius':'24px','button-radius':'16px','curve-ratio':'.38','curve-multiplier':'1.25','outline-width':'1px','compact':'36px','standard':'48px','large':'56px','input':'54px','target':'44px','card-padding':'16px','inset':'calc(var(--card-padding) + var(--outline-width))'};const root=css.match(/^:root\{([^}]+)\}/)[1];for(const [key,value] of Object.entries(values)){const pattern=new RegExp('--'+key+':([^;}]*)','g');const entries=[...css.matchAll(pattern)];assert.equal(entries.length,1,key+' must have one declaration');assert.equal(entries[0][1],value,key);assert.ok(root.includes('--'+key+':'+value),key+' must be global');}for(const key of ['card-radius','button-radius','curve-ratio','curve-multiplier','outline-width'])assert.ok(js.includes("'--"+key+"'"),key+' consumed by renderer');assert.doesNotMatch(js,/\b1\.25\b|=\.38\b/);const {curve}=require('../src/corners.js');const number=key=>parseFloat(values[key]);const args=[100,100,number('card-radius'),number('outline-width')/2,number('curve-ratio'),number('curve-multiplier')];const path=curve(...args);assert.match(path,/^M 29.875 0.5/);assert.notEqual(curve(...args.slice(0,5),1),path);assert.notEqual(curve(...args.slice(0,4),.5,args[5]),path);assert.equal(curve(...args.slice(0,5)),'');assert.equal((css.match(/padding:var\(--inset\)/g)||[]).length,1);});
 
 test('surface families share explicit geometry and fractional dimensions',()=>{
@@ -157,7 +157,7 @@ test('interaction token ownership and layered rendering',()=>{
  assert.match(css,/stroke-width:calc\(var\(--outline-width\) \+ 2 \* \(var\(--focus-gap\) \+ var\(--focus-width\)\)\)/);
  const js=fs.readFileSync('src/corners.js','utf8');assert.match(js,/appendInteractionLayers/);assert.match(js,/maskUnits:'userSpaceOnUse'/);assert.match(js,/querySelectorAll\('path'\)/);
  const interaction=fs.readFileSync('src/interactions.js','utf8');assert.match(interaction,/aria-busy/);assert.match(interaction,/aria-disabled/);assert.match(interaction,/active\.has\(button\)/);assert.match(interaction,/addEventListener\('submit'/);assert.match(interaction,/role','status'/);
- assert.match(html,/src\/interactions\.js\?v=118/);assert.deepEqual([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m=>m[1]),['form-loading-spin']);
+ assert.match(html,/src\/interactions\.js\?v=119/);assert.deepEqual([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m=>m[1]),['form-loading-spin']);
  const {blocked}=require('../src/interactions.js');assert.equal(blocked(null),false);assert.equal(blocked({closest:s=>s.includes('[aria-busy=true]')?{}:null}),true);assert.equal(blocked({closest:()=>null}),false);
 });
 test('Studio pressed text and focus contrast including destructive exception',()=>{
@@ -189,5 +189,26 @@ test('approved global motion roles and reduced-motion overrides',()=>{
  assert.doesNotMatch(css,/transition:\s*all/);
  const m=require('../src/motion.js');assert.equal(m.milliseconds('240ms'),240);assert.equal(m.milliseconds('1s'),1000);assert.equal(m.milliseconds('0ms'),0);assert.equal(m.milliseconds('invalid'),0);
  const js=fs.readFileSync('src/motion.js','utf8');assert.match(js,/panel\.inert=!open/);assert.match(js,/panel\.contains\(document\.activeElement\)\)controller\.focus/);assert.match(js,/getComputedStyle\(highlight\)\.transform/);assert.match(js,/addEventListener\('labgeometry',onGeometry\)/);assert.match(js,/if\(e\.matches\)settle/);assert.doesNotMatch(js,/setTimeout|setInterval/);
- assert.match(html,/src\/motion\.js\?v=118/);
+ assert.match(html,/src\/motion\.js\?v=119/);
+});
+
+test('icon-only navigation inherits shared surfaces and preserves all ten placement profiles',()=>{
+ const nav=html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
+ const buttons=[...nav.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
+ assert.equal(buttons.length,2);
+ for(const [i,name] of ['Home','Profile'].entries()){
+ const [,attrs,body]=buttons[i];
+ for(const a of ['data-nav="'+name+'"','aria-label="'+name+'"','data-surface="button"','data-variant="selection"','type="button"'])assert.ok(attrs.includes(a));
+ assert.match(body,/^<svg\b[^>]*aria-hidden="true"[^>]*focusable="false"[^>]*>[\s\S]*<\/svg>$/);
+ assert.equal(attrs.includes('aria-current="page"'),i===0);
+ }
+ const {resolve}=require('../src/layout.js');
+ for(const [id,native,safari] of [['FP',true,false],['FL1',true,true],['FL2',true,true],['UP',false,false],['UL',false,false]]){
+ assert.equal(resolve(id,'Native').rail,native);assert.equal(resolve(id,'Safari').rail,safari);
+ }
+ assert.doesNotMatch(css,/#shell\[data-rail=true\] nav button\{/);
+ assert.match(css,/nav button>svg:not\(\.form-surface\)\{flex:none;max-width:100%\}/);
+ assert.match(css,/nav\{position:absolute;bottom:calc\(var\(--safeB\) \+ 12px\);left:calc\(var\(--safeL\) \+ 16px\);right:calc\(var\(--safeR\) \+ 16px\)/);
+ assert.match(css,/#shell\[data-rail=true\] nav\{left:auto;right:calc\(var\(--safeR\) \+ 8px\);top:calc\(var\(--safeT\) \+ 76px\);bottom:auto;width:64px;flex-direction:column\}/);
+ const app=fs.readFileSync('src/app.js','utf8');assert.match(app,/setAttribute\('aria-current','page'\)/);assert.match(app,/removeAttribute\('aria-current'\)/);
 });
