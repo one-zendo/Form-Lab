@@ -93,3 +93,5 @@ Build 83 replaces routine library inline presentation with shared CSS classes; e
 Build 84 changes routine-library presentation only: summary text derived from existing exercise entries and compact CSS tokens; no storage or workout-engine changes.
 
 Build 85 extends the existing routine draft editor with scoped presentation classes and anchored dialogs. Existing save transaction retained; editor changes do not affect stored records until Done.
+
+Build 86 centralizes displayed workout-title normalization in history.js without storage migration.

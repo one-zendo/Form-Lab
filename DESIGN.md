@@ -251,3 +251,7 @@ Supersedes Build 83 card-specific measurements: 24px continuous radius, 12px pad
 
 ## Build 85 — Compact routine editor (approved)
 Pencil opens dedicated routine-title editor with all exercises expanded, 24px radius, 12px padding, 8px inter-card gap, compact Set/Type/kg/Reps rows, add/remove sets and exercise options, rest seconds and notes. Anchored modal set-type and rep-range choices do not participate in page layout; Escape and outside dismiss. Existing draft/persistence guard retained, cancel confirms modified draft. Rest and ranges validated. Exact field measurements are implementation defaults; physical acceptance pending. No hardware or schema changes.
+
+
+## Build 86 — Clean workout titles (approved)
+Remove emoji sequences from displayed routine and workout titles, including library, editor, active workout, resume and history. Preserve source records and identifiers; display-only normalization, with original stored title retained until an explicit name edit. No external Hevy changes.

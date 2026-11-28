@@ -268,3 +268,7 @@ Approved compact routine cards; obsolete count/play CSS and markup removed. Brow
 
 ## Build 85
 Compact expanded exercise editor, set type and rep range menus, rest and notes. Syntax checks passed and browser assertions added; CI and deployment pending.
+
+
+## Build 86
+Emoji-free displayed workout titles. Syntax and normalization examples passed; browser and deployment pending.
