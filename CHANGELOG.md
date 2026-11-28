@@ -440,3 +440,6 @@ Training Performance uses shared moving selector surfaces, real-history line and
 
 ## Build 136 — Progress destination
 Rename the existing Home analytics destination to Progress, including shared title, chart icon, routing and CSS identifiers. Retain date, card compositions, three destinations and all orientation placements.
+
+## Build 137 — Official Lucide icon registry
+Pin official Lucide 0.468.0 SVG geometry locally; centralize named UI icons and CSS sizes, retain licenses, update SVG favicon. Existing raster launcher artwork retained pending regeneration. No navigation geometry changes.
