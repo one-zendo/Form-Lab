@@ -309,3 +309,6 @@ Repair persistent Home corner outline clipping using independent foreground pain
 
 ## Build 97
 Orange filled streak days and orange flame/current-day ring. Replace Home card host clipping with single independent SVG fill/stroke layer. Retain 28px radius and shared material. Browser/deployment/physical acceptance pending.
+
+## Build 98
+Home CSS-first simplification: one material/border/radius, native continuous corners with standard rounded fallback, no Home JS painting, consolidated streak tokens and stale date declarations. Browser checks now assert actual CSS paint and lack of generated corner layers; Build 97 unit passed and both browser jobs failed, exact failure logs not available at edit time. No training data or layout calibration changes. Physical acceptance pending.

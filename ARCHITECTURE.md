@@ -117,3 +117,5 @@ Build 95 unifies Home surfaces and uses the same continuous fallback path for bo
 Build 96 separates fallback Home outline paint from rounded background clipping; shared corner measurement uses fractional bounds. Streak date ring is CSS-only.
 
 Build 97 separates Home card material entirely into one SVG fill/stroke paint layer, preserving host layout and controls. No history or storage changes.
+
+Build 98 removes Home-specific SVG painting from corners.js and makes Home dashboard surfaces CSS-only. Existing non-Home progressive enhancement remains isolated. No state or storage changes.
