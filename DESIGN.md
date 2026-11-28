@@ -280,3 +280,6 @@ FL1 Safari shares FP nominal 26px headline top and 44px row, center Y48 matching
 
 ## Build 93 — Visible headline build label (approved)
 Display a quiet 11px regular muted build number below the shared headline title, aligned with its text, with a 14px line. Include primary and shared routine/active detail headers in every profile/environment. Preserve the 44px headline row and camera reference; the additional line precedes the existing content gap. Diagnostic profile/status remains separate. Browser and physical acceptance pending.
+
+## Build 94 — ChatGPT-inspired semantic typography (approved)
+Use Apple system font stack; screenshot-inspired sizes, not verified ChatGPT internal tokens. Shared semantic baseline: headline 22px/500, section/card heading 20px/600, body 17px/400, primary metric 32px/600, metric unit 17px/400, segmented controls 17px/500, trend 15px, supporting text and weekday labels 14px, headline date 13px (bold weekday, regular date), build metadata 11px. Apply approved Home sizes using shared semantic tokens across all profiles; existing specialized compact exercise/editor/settings typography remains unchanged until separately reviewed. Preserve camera alignment, hardware, card layout and storage. Browser and physical acceptance pending.

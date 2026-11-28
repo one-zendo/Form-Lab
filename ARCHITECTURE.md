@@ -109,3 +109,5 @@ Build 91 changes FP Safari shared headline calibration and shell diagnostic stac
 Build 92 extends shared folded Safari headline calibration to FL1/FL2; FL2 uses mirrored top reference. No hardware or storage changes.
 
 Build 93 adds shared build metadata styling to primary and detail headers; detail label reads existing form-build meta. No storage changes.
+
+Build 94 adds shared metric, supporting and trend typography tokens and adopts shared section/body tokens in Home. No layout or state controller changes.

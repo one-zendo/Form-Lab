@@ -297,3 +297,6 @@ FL1/FL2 Safari headline nominal center Y48; FL2 uses mirrored lower camera refer
 
 ## Build 93
 Small muted build number below shared primary and detail headlines; camera row preserved. Browser, deployment and physical acceptance pending.
+
+## Build 94
+Adopt approved ChatGPT-inspired Home typography (20px card titles, 32px metrics, 17px units and segments, 15px trend, 14px weekly summary). Existing headline/date/build sizes and specialized compact screens retained. Browser, deployment and physical acceptance pending.
