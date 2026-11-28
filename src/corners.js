@@ -1,11 +1,11 @@
 /* Continuous corner fallback. Geometry is a cubic approximation, not native iOS. */
 (function(){
 'use strict';
-function curve(w,h,r,i=0){
+function curve(w,h,r,i=0,control=.48){
 w-=2*i;h-=2*i;
 if(!(w>0&&h>0&&r>i))return '';
 r=Math.min((r-i)*1.25,w/2,h/2);
-const k=r*.48,p=(x,y)=>[+(x+i).toFixed(3),+(y+i).toFixed(3)].join(' ');
+const k=r*control,p=(x,y)=>[+(x+i).toFixed(3),+(y+i).toFixed(3)].join(' ');
 return 'M '+p(r,0)+' L '+p(w-r,0)+' C '+p(w-k,0)+' '+p(w,k)+' '+p(w,r)+' L '+p(w,h-r)+' C '+p(w,h-k)+' '+p(w-k,h)+' '+p(w-r,h)+' L '+p(r,h)+' C '+p(k,h)+' '+p(0,h-k)+' '+p(0,h-r)+' L '+p(0,r)+' C '+p(0,k)+' '+p(k,0)+' '+p(r,0)+' Z';
 }
 if(typeof module==='object'&&module.exports){module.exports={curve};return;}
@@ -14,10 +14,10 @@ if(window.ResizeObserver){
 const cards=document.querySelectorAll('#home-dashboard .home-card');
 const sizes=new WeakMap();
 function renderCard(card){
-const svg=card.querySelector('.home-card-surface'),s=getComputedStyle(card),w=card.getBoundingClientRect().width,h=card.getBoundingClientRect().height,r=parseFloat(s.getPropertyValue('--card')),sw=parseFloat(s.getPropertyValue('--outline-width'));
-if(!svg||!Number.isFinite(sw)||!Number.isFinite(r)||!w||!h)return;
-const key=[w,h,r,sw].join(':');if(sizes.get(card)===key)return;
-const d=curve(w,h,r,sw/2);if(!d)return;
+const svg=card.querySelector('.home-card-surface'),s=getComputedStyle(card),w=card.getBoundingClientRect().width,h=card.getBoundingClientRect().height,r=parseFloat(s.getPropertyValue('--home-card-radius')),control=parseFloat(s.getPropertyValue('--home-card-curve')),sw=parseFloat(s.getPropertyValue('--outline-width'));
+if(!svg||!Number.isFinite(sw)||!Number.isFinite(r)||!Number.isFinite(control)||!w||!h)return;
+const key=[w,h,r,sw,control].join(':');if(sizes.get(card)===key)return;
+const d=curve(w,h,r,sw/2,control);if(!d)return;
 svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.querySelector('path').setAttribute('d',d);card.setAttribute('data-card-ready','');sizes.set(card,key);
 }
 const cardResize=new ResizeObserver(entries=>{for(const e of entries)renderCard(e.target);});

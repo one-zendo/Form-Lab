@@ -315,3 +315,6 @@ Home CSS-first simplification: one material/border/radius, native continuous cor
 
 ## Build 99
 Unified responsive inline SVG Home card paint; generic CSS paint excluded; mutually exclusive initialization fallback. Retains existing layout and data. Build 98 unit passed, Chromium and WebKit failed (exact logs unverified). Build 99 browser/deployment and physical acceptance pending.
+
+## Build 100
+Screenshot-calibrated Home radius 24px, cubic control ratio .38, shared responsive SVG and existing outline retained. No training or layout changes. Browser and physical acceptance pending.
