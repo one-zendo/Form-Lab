@@ -401,3 +401,6 @@ Approved icon-only Home/Profile navigation with accessible names, decorative ico
 
 ## Build 119 — Documentation amendment
 Restored the retained Duo hardware and orientation reference to active DESIGN.md section 00, cross-checked against src/hardware.js. Distinguishes physical point references from browser CSS dimensions and retains unverified Native safe areas and unknown unfolded camera positions. Documentation only; no runtime or build-number change.
+
+## Build 120 — Shared headline
+Approved shared headline alignment and inline build indicator. Signature aligns with outer card axis, title with inner axis, Home date with outer trailing axis. Preserve existing top calibration, effective margins, navigation and hardware. Static regression checks cover shared markup and all ten detection/layout configurations. Actual browser wrapping and physical calibration pending.

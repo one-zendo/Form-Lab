@@ -1,5 +1,5 @@
 # FORM architecture
-Build 119 (global navigation). Shared SVG surface renderer and CSS tokens; hardware detection retained, layout profiles retained, Home read-only metrics, Profile username and diagnostics. No workout editor, timer or import runtime. Existing storage untouched except explicit username saves. Static reset integrity checks only; browser and physical acceptance pending.
+Build 120 (shared headline). Shared SVG surface renderer and CSS tokens; hardware detection retained, layout profiles retained, Home read-only metrics, Profile username and diagnostics. No workout editor, timer or import runtime. Existing storage untouched except explicit username saves. Static reset integrity checks only; browser and physical acceptance pending.
 Approved geometry and size tokens are owned by :root in src/style.css. The SVG renderer consumes the CSS curve multiplier and ratio explicitly; its pure curve helper has no independent design defaults. Card content inset is derived in CSS and applied by one shared selector. Local screen layout remains independent; component spacing and typography are globally tokenized. 
 
 The shared surface renderer reads root tokens, measures fractional bounds and explicitly dispatches card/input/settings, continuous button and true arc families. Resize and DOM observers register/release surfaces, refresh on reveal and skip unchanged paths. Direct-child SVG paint selectors isolate nested surfaces. 
@@ -21,3 +21,5 @@ Global motion uses root CSS timing/easing tokens and preference-derived duration
 One persistent icon-only navigation container uses existing card/button surface families, semantic selection and Quick crossfade. Existing layout.js rail/bottom mappings and physical offsets are unchanged; redundant rail text and minimum-width override removed. Icon display size is provisional pending actual-screen review.
 
 The active DESIGN.md section 00 records the retained Duo physical display references, Safari drawable dimensions/exclusions, orientation definitions and calibration limitations; runtime hardware and layout tables are unchanged.
+
+Shared header grid uses the card inset as its signature column, glyph offset derived from existing SVG width/stroke, and a wrapping baseline-aligned title/build group with shared spacing. The existing page-title update changes only h1 text; Home date visibility is unchanged. Orientation profiles and safe-area scroll padding are unchanged.
