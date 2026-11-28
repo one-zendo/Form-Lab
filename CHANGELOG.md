@@ -428,3 +428,6 @@ Center FL1 and FL2 right rails vertically within safe viewport bounds; retain ex
 
 ## Build 132 — Navigation cascade correction
 Explicit shell-owned navigation selector outranks the shared relative surface rule. Retain all orientation anchors, geometry, motion and content. Physical acceptance pending.
+
+## Build 133 — Hide scroll indicators
+Hide app content scrollbars in all orientations while retaining scrolling and navigation placement.
