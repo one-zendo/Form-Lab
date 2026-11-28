@@ -106,9 +106,9 @@ nav [data-destination=Training] svg[data-lucide=dumbbell]{transform:rotate(-45de
 /* Global signature headlines; retain calibrated shell offsets. */
 :root{--headline-size:22px;--headline-subtitle:13px;--headline-action:44px;--headline-glyph-width:24px;--headline-glyph-height:32px;--headline-stroke:3px;--headline-optical-offset:-2px}
 #home-date strong,#home-date span{font-size:var(--headline-subtitle)}
-#scroll>header>small{display:none}#shell[data-page=Diagnostic] #scroll>header>small{display:block;text-align:center}
+#scroll>header>.headline-diagnostic-meta{display:none}#shell[data-page=Diagnostic] #scroll>header>.headline-diagnostic-meta{display:block;text-align:center}
 #scroll:has(>[data-page=Training][data-view=library]:not([hidden])) .headline-row h1{max-width:calc(100% - 104px)}
-#scroll:has(>[data-page=Training][data-view=library]:not([hidden])) .routine-library-action{position:sticky;top:calc(var(--top) + var(--safeT) + 6px);z-index:3;height:0;margin:0;display:flex;justify-content:flex-end;transform:translateY(calc(-44px - var(--gap)));pointer-events:none}.routine-library-action button{pointer-events:auto}
+#scroll:has(>[data-page=Training][data-view=library]:not([hidden])) .routine-library-action{position:sticky;top:calc(var(--headline-top,calc(var(--top) + var(--safeT))) + 6px);z-index:3;height:0;margin:0;display:flex;justify-content:flex-end;transform:translateY(calc(-44px - var(--gap) - var(--headline-build-line)));pointer-events:none}.routine-library-action button{pointer-events:auto}
 #scroll:has(>[data-page=Training][data-view=editor]:not([hidden]))>header,#scroll:has(>[data-page=Training][data-view=active]:not([hidden]))>header{display:none}
 .routine-headline>div{min-width:0}.routine-headline>button{height:var(--headline-action);border-radius:999px;padding:0 8px;background:var(--elevated);color:var(--ink)}.routine-headline>button:first-child{width:var(--headline-action);font-size:24px}.routine-headline>button:last-child{background:var(--ink);color:var(--canvas)}
 
@@ -189,3 +189,6 @@ nav button[data-destination]{position:relative;z-index:1;transition:transform 15
 
 /* Folded Safari camera-axis calibration; avoid counting the top safe inset twice. */
 #shell:is([data-profile=FP],[data-profile=FL1],[data-profile=FL2])[data-env=Safari]{--headline-top:max(var(--top),var(--safeT))}
+
+/* Build 93: quiet build metadata below the unchanged headline row. */
+:root{--headline-build-line:14px}.headline-build{display:block;font-size:var(--type-micro);line-height:var(--headline-build-line);font-weight:400;color:var(--muted);white-space:nowrap}#scroll>header>.headline-build{margin-left:calc(var(--headline-glyph-width) + var(--headline-optical-offset))}.routine-headline{grid-template-rows:var(--headline-action) var(--headline-build-line);height:calc(var(--headline-action) + var(--headline-build-line));min-height:calc(var(--headline-action) + var(--headline-build-line));max-height:calc(var(--headline-action) + var(--headline-build-line))}.routine-headline>.headline-build{grid-column:2;grid-row:2;translate:var(--headline-optical-offset) 0}

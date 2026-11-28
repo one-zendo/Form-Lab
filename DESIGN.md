@@ -277,3 +277,6 @@ FP Safari shared headline row top 26 CSS px, 44px height, nominal center Y48 mat
 
 ## Build 92 — Folded landscape Safari headline alignment (approved)
 FL1 Safari shares FP nominal 26px headline top and 44px row, center Y48 matching upper camera axis. FL2 Safari mirrors the lower camera reference (466 − 418 = 48px from top), keeping the headline at the top rather than relocating it beside the bottom camera. Use top safe inset as a minimum, preserve existing horizontal insets, rail, date, typography and content gap. Native and unfolded profiles unchanged; physical and browser verification pending.
+
+## Build 93 — Visible headline build label (approved)
+Display a quiet 11px regular muted build number below the shared headline title, aligned with its text, with a 14px line. Include primary and shared routine/active detail headers in every profile/environment. Preserve the 44px headline row and camera reference; the additional line precedes the existing content gap. Diagnostic profile/status remains separate. Browser and physical acceptance pending.

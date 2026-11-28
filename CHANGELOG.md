@@ -294,3 +294,6 @@ FP Safari headline nominal center aligned with provisional camera Y48; date reta
 
 ## Build 92
 FL1/FL2 Safari headline nominal center Y48; FL2 uses mirrored lower camera reference. Preserve Native and unfolded calibration. Browser, deployment and physical acceptance pending.
+
+## Build 93
+Small muted build number below shared primary and detail headlines; camera row preserved. Browser, deployment and physical acceptance pending.
