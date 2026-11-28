@@ -15,6 +15,10 @@ w-=2*i;h-=2*i;if(!(w>0&&h>0))return '';
 const r=Math.min(w,h)/2,p=(x,y)=>[+(x+i).toFixed(3),+(y+i).toFixed(3)].join(' '),a=' A '+r+' '+r+' 0 0 1 ';
 return 'M '+p(r,0)+' L '+p(w-r,0)+a+p(w,r)+' L '+p(w,h-r)+a+p(w-r,h)+' L '+p(r,h)+a+p(0,h-r)+' L '+p(0,r)+a+p(r,0)+' Z';
 }
+function visibleHeight(family,size,hostHeight,t){
+if(size==='compact'&&(family==='button'||family==='capsule'))return hostHeight-Math.max(0,t.target-t.compact);
+return hostHeight;
+}
 function surfacePath(family,w,h,t){
 if(!t||!Number.isFinite(t.outline)||t.outline<0)return '';
 const i=t.outline/2;
@@ -25,18 +29,17 @@ return capsule(w,h,i);
 const radius=family==='button'?t.button:family==='card'||family==='input'||family==='settings'?t.card:null;
 return curve(w,h,radius,i,t.ratio,t.multiplier);
 }
-if(typeof module==='object'&&module.exports){module.exports={curve,capsule,surfacePath};return;}
+if(typeof module==='object'&&module.exports){module.exports={curve,capsule,surfacePath,visibleHeight};return;}
 const ns='http://www.w3.org/2000/svg',selector='[data-surface]',watched=new Set(),cache=new WeakMap();
 function readTokens(){
 const s=getComputedStyle(document.documentElement),n=k=>parseFloat(s.getPropertyValue(k));
-return {card:n('--card-radius'),button:n('--button-radius'),ratio:n('--curve-ratio'),multiplier:n('--curve-multiplier'),outline:n('--outline-width')};
+return {card:n('--card-radius'),button:n('--button-radius'),ratio:n('--curve-ratio'),multiplier:n('--curve-multiplier'),outline:n('--outline-width'),compact:n('--compact'),target:n('--target')};
 }
 function render(el,t=readTokens()){
 if(!el.isConnected)return;
 const {width:w,height:hostHeight}=el.getBoundingClientRect();
 if(!(w>0&&hostHeight>0))return;
-const compact=el.dataset.size==='compact'&&['button','capsule'].includes(el.dataset.surface);
-const h=compact?parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--compact')):hostHeight;
+const h=visibleHeight(el.dataset.surface,el.dataset.size,hostHeight,t);
 const path=surfacePath(el.dataset.surface,w,h,t);
 if(!path){el.querySelector(':scope > .form-surface')?.remove();cache.delete(el);return;}
 let svg=el.querySelector(':scope > .form-surface');

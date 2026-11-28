@@ -27,7 +27,7 @@ All dimensions are CSS logical pixels, not verified native points.
 | Continuous buttons (all sizes and semantic variants) | Button radius |
 | Circles and capsules | True circular arcs; radius equals half the shorter drawable dimension |
 
-Circles and capsules use the same renderer and geometry reference inset. Renderer implementation reads geometry tokens from the document root, measures fractional rendered bounds, maps explicit surface families to the shared formula, and observes new, resized and revealed surfaces. Semantic state is not a geometry input. Circle hosts must be square; unknown or invalid geometry is not rendered. Visible compact button and capsule paths use the compact token independently of the larger interactive host; all other paths use measured host bounds. No separate compact radius or legacy card radii.
+Circles and capsules use the same renderer and geometry reference inset. Renderer implementation reads geometry tokens from the document root, measures fractional rendered bounds, maps explicit surface families to the shared formula, and observes new, resized and revealed surfaces. Semantic state is not a geometry input. Circle hosts must be square; unknown or invalid geometry is not rendered. Visible compact button and capsule paths use the compact token independently of the larger interactive host: subtract max(0, minimum target minus compact height) from the measured host height. At the nominal host size this yields 36 px; when content needs additional height, the surface grows with it. CSS and SVG use the same derived difference. All other paths use measured host bounds. No separate compact radius or legacy card radii.
 
 ### Sizes
 
@@ -41,7 +41,7 @@ Circles and capsules use the same renderer and geometry reference inset. Rendere
 
 Continuous buttons use the selected shared size; capsules default to standard and may use other approved sizes. Circular controls inherit standard for both dimensions. Settings rows inherit large as their minimum height; text inputs inherit input height. Maintain the minimum interactive target independently of visible paint, including compact buttons, and allow accessible content to fit without clipping.
 
-Implementation: standard is the default for standalone buttons and capsules; data-size selects compact or large explicitly. Compact paint is centered within a host at least as large as the minimum target; circles remain standard squares. Home selectors inherit standard height rather than a page-local override. Settings rows and inputs retain their shared minimums; diagnostic checkbox targets inherit the minimum in both axes. Card dimensions, component widths (except circles), arrangement, placement and inter-card spacing belong to the local screen/orientation layout, not the global renderer.
+Implementation: standard is the default for standalone buttons and capsules; data-size selects compact or large explicitly. Compact paint is centered within a host at least as large as the minimum target and expands with content without clipping; circles remain standard squares. Home selectors inherit standard height rather than a page-local override. Settings rows and inputs retain their shared minimums; the editable input itself and diagnostic checkbox targets inherit the minimum in both axes. Card dimensions, component widths (except circles), arrangement, placement and inter-card spacing belong to the local screen/orientation layout, not the global renderer.
 
 ### Spacing
 
