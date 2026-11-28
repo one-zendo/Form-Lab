@@ -476,3 +476,6 @@ Reduce FL2 Safari top from 26 to 5 px and UP/UL Safari from 8 to 5 px. No other 
 
 ## Build 148 — FL1 Safari headline alignment
 Match FP Safari top and internal axis in FL1 Safari only; retain camera exclusion and synchronize diagnostic guides with rendered shell-relative bounds.
+
+## Build 149 — FL1 Safari camera-centered headline
+Apply Native camera-aware composition within Safari's protected viewport; remove obsolete FL1 headline-axis CSS override and retain shared typography and geometry.

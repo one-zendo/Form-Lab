@@ -131,5 +131,3 @@ nav[data-glass-clip=true][data-drag=true] #nav-indicator>.form-surface>path{fill
 nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 4px color-mix(in srgb,var(--ink) 10%,transparent))}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){nav[data-touch=true] #nav-indicator>.form-surface>path{filter:none}}
 
-/* FL1 Safari matches FP headline axis, inside its existing camera-excluded viewport. */
-#shell[data-profile=FL1][data-env=Safari] .headline-row{--headline-axis:max(18px,.875rem)}
