@@ -250,3 +250,6 @@ Apply the proposed Native camera-aware composition to FL1 Safari only: align the
 
 ### Build 150 — Signature headline
 Supersedes prior headline typography: uppercase page title, 26 CSS px / 32 line height, weight 600, tracking −0.7 px; card title 18 / 24, weight 500. Signature path 22 px, stroke 3 px, rounded caps, 10 px leading column (7 px clear gap). Preserve SVG box, signature anchor, existing headline axes, top offsets, date and build baseline, wrapping and navigation. Browser and physical acceptance pending.
+
+### Build 151 — Workouts layout
+Supersedes empty Workouts scope: primary Start empty workout, My routines with add control, saved routine cards from the existing read-only history dataset, empty state, grouped library and history. Stack FP/UP; two-column routine grid FL1/FL2/UL. All surfaces inherit global tokens and renderer. Layout-only review: actions disabled until their respective workflows are implemented; no new storage or fabricated routines. Existing headline, hardware and navigation unchanged.

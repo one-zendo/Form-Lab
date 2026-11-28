@@ -131,3 +131,6 @@ nav[data-glass-clip=true][data-drag=true] #nav-indicator>.form-surface>path{fill
 nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 4px color-mix(in srgb,var(--ink) 10%,transparent))}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){nav[data-touch=true] #nav-indicator>.form-surface>path{filter:none}}
 
+
+/* Workouts arrangement only; shared surface, typography and interaction tokens. */
+.routine-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--space-associated)}.routine-heading h2{margin:0}#routine-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-associated)}#shell:is([data-profile=FL1],[data-profile=FL2],[data-profile=UL]) #routine-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#routine-grid article{margin:0}#routine-empty{grid-column:1/-1}#routine-grid small,#workouts-review-note{color:var(--muted)}.routine-actions{display:flex;align-items:center;justify-content:space-between;gap:var(--space-associated);flex-wrap:wrap}.routine-card h3{margin:0}.routine-card{overflow-wrap:anywhere}

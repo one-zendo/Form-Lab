@@ -482,3 +482,6 @@ Apply Native camera-aware composition within Safari's protected viewport; remove
 
 ## Build 150 — Signature headline
 Approved uppercase shared page headline and lighter card title; tighter signature spacing, unchanged hardware and layout profiles. Updated release metadata and static assertions. Browser and physical acceptance pending.
+
+## Build 151 — Workouts layout
+Added approved adaptive Workouts layout with read-only saved routines and explicit empty state. Shared global geometry and typography; unavailable actions disabled. No storage writes. Static assertions updated; browser and physical acceptance pending.
