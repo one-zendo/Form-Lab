@@ -127,3 +127,5 @@ Build 100 parameterizes the existing shared cubic generator; Home consumes two s
 Build 101 promotes card geometry and outline to global semantic tokens and makes the existing renderer opt-in via data-form-card. Home is the currently migrated implementation; other pages retain legacy rendering until reviewed.
 
 Build 102 extends opt-in surface rendering to shared navigation and timer. Navigation uses calibrated cubic; timer true capsule. Existing selection lens, timer animation and state controllers remain independent. CSS-only clipping of timer liquid and shape-matched navigation blur are effects, not duplicate surface paint.
+
+Build 103 consolidates streak presentation colors in one CSS token. No controller changes.

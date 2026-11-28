@@ -324,3 +324,6 @@ Approved global card geometry tokens, softer screenshot-matched Studio outline, 
 
 ## Build 102
 Consolidate active global surface standard in DESIGN.md; migrate navigation/timer surface paint to shared SVG, remove competing legacy dock paint and duplicate icon styling. Preserve geometry anchors, timer state, lens and blur. Build 101 browser logs confirmed stale accessible Training label; corrected tests to Workouts without weakening assertions. Browser/deployment and physical acceptance pending.
+
+## Build 103
+Replace dark orange streak fill with classic Apple system orange #FF9500. Single accent token, regression expectation updated. White checkmarks retained as approved; contrast review and browser/deployment acceptance pending.

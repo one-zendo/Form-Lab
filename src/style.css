@@ -3,7 +3,7 @@
 #scroll:has(> [data-page=Home]:not([hidden])){padding-inline:var(--dashboard-inset) calc(var(--dashboard-inset) + var(--rail));overflow-x:hidden;overflow-y:auto}
 
 [data-page=Home]{width:100%;min-width:0}
-#home-dashboard{display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-items:start;gap:8px;margin-bottom:0;--home-surface:var(--surface);--home-text:var(--ink);--home-muted:var(--muted);--home-selection:var(--selected);--home-divider:var(--line);--home-day-bg:var(--elevated);--streak-complete:#d66a00;--streak-accent:#ff9500;--home-blue:var(--progress-blue);--home-green:var(--progress-green);--home-heading:var(--type-section);--home-metric:var(--type-metric)}
+#home-dashboard{display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-items:start;gap:8px;margin-bottom:0;--home-surface:var(--surface);--home-text:var(--ink);--home-muted:var(--muted);--home-selection:var(--selected);--home-divider:var(--line);--home-day-bg:var(--elevated);--streak-accent:#ff9500;--home-blue:var(--progress-blue);--home-green:var(--progress-green);--home-heading:var(--type-section);--home-metric:var(--type-metric)}
 #shell[data-profile=FP] #home-dashboard{grid-template-columns:minmax(0,1fr)}
 #shell[data-profile=FL1] #home-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
 #shell[data-profile=FL2] #home-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -89,7 +89,7 @@ button{font-weight:var(--weight-medium)}nav button,#timer button,#week-days butt
 #week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 #week-days button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:0;padding:0;background:transparent;color:var(--home-muted);font-size:14px;line-height:1.2}
 #week-days button .day-dot{display:grid;place-items:center;width:100%;max-width:32px;aspect-ratio:1;border-radius:var(--capsule);background:var(--home-day-bg);color:var(--home-muted)}
-#week-days button.trained .day-dot{background:var(--streak-complete);color:#fff}
+#week-days button.trained .day-dot{background:var(--streak-accent);color:#fff}
 #week-days .day-dot svg{width:16px;height:16px;max-width:65%}
 #week-days .day-dot i{width:4px;height:4px;border-radius:50%;background:currentColor}
 #week-days .today{color:var(--home-text);font-weight:600}
