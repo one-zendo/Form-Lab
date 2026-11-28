@@ -135,3 +135,5 @@ Build 104 centralizes scroll content inset ownership and shared header horizonta
 Build 105 introduces a shared card content-inset token and binds Home headline text and build metadata to it; other headers retain their existing alignment.
 
 Build 106 unifies opt-in surface class, removes unused CSS tokens and fixes generic article specificity. DESIGN.md is active authority; DESIGN-HISTORY.md is historical only. Existing layout profiles and state controllers unchanged.
+
+Build 107 stabilizes Build 106's editor modal lifecycle: explicit cancel handling, synchronous idempotent teardown and trigger focus restoration. No CSS, layout, hardware or persistence changes.

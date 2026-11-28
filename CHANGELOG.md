@@ -336,3 +336,6 @@ Align Home greeting and build label to both cards' inner content edge using shar
 
 ## Build 106
 Fix compact routine/editor article padding conflict; consolidate shared SVG surface class, redundant settings/date/theme declarations, remove nine unused tokens and redundant hidden selectors. Correct stale browser assertions to approved current Home/Workouts behavior; add explicit routine/editor padding and margin checks. Preserve legacy geometry for unmigrated cards. Archive full historical design and consolidate active standards. Browser/deployment and physical acceptance pending.
+
+## Build 107 — Build 106 stabilization
+Chromium Build 106 failed at transient editor dialog removal after Escape; WebKit timed out returning Home after the editor sequence. Replace deferred-only modal cleanup with one idempotent synchronous dismissal path for Escape/outside/selection, retaining native close cleanup. Regression tests wait for detachment, assert removal/focus restoration, exercise outside dismissal and assert unchanged editor cancellation returns to library with no open modal. All original assertions retained; profile logging added. No CSS, design geometry, storage or workout engine changes. Browser and deployment verification pending; local repository access unavailable.
