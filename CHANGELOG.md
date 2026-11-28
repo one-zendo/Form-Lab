@@ -264,3 +264,7 @@ Approved compact Workouts cards and adaptive grid, shared tokens and Lucide cont
 
 ## Build 84
 Approved compact routine cards; obsolete count/play CSS and markup removed. Browser regression expectations updated for new approved measurements, wrapped summary and 44px hit targets. JavaScript syntax and static checks passed; CI, deployment and physical acceptance pending.
+
+
+## Build 85
+Compact expanded exercise editor, set type and rep range menus, rest and notes. Syntax checks passed and browser assertions added; CI and deployment pending.

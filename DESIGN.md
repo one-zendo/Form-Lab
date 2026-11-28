@@ -247,3 +247,7 @@ Compact routine cards inherit 28px continuous corners, 16px padding, 1px outline
 
 ## Build 84 — Compact Workouts cards (approved)
 Supersedes Build 83 card-specific measurements: 24px continuous radius, 12px padding, 8px card and internal gap, 16px medium title, 12px/16px wrapped comma-separated exercise summary, 16px pencil, text-only 64×28px Start capsule in a minimum 44px target. Remove exercise count and play icon. Use full stored names in summary to avoid ambiguous abbreviations; do not rename routines, omit entries, alter sets or mutate data. Existing profile columns, insets, scroll behavior, create/edit/start/resume handlers, themes and hardware calibration preserved. Browser and physical acceptance pending.
+
+
+## Build 85 — Compact routine editor (approved)
+Pencil opens dedicated routine-title editor with all exercises expanded, 24px radius, 12px padding, 8px inter-card gap, compact Set/Type/kg/Reps rows, add/remove sets and exercise options, rest seconds and notes. Anchored modal set-type and rep-range choices do not participate in page layout; Escape and outside dismiss. Existing draft/persistence guard retained, cancel confirms modified draft. Rest and ranges validated. Exact field measurements are implementation defaults; physical acceptance pending. No hardware or schema changes.
