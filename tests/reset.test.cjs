@@ -1,4 +1,4 @@
-const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset only exposes Home and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Home','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="115"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,115);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset only exposes Home and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Home','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="116"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,116);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
  test('approved global tokens have one CSS owner and curve consumes them',()=>{const js=fs.readFileSync('src/corners.js','utf8');const values={'card-radius':'24px','button-radius':'16px','curve-ratio':'.38','curve-multiplier':'1.25','outline-width':'1px','compact':'36px','standard':'48px','large':'56px','input':'54px','target':'44px','card-padding':'16px','inset':'calc(var(--card-padding) + var(--outline-width))'};const root=css.match(/^:root\{([^}]+)\}/)[1];for(const [key,value] of Object.entries(values)){const pattern=new RegExp('--'+key+':([^;}]*)','g');const entries=[...css.matchAll(pattern)];assert.equal(entries.length,1,key+' must have one declaration');assert.equal(entries[0][1],value,key);assert.ok(root.includes('--'+key+':'+value),key+' must be global');}for(const key of ['card-radius','button-radius','curve-ratio','curve-multiplier','outline-width'])assert.ok(js.includes("'--"+key+"'"),key+' consumed by renderer');assert.doesNotMatch(js,/\b1\.25\b|=\.38\b/);const {curve}=require('../src/corners.js');const number=key=>parseFloat(values[key]);const args=[100,100,number('card-radius'),number('outline-width')/2,number('curve-ratio'),number('curve-multiplier')];const path=curve(...args);assert.match(path,/^M 29.875 0.5/);assert.notEqual(curve(...args.slice(0,5),1),path);assert.notEqual(curve(...args.slice(0,4),.5,args[5]),path);assert.equal(curve(...args.slice(0,5)),'');assert.equal((css.match(/padding:var\(--inset\)/g)||[]).length,1);});
 
 test('surface families share explicit geometry and fractional dimensions',()=>{
@@ -78,7 +78,7 @@ test('shared component dimensions and independent compact hit targets',()=>{
  assert.match(rule('.settings-row'),/min-height:var\(--large\)/);
  assert.match(rule('.diagnostic-switch'),/width:var\(--target\);height:var\(--target\)/);
  assert.equal(rule('[data-surface=card]:not(nav),[data-surface=settings]'),'padding:var(--inset)');
- assert.doesNotMatch(rule('.progress-segments button'),/height|width/);
+ assert.ok(![...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].some(m=>m[1].trim()==='.progress-segments button'&&/height|width|padding/.test(m[2])));
  const js=fs.readFileSync('src/corners.js','utf8');
  assert.match(js,/const h=visibleHeight\(el.dataset.surface,el.dataset.size,hostHeight,t\)/);
  assert.match(js,/compact:n\('--compact'\),target:n\('--target'\)/);
@@ -119,4 +119,29 @@ test('approved typography roles have one relative token owner and no local numer
  const m=matches[0][1].match(/^(\d+) ([\d.]+)rem\/([\d.]+) var\(--font-family\)$/);assert.ok(m,role);assert.equal(Number(m[1]),weight);assert.equal(Number(m[2])*16,size);assert.ok(Math.abs(Number(m[3])*size-line)<.000001);assert.ok(css.includes('[data-type='+role+']'));
  }
  assert.doesNotMatch(css,/font-size\s*:\s*\d/);assert.doesNotMatch(fs.readFileSync('src/history.js','utf8'),/'font-size':\s*\d/);assert.match(css,/body\{margin:0;font:var\(--type-body\)/);assert.match(css,/font-variant-numeric:tabular-nums/);
+});
+
+test('global spacing tokens and component consumers',()=>{
+ const root=css.match(/^:root\{([^}]+)\}/)[1];
+ const expected={'space-related':'4px','space-associated':'8px','space-content':'12px','space-padding':'var(--card-padding)','space-section':'24px','space-group':'32px','compact-padding':'var(--space-content)','compact-inset':'calc(var(--compact-padding) + var(--outline-width))'};
+ for(const [key,value] of Object.entries(expected)){
+ const m=[...css.matchAll(new RegExp('--'+key+':([^;}]+)','g'))];assert.equal(m.length,1,key);assert.equal(m[0][1],value);assert.ok(root.includes(m[0][0]));
+ }
+ const rule=s=>{const m=[...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(x=>x[1].trim()===s);assert.equal(m.length,1,s);return m[0][2];};
+ assert.match(rule('[data-surface=button],[data-surface=capsule]'),/padding:0 var\(--space-padding\)/);
+ assert.match(rule('.input-wrap'),/padding:0 var\(--inset\);min-width:calc\(var\(--target\) \+ 2 \* var\(--inset\)\)/);
+ assert.match(rule('.input-wrap input'),/padding:0/);
+ assert.equal(rule('[data-surface=card]:not(nav)[data-padding=compact]'),'padding:var(--compact-inset)');
+ assert.match(rule('[data-content-stack]'),/gap:var\(--space-content\)/);
+ assert.match(rule('[data-related-stack]'),/gap:var\(--space-related\)/);
+ assert.match(rule('[data-section-stack]'),/gap:var\(--space-section\)/);
+ assert.match(rule('#performance-value,#streak-value'),/align-items:baseline;gap:var\(--space-associated\)/);
+ assert.match(rule('.settings-group[data-surface=card]'),/padding-block:0/);
+ assert.match(rule('.settings-group[data-surface=card]+.settings-group[data-surface=card]'),/margin-top:var\(--space-group\)/);
+ assert.match(rule('.settings-row'),/gap:var\(--space-content\)/);
+ assert.match(rule('.settings-row+.settings-row::before'),/left:var\(--settings-label-offset,0px\)/);
+ assert.match(rule('.settings-menu'),/--settings-label-offset:calc\(var\(--diagnostic-icon-size\) \+ var\(--space-content\)\)/);
+ assert.equal((html.match(/data-content-stack/g)||[]).length,2);
+ assert.equal((html.match(/class="settings-label"/g)||[]).length,10);
+ assert.doesNotMatch(css,/\.progress-segments button\{/);
 });

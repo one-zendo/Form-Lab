@@ -45,12 +45,29 @@ Implementation: standard is the default for standalone buttons and capsules; dat
 
 ### Spacing
 
-| Token | Value |
-| --- | --- |
-| Standard card padding | 16 px |
-| Standard card content inset | Card padding plus outline width (derived) |
+Shared CSS root scale; one numerical owner per approved spacing role. Component aliases reference these values rather than restating them.
 
-Compact card padding may use an explicitly approved shared variant. Content cards and settings surfaces inherit the derived inset through one shared selector. The provisional navigation container is not a content card and retains its local layout padding until navigation review.
+| Role | Value |
+| --- | --- |
+| Related text / closely related elements | 4 px |
+| Associated elements / metric-to-unit | 8 px |
+| Independent content / icon-to-label | 12 px |
+| Standard component padding | 16 px |
+| Distinct internal sections | 24 px |
+| Independent settings groups | 32 px |
+
+| Component | Rule |
+| --- | --- |
+| Standard content card | 16 px padding + outline = 17 px inset |
+| Compact content card | 12 px padding + outline = 13 px inset; explicitly selected with data-padding=compact, never inferred from orientation |
+| Continuous button / capsule | 16 px horizontal padding; center label vertically using nominal minimum height and actual line box, allow growth; no fixed vertical padding |
+| Text input | 16 px padding + outline = 17 px horizontal inset; centered, no second native input padding |
+| Settings group | Shared 17 px horizontal inset; rows own their height, no duplicate vertical card padding |
+| Settings row | 56 px minimum, vertically centered, 12 px icon-to-label, 4 px related text gap, zero gap between rows |
+| Settings divider | Label leading axis to trailing content inset; decorative, does not add row spacing |
+| Metric and unit | 8 px gap, baseline alignment |
+
+Use data-content-stack, data-related-stack and data-section-stack to select the shared vertical gap roles. Card spacing, form content, settings and metric alignment use these tokens. Diagnostic icon dimensions remain the existing provisional 22 px; divider offset derives from actual icon box plus shared gap. Do not approve new icon dimensions here. Existing navigation container placement and outer padding remain local; standalone navigation buttons inherit button padding, with narrow rail labels allowed to wrap. Screen margins, inter-card gaps, viewport exclusions and arrangement remain local. Compact padding, related text stacks and internal section stacks are available for future components without forcing new sections into current pages. Spacing choices are FORM standards informed by screenshot references, not confirmed proprietary ChatGPT layout tokens.
 
 ### Semantic button variants
 
@@ -104,7 +121,7 @@ Baseline: bcf08ad02ebc12e466a7dfc466ab005844bb87d1.
 
 ## Open review items
 
-Compact card padding; button, input and settings internal padding; other unapproved spacing; focus, disabled and pressed appearances; motion; minimal two-destination navigation and unfinished detail actions. Implementation defaults and illustrative previews do not constitute approval.
+Icon dimensions; remaining local screen spacing and navigation calibration; focus, disabled and pressed appearances; motion; minimal two-destination navigation and unfinished detail actions. Implementation defaults and illustrative previews do not constitute approval.
 
 ## Calibration and acceptance
 

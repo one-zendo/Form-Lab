@@ -386,3 +386,6 @@ Saved approved ten-role typography hierarchy and line heights to DESIGN.md. Impl
 
 ## Build 115 — Typography verification correction
 Build 114 deployed but reset CI failed because the button typography declaration introduced a second identical button selector. Consolidated it into the existing shared button rule without changing the cascade outcome, approved values or assertions. Build markers advanced for the CSS change; DESIGN.md remains unchanged because its approved rules already require single ownership. Browser and physical verification remain pending.
+
+## Build 116 — Global spacing
+Saved approved 4/8/12/16/24/32 spacing scale and component defaults. Shared button/capsule horizontal padding and centered labels, input 17 px inset without double native padding, compact card opt-in, stack roles, metric baseline gap, settings row alignment and label-axis dividers, and 32 px settings group separation. Removed local button padding overrides including rail; narrow rail may wrap pending navigation review. Preserved local screen arrangements, existing diagnostic icon size, geometry, typography, semantic paint, hardware and storage. Added reset-scope spacing checks. Physical/browser layout and accessibility acceptance pending.
