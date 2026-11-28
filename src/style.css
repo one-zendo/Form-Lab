@@ -128,4 +128,5 @@ nav[data-glass-clip=true][data-drag=true] #nav-indicator>.form-surface>path{fill
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#shell>nav[data-glass-clip=true]>.form-surface>path{stroke-width:var(--outline-width);stroke:var(--outline)}}
 
 /* Touch-down glides immediately; direct drag tracks without interpolation. */
-nav[data-touch=true]:not([data-drag=true]) #nav-indicator{transition:transform var(--duration-standard) var(--ease-standard)}
+nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 4px color-mix(in srgb,var(--ink) 10%,transparent))}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){nav[data-touch=true] #nav-indicator>.form-surface>path{filter:none}}

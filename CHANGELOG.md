@@ -467,3 +467,6 @@ Use shared capsule paths, 68 px cross-axis dimension, 52 px controls and .5 px o
 
 ## Build 145 — Studio Touch Motion
 Preview selection on touch-down, track drag from touched target, commit once on release and restore on interruption. Add isolated pointer lifecycle regressions.
+
+## Build 146 — Rebuilt navigation motion
+Single captured pointer lifecycle, translation-only capsule motion, optical touch feedback, direct drag and release selection.

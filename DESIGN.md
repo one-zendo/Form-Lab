@@ -235,3 +235,6 @@ Approved ChatGPT-inspired navigation: use existing shared capsule geometry for o
 
 ### Build 145 — Studio Touch Motion
 Touch-down on any destination immediately animates the shared bubble toward the touched target with existing 5% lift (disabled for reduced motion). Selection is committed once on release; pointer drag starts from the touched destination and directly tracks the navigation axis after the existing 4 px threshold. Cancel returns to committed destination; profile/environment changes cancel and settle. Preserve Standard 240 ms motion, capsule geometry, material and anchors. Keyboard activation remains native; suppress duplicate trusted pointer click after release. Physical touch and browser verification pending.
+
+### Build 146 — Navigation motion rebuild
+Supersede Build 145 gesture logic with one captured pointer lifecycle. Translate the unscaled shared capsule on touch-down, directly track drag after 4 px, and commit once on release. CSS Standard transition retargets the same bubble; cancellation restores active destination. Replace geometric lift with subtle optical shadow to avoid transformed SVG measurement. Geometry, glass, icons and anchors remain unchanged. Same-size geometry refresh does not interrupt motion. Reduced motion retains instant transition. Browser and physical acceptance required.
