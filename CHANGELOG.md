@@ -318,3 +318,6 @@ Unified responsive inline SVG Home card paint; generic CSS paint excluded; mutua
 
 ## Build 100
 Screenshot-calibrated Home radius 24px, cubic control ratio .38, shared responsive SVG and existing outline retained. No training or layout changes. Browser and physical acceptance pending.
+
+## Build 101
+Approved global card geometry tokens, softer screenshot-matched Studio outline, separate internal divider, reusable renderer opt-in. Dark shades selected as design defaults. Home migrated; other pages not modified. Browser/deployment and physical acceptance pending.

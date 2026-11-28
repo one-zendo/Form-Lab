@@ -11,10 +11,10 @@ return 'M '+p(r,0)+' L '+p(w-r,0)+' C '+p(w-k,0)+' '+p(w,k)+' '+p(w,r)+' L '+p(w
 if(typeof module==='object'&&module.exports){module.exports={curve};return;}
 /* Home: one inline SVG owns fill and stroke; CSS tokens supply colors. */
 if(window.ResizeObserver){
-const cards=document.querySelectorAll('#home-dashboard .home-card');
+const cards=document.querySelectorAll('[data-form-card]');
 const sizes=new WeakMap();
 function renderCard(card){
-const svg=card.querySelector('.home-card-surface'),s=getComputedStyle(card),w=card.getBoundingClientRect().width,h=card.getBoundingClientRect().height,r=parseFloat(s.getPropertyValue('--home-card-radius')),control=parseFloat(s.getPropertyValue('--home-card-curve')),sw=parseFloat(s.getPropertyValue('--outline-width'));
+const svg=card.querySelector('.home-card-surface'),s=getComputedStyle(card),w=card.getBoundingClientRect().width,h=card.getBoundingClientRect().height,r=parseFloat(s.getPropertyValue('--form-card-radius')),control=parseFloat(s.getPropertyValue('--form-card-curve')),sw=parseFloat(s.getPropertyValue('--outline-width'));
 if(!svg||!Number.isFinite(sw)||!Number.isFinite(r)||!Number.isFinite(control)||!w||!h)return;
 const key=[w,h,r,sw,control].join(':');if(sizes.get(card)===key)return;
 const d=curve(w,h,r,sw/2,control);if(!d)return;

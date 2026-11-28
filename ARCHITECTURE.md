@@ -123,3 +123,5 @@ Build 98 removes Home-specific SVG painting from corners.js and makes Home dashb
 Build 99 introduces one opt-in inline SVG card surface in corners.js for Home. ResizeObserver updates measured path/viewBox only on dimension/token changes; inherited CSS colors update directly. Legacy renderer excludes Home. No state or storage changes.
 
 Build 100 parameterizes the existing shared cubic generator; Home consumes two scoped geometry tokens rather than separate paths or orientation overrides. Other pages retain existing geometry.
+
+Build 101 promotes card geometry and outline to global semantic tokens and makes the existing renderer opt-in via data-form-card. Home is the currently migrated implementation; other pages retain legacy rendering until reviewed.
