@@ -464,3 +464,6 @@ Use a compact muted weekday/date caption on the shared headline axis; preserve t
 
 ## Build 144 — Chat Pill navigation and date baseline
 Use shared capsule paths, 68 px cross-axis dimension, 52 px controls and .5 px optical perimeter. Update rail reservation and scroll clearance. Align date to title using CSS first baseline.
+
+## Build 145 — Studio Touch Motion
+Preview selection on touch-down, track drag from touched target, commit once on release and restore on interruption. Add isolated pointer lifecycle regressions.
