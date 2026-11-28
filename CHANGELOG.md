@@ -357,3 +357,6 @@ Promoted approved global system to sole root DESIGN.md; removed separate restart
 
 ## Global design review — semantic buttons (documentation only)
 Approved Primary, Secondary, Selection and Destructive as shared variants of the existing button component. Selection uses selected-only surface without outlines. Geometry and size tokens unchanged; runtime application and contrast verification pending.
+
+## Global design review — unified button radius (documentation only)
+Approved the existing 16 px nominal continuous squircle-style button radius for compact, standard and large buttons across all semantic variants. Shared dimension clamp retained; true circles/capsules unchanged. No new radius token or runtime change.
