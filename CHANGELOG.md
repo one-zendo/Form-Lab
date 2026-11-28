@@ -345,3 +345,6 @@ Approved consolidation into Geometry, Sizes and Spacing in design/restart/DESIGN
 
 ## Restart design review — permanent component identity (documentation only)
 Explicitly approved identical shared card geometry across all pages, orientations, environments and themes; prohibit local radius overrides and require global changes to propagate. Existing dimension clamp retained. Runtime and build unchanged; implementation verification pending.
+
+## Restart design review — SVG/CSS ownership (documentation only)
+Approved explicit permanent separation of SVG surface rendering and CSS layout, typography and tokens in the single global component system. No competing CSS corner overrides. Runtime, root design authority, build and storage unchanged; implementation verification pending.
