@@ -113,3 +113,5 @@ Build 93 adds shared build metadata styling to primary and detail headers; detai
 Build 94 adds shared metric, supporting and trend typography tokens and adopts shared section/body tokens in Home. No layout or state controller changes.
 
 Build 95 unifies Home surfaces and uses the same continuous fallback path for border and clipping. CSS-only streak presentation changes; history controller untouched.
+
+Build 96 separates fallback Home outline paint from rounded background clipping; shared corner measurement uses fractional bounds. Streak date ring is CSS-only.

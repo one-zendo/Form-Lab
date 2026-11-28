@@ -88,7 +88,7 @@ button{font-weight:var(--weight-medium)}nav button,#timer button,#week-days butt
 #week-days .day-dot svg{width:16px;height:16px;max-width:65%}
 #week-days .day-dot i{width:4px;height:4px;border-radius:50%;background:currentColor}
 #week-days .today{color:var(--home-text);font-weight:600}
-#week-days .today .day-dot{box-shadow:inset 0 0 0 2px var(--home-green)}#week-days .today.trained .day-dot{box-shadow:inset 0 0 0 2px var(--home-text)}
+#week-days .today .day-dot{outline:2px solid #ff9500;outline-offset:2px;box-shadow:none}
 #week-summary:not([hidden]){font-size:var(--type-support);line-height:1.2;color:var(--home-muted)}
 nav button[data-destination]{display:flex;flex-direction:column;justify-content:center;gap:1px}
 nav .nav-label{font-size:10px;line-height:1.1}
@@ -140,7 +140,7 @@ nav button[data-destination]{position:relative;z-index:1;transition:transform 15
 /* Build 69: responsive fallback; retain layout metrics and focus rings. */
 @supports not (corner-shape:squircle){
  [data-continuous-corner]:not(:focus-visible){clip-path:var(--continuous-path)}
- [data-continuous-corner=outlined]:not(:focus-visible){border-color:transparent;background-image:var(--continuous-outline);background-origin:border-box;background-size:100% 100%;background-repeat:no-repeat}
+ [data-continuous-corner=outlined]:not(:focus-visible){border-color:transparent;background-image:var(--continuous-outline);background-origin:border-box;background-clip:border-box;background-size:100% 100%;background-repeat:no-repeat}
 }
 
 /* Build 71: shared Diagnostics settings presentation */
@@ -195,3 +195,6 @@ nav button[data-destination]{position:relative;z-index:1;transition:transform 15
 
 /* Build 95: compact green streak, common Home material. */
 #home-dashboard{--streak-complete:#248a3d}#home-dashboard #streak-card{gap:12px}
+
+/* Build 96: paint Home outlines on an independent unrounded foreground, clipped only by the continuous path. */
+@supports not (corner-shape:squircle){#home-dashboard article[data-continuous-corner=outlined]:not(:focus-visible){position:relative;background-image:none}#home-dashboard article[data-continuous-corner=outlined]:not(:focus-visible)::after{content:'';position:absolute;inset:calc(-1 * var(--outline-width));border-radius:0;background:var(--continuous-outline) center/100% 100% no-repeat;pointer-events:none;z-index:1}}

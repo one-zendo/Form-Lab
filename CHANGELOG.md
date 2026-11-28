@@ -303,3 +303,6 @@ Adopt approved ChatGPT-inspired Home typography (20px card titles, 32px metrics,
 
 ## Build 95
 Compact green consistency card, shared filled Home surfaces and continuous corner outline repair. Updated stale headline regression to reflect approved Builds 91–92. No training data or streak logic changes. Browser, deployment and physical acceptance pending.
+
+## Build 96
+Repair persistent Home corner outline clipping using independent foreground paint; orange current-day ring with green completed fill. No training or storage changes. Browser, deployment and physical acceptance pending.

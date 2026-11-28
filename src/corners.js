@@ -15,7 +15,7 @@ const excluded='#timer,#timer *,nav,nav *:not(.destinations),#week-days *, .prog
 const watched=new Set();let frame=0;
 function paint(el){
 el.removeAttribute('data-continuous-corner');
-const s=getComputedStyle(el),w=el.offsetWidth,h=el.offsetHeight,r=parseFloat(s.borderTopLeftRadius);
+const s=getComputedStyle(el),w=el.getBoundingClientRect().width,h=el.getBoundingClientRect().height,r=parseFloat(s.borderTopLeftRadius);
 if(!w||!h||!r||r>=999||[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomLeftRadius,s.borderBottomRightRadius].some(v=>v!==s.borderTopLeftRadius||v.includes('%'))||s.backgroundImage!=='none'||el.matches('#theme-options label:not(:has(input:checked))'))return;
 const d=curve(w,h,r);if(!d)return;
 el.style.setProperty('--continuous-path','path("'+d+'")');
