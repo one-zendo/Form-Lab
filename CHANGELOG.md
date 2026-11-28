@@ -422,3 +422,6 @@ At user request revert Build 124 detection and diagnostic changes to Build 123, 
 
 ## Build 130 — Studio Glass navigation
 Three destinations, empty Workouts page with shared headline, expanded horizontal bar and compact right rail, shared SVG highlight, pointer tracking and reduced-motion support. Physical acceptance pending.
+
+## Build 131 — Safari navigation placement
+Center FL1 and FL2 right rails vertically within safe viewport bounds; retain expanded bottom navigation for FP, UP and UL. Native placement, hardware geometry and Studio Glass interaction unchanged. Physical acceptance pending.

@@ -56,3 +56,6 @@ nav[data-ready=true] #nav-indicator{opacity:1}nav[data-ready=true] button[data-n
 nav[data-drag=true] #nav-indicator,nav[data-settle=true] #nav-indicator{transition:none}
 nav[data-drag=true] #nav-indicator>.form-surface>path{fill:color-mix(in srgb,var(--selected) 65%,transparent);stroke:color-mix(in srgb,var(--surface) 80%,transparent);filter:drop-shadow(0 3px 5px color-mix(in srgb,var(--ink) 16%,transparent))}
 @media(prefers-reduced-transparency:reduce){nav[data-drag=true] #nav-indicator>.form-surface>path{fill:var(--selected);filter:none}}
+
+/* Center Safari landscape navigation within the safe vertical viewport. */
+#shell[data-env=Safari][data-rail=true]:is([data-profile=FL1],[data-profile=FL2]) nav{top:calc((100% + var(--safeT) - var(--safeB))/2);transform:translateY(-50%)}
