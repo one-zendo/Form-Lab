@@ -351,3 +351,6 @@ Approved explicit permanent separation of SVG surface rendering and CSS layout, 
 
 ## Restart review — retained card layout scope (documentation only)
 User requested complete reset while retaining card layouts. Pinned existing layout reference; global surface standard replaces legacy styles. No runtime change or storage modification in this commit.
+
+## Build 108 — clean Home and Profile reset
+Promoted approved global system to sole root DESIGN.md; removed separate restart document. Studio only, system light/dark. Home layout and read-only metrics retained; Profile Username and Diagnostics only. Removed legacy interface modules and tests from active tree, available in Git history. No storage migration or deletion. Detail actions deferred; reset integrity CI, deployment and physical checks pending.
