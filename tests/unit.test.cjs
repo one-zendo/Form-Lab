@@ -15,3 +15,5 @@ test('FP Safari headline camera alignment',()=>{assert.equal(L.resolve('FP','Saf
 test('folded landscape Safari headline camera reference',()=>{assert.equal(L.resolve('FL1','Safari').top+22,H.refs.FL1.camera[1]);assert.equal(L.resolve('FL2','Safari').top+22,H.refs.FL2.full[1]-H.refs.FL2.camera[1]);assert.equal(L.resolve('FL1','Native').top,76);assert.equal(L.resolve('FL2','Native').top,8);});
 
 test('calibrated Home curve uses tighter extent and control points without changing legacy geometry',()=>{assert.match(Corners.curve(300,100,24,.5,.38),/^M 29.875 0.5 L 270.125 0.5 C 288.337 0.5 299.5 11.662 299.5 29.875/);assert.match(Corners.curve(300,100,28),/^M 35 0 L 265 0 C /);});
+
+test('shared surface capsule retains circular ends and inset stroke',()=>{assert.match(Corners.capsule(300,56,.5),/^M 28 0.5 L 272 0.5 A 27.5 27.5 0 0 1 /);assert.equal(Corners.capsule(0,56,.5),'');});

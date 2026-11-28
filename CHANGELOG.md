@@ -321,3 +321,6 @@ Screenshot-calibrated Home radius 24px, cubic control ratio .38, shared responsi
 
 ## Build 101
 Approved global card geometry tokens, softer screenshot-matched Studio outline, separate internal divider, reusable renderer opt-in. Dark shades selected as design defaults. Home migrated; other pages not modified. Browser/deployment and physical acceptance pending.
+
+## Build 102
+Consolidate active global surface standard in DESIGN.md; migrate navigation/timer surface paint to shared SVG, remove competing legacy dock paint and duplicate icon styling. Preserve geometry anchors, timer state, lens and blur. Build 101 browser logs confirmed stale accessible Training label; corrected tests to Workouts without weakening assertions. Browser/deployment and physical acceptance pending.

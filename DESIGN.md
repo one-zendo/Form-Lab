@@ -1,6 +1,9 @@
 # FORM — Design standard
 Status: restart foundation specification; implementation and physical acceptance pending. This is the sole active design authority for the restart. Diagnostic Build 26 adds approved Home and timer refinements; verification and calibration remain pending. Native-sized browser previews are not native implementations.
 
+## Active global surface standard (Build 102)
+This section supersedes earlier conflicting card, dock and timer paint descriptions; earlier build entries are historical context. One surface, one geometry owner, one outline. Global tokens: --form-card-radius 24px; --form-card-curve .38; --outline-width 1px; --form-card-outline Studio #E5E5E5, Graphite #3D3F42, Studio Dark/Obsidian #363638. Shared responsive SVG owns surface fill and stroke on Home cards and navigation dock/rail; timer uses the same renderer with a true capsule (half shorter dimension), not the card cubic. CSS owns layout, theme tokens, content, and mutually exclusive startup fallback. Navigation preserves 94% material tint, 8px backdrop blur in a separate shape-matched noninteractive layer, existing selection lens, anchors and control sizes. Timer preserves liquid fill, inverted ink, 56px height, 44px targets and visibility/countdown; CSS capsule clips liquid only, not competing surface paint. Transparent bar borders reserve existing layout space; no hardware or position changes. Legacy non-migrated cards retain --card:28px until individually verified. Do not change hardware or other component radii through these tokens. SVG cubic is screenshot-calibrated approximation, not native iOS. Browser and physical acceptance pending.
+
 ## Hardware reference
 | Profile | Full display (pt) | Safari drawable (pt) | Safari exclusion |
 |---|---|---|---|
@@ -304,3 +307,6 @@ Home alone uses shared dashboard geometry tokens --home-card-radius:24px and --h
 
 ## Build 101 — Approved FORM global card standard and softer outline
 Promote calibrated 24px radius and .38 cubic control ratio to root --form-card-radius and --form-card-curve; approved 1px stroke remains --outline-width. Shared outline token --form-card-outline uses Studio #E5E5E5 (reference screenshot IMG_1686 straight edge RGB 229,229,229; previous FORM IMG_1688 RGB 216,218,221); dark theme variants Graphite #3D3F42 and Studio Dark/Obsidian #363638 are design defaults, not measured references. Keep dividers independently themed. Shared inline SVG renderer uses explicit data-form-card opt-in; Home is the first migrated surface and retains its exclusive CSS startup fallback. Other existing card surfaces, navigation and controls retain legacy --card:28px until individually migrated and verified; no silent radius changes. Preserve layout, training data and interactions. Build 100 physical screenshot shows continuous border; Build 101 acceptance pending.
+
+## Build 102 — Shared surface renderer for navigation and timer
+Apply the active global surface standard above; replace old bar paint, exclude dock from legacy corner enhancement, preserve separate content/effects and calibration. Fix stale browser test destination label Training to Workouts (internal page ID remains Training).

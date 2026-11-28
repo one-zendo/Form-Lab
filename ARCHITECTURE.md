@@ -125,3 +125,5 @@ Build 99 introduces one opt-in inline SVG card surface in corners.js for Home. R
 Build 100 parameterizes the existing shared cubic generator; Home consumes two scoped geometry tokens rather than separate paths or orientation overrides. Other pages retain existing geometry.
 
 Build 101 promotes card geometry and outline to global semantic tokens and makes the existing renderer opt-in via data-form-card. Home is the currently migrated implementation; other pages retain legacy rendering until reviewed.
+
+Build 102 extends opt-in surface rendering to shared navigation and timer. Navigation uses calibrated cubic; timer true capsule. Existing selection lens, timer animation and state controllers remain independent. CSS-only clipping of timer liquid and shape-matched navigation blur are effects, not duplicate surface paint.
