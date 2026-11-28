@@ -119,8 +119,9 @@ nav[data-glass-clip=true][data-drag=true] #nav-indicator>.form-surface>path{fill
 /* Chat Pill: local navigation dimensions and optical perimeter, shared capsule renderer. */
 :root{--nav-cross:68px;--nav-control:52px;--nav-outline:.5px;--nav-inner-light:rgba(255,255,255,.82);--nav-inner-fade:rgba(255,255,255,0)}
 @media(prefers-color-scheme:dark){:root{--nav-inner-light:rgba(255,255,255,.17)}}
-#shell>nav{min-height:var(--nav-cross)}
+#shell>nav[data-surface=capsule]{min-height:var(--nav-cross);align-items:stretch}
 #shell>nav[data-surface=capsule]{--surface-outline:var(--nav-outline)}
+#shell>nav [data-surface]{--surface-outline:var(--outline-width)}
 #shell>nav button[data-nav]{min-height:var(--nav-control)}
 #shell>nav[data-glass-clip=true]>.form-surface>path{stroke-width:var(--nav-outline)}
 #shell>nav[data-glass-clip=true]::before{background:linear-gradient(180deg,var(--nav-inner-light),var(--nav-inner-fade) 26%),linear-gradient(160deg,var(--glass-nav-light),transparent 55%),var(--glass-nav-tint)}

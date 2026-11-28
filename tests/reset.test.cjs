@@ -47,7 +47,7 @@ test('semantic button appearances use a shared direct surface and explicit assig
  assert.equal(rule('[data-variant=selection]:is([aria-pressed=true],[aria-current=page])'),'--button-fill:var(--selected);color:var(--ink)');
  assert.equal(rule('[data-variant]>.form-surface>path'),'fill:var(--button-fill);stroke:var(--button-stroke)');
  assert.doesNotMatch(css,/\.progress-segments button\[aria-pressed|\[data-surface=button\]\[aria-/);
- const buttons=[...html.matchAll(/<button\b[^>]*data-surface="button"[^>]*>/g)].map(m=>m[0]);
+ const buttons=[...html.matchAll(/<button\b[^>]*data-surface="(?:button|capsule)"[^>]*>/g)].map(m=>m[0]);
  assert.equal(buttons.length,12);
  assert.equal(buttons.filter(x=>x.includes('data-variant="selection"')).length,9);
  assert.equal(buttons.filter(x=>x.includes('data-variant="secondary"')).length,2);
@@ -103,7 +103,7 @@ test('compact geometry grows with content while preserving nominal size and targ
 test('active surfaces and page scope remain explicit',()=>{
  const families=[...html.matchAll(/data-surface="([^"]+)"/g)].map(m=>m[1]);
  assert.ok(families.every(f=>['card','button','input','settings','circle','capsule'].includes(f)));
- assert.equal(families.filter(f=>f==='button').length,15);
+ assert.equal(families.filter(f=>f==='button').length,11);assert.equal(families.filter(f=>f==='capsule').length,5);
  assert.equal(families.filter(f=>f==='input').length,1);
  assert.match(html,/<nav aria-label="Navigation" data-surface="capsule">/);
  assert.doesNotMatch(html,/<button[^>]*style=/);
