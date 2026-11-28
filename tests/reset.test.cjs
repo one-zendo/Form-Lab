@@ -1,4 +1,4 @@
-const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset only exposes Home and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Home','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="126"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,126);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset only exposes Home and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Home','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="127"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,127);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
  test('approved global tokens have one CSS owner and curve consumes them',()=>{const js=fs.readFileSync('src/corners.js','utf8');const values={'card-radius':'24px','button-radius':'16px','curve-ratio':'.38','curve-multiplier':'1.25','outline-width':'1px','compact':'36px','standard':'48px','large':'56px','input':'54px','target':'44px','card-padding':'16px','inset':'calc(var(--card-padding) + var(--outline-width))'};const root=css.match(/^:root\{([^}]+)\}/)[1];for(const [key,value] of Object.entries(values)){const pattern=new RegExp('--'+key+':([^;}]*)','g');const entries=[...css.matchAll(pattern)];assert.equal(entries.length,1,key+' must have one declaration');assert.equal(entries[0][1],value,key);assert.ok(root.includes('--'+key+':'+value),key+' must be global');}for(const key of ['card-radius','button-radius','curve-ratio','curve-multiplier','outline-width'])assert.ok(js.includes("'--"+key+"'"),key+' consumed by renderer');assert.doesNotMatch(js,/\b1\.25\b|=\.38\b/);const {curve}=require('../src/corners.js');const number=key=>parseFloat(values[key]);const args=[100,100,number('card-radius'),number('outline-width')/2,number('curve-ratio'),number('curve-multiplier')];const path=curve(...args);assert.match(path,/^M 29.875 0.5/);assert.notEqual(curve(...args.slice(0,5),1),path);assert.notEqual(curve(...args.slice(0,4),.5,args[5]),path);assert.equal(curve(...args.slice(0,5)),'');assert.equal((css.match(/padding:var\(--inset\)/g)||[]).length,1);});
 
 test('surface families share explicit geometry and fractional dimensions',()=>{
@@ -57,7 +57,7 @@ test('semantic button appearances use a shared direct surface and explicit assig
  assert.equal((css.match(/--destructive-tint:/g)||[]).length,1);
 });
 test('destructive text contrast against tinted Studio surfaces',()=>{
- const luminance=rgb=>rgb.map(v=>{const s=v/255;return s<=.04045?s/12.92:((s+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+ const luminance=rgb=>rgb.map(v=>{const s=v/255;return s<=.04045?s/12.92:((s+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2127,.7152,.0722][i],0);
  const contrast=(a,b)=>{const l=[luminance(a),luminance(b)].sort((x,y)=>y-x);return(l[0]+.05)/(l[1]+.05);};
  for(const [ink,bgs] of [[[215,0,21],[[255,255,255],[245,245,247]]],[[255,105,97],[[28,28,30],[0,0,0]]]])for(const bg of bgs){
  const tint=bg.map((v,i)=>v*.93+[255,59,48][i]*.07);
@@ -157,13 +157,13 @@ test('interaction token ownership and layered rendering',()=>{
  assert.match(css,/stroke-width:calc\(var\(--outline-width\) \+ 2 \* \(var\(--focus-gap\) \+ var\(--focus-width\)\)\)/);
  const js=fs.readFileSync('src/corners.js','utf8');assert.match(js,/appendInteractionLayers/);assert.match(js,/maskUnits:'userSpaceOnUse'/);assert.match(js,/querySelectorAll\('path'\)/);
  const interaction=fs.readFileSync('src/interactions.js','utf8');assert.match(interaction,/aria-busy/);assert.match(interaction,/aria-disabled/);assert.match(interaction,/active\.has\(button\)/);assert.match(interaction,/addEventListener\('submit'/);assert.match(interaction,/role','status'/);
- assert.match(html,/src\/interactions\.js\?v=126/);assert.deepEqual([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m=>m[1]),['form-loading-spin']);
+ assert.match(html,/src\/interactions\.js\?v=127/);assert.deepEqual([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m=>m[1]),['form-loading-spin']);
  const {blocked}=require('../src/interactions.js');assert.equal(blocked(null),false);assert.equal(blocked({closest:s=>s.includes('[aria-busy=true]')?{}:null}),true);assert.equal(blocked({closest:()=>null}),false);
 });
 test('Studio pressed text and focus contrast including destructive exception',()=>{
  const rgb=s=>s.length===4?[...s.slice(1)].map(x=>parseInt(x+x,16)):[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
  const mix=(a,b,t)=>a.map((v,i)=>v*(1-t)+b[i]*t);
- const lum=a=>a.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+ const lum=a=>a.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2127,.7152,.0722][i],0);
  const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
  const base=css.match(/^:root\{([^}]+)\}/)[1],dark=css.match(/@media\(prefers-color-scheme:dark\)\{:root\{([^}]+)\}/)[1];
  const tokens=s=>Object.fromEntries([...s.matchAll(/--([\w-]+):([^;]+)/g)].map(m=>[m[1],m[2]]));
@@ -189,7 +189,7 @@ test('approved global motion roles and reduced-motion overrides',()=>{
  assert.doesNotMatch(css,/transition:\s*all/);
  const m=require('../src/motion.js');assert.equal(m.milliseconds('240ms'),240);assert.equal(m.milliseconds('1s'),1000);assert.equal(m.milliseconds('0ms'),0);assert.equal(m.milliseconds('invalid'),0);
  const js=fs.readFileSync('src/motion.js','utf8');assert.match(js,/panel\.inert=!open/);assert.match(js,/panel\.contains\(document\.activeElement\)\)controller\.focus/);assert.match(js,/getComputedStyle\(highlight\)\.transform/);assert.match(js,/addEventListener\('labgeometry',onGeometry\)/);assert.match(js,/if\(e\.matches\)settle/);assert.doesNotMatch(js,/setTimeout|setInterval/);
- assert.match(html,/src\/motion\.js\?v=126/);
+ assert.match(html,/src\/motion\.js\?v=127/);
 });
 
 test('icon-only navigation inherits shared surfaces and preserves all ten placement profiles',()=>{
@@ -216,7 +216,7 @@ test('icon-only navigation inherits shared surfaces and preserves all ten placem
 test('shared headline structure, alignment and retained ten profile calibrations',()=>{
  const header=html.match(/<header>[\s\S]*?<\/header>/)[0];
  assert.equal((html.match(/<header>/g)||[]).length,1);
- assert.match(header,/<div class="headline-title"><h1><span id="headline">FORM<\/span><span class="headline-build-gap" aria-hidden="true"> <\/span><small class="headline-build" id="headline-build">Build 126 · Unknown<\/small><\/h1><\/div><div id="home-date">/);
+ assert.match(header,/<div class="headline-title"><h1><span id="headline">FORM<\/span><span class="headline-build-gap" aria-hidden="true"> <\/span><small class="headline-build" id="headline-build">Build 127 · Unknown<\/small><\/h1><\/div><div id="home-date">/);
  assert.match(header,/<svg width="24" height="32" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 4V28" stroke="currentColor" stroke-width="3"/);
  assert.match(css,/\.headline-row\{display:grid;grid-template-columns:var\(--inset\) minmax\(0,1fr\) auto;align-items:start;min-height:44px;--headline-axis:max\(22px,\.875rem\);--headline-line:1\.75rem\}/);
  assert.match(css,/\.headline-row>svg\{margin-top:calc\(var\(--headline-axis\) - 16px\);transform:translateX\(calc\(\(3px - 24px\)\/2\)\);overflow:visible\}/);
@@ -266,9 +266,9 @@ test('shared review metadata follows existing detector across all ten configurat
  const H=require('../src/hardware.js');
  for(const [id,ref] of Object.entries(H.refs))for(const [env,size] of [['Native',ref.full],['Safari',ref.safari]]){
  const angle=id==='FL1'?90:id==='FL2'?270:0;
- assert.equal(H.reviewLabel(126,H.detect(...size,angle)),'Build 126 · '+id+' '+env);
+ assert.equal(H.reviewLabel(127,H.detect(...size,angle)),'Build 127 · '+id+' '+env);
  }
- for(const h of [null,undefined,H.detect(1,1,0),{id:'FP',env:'Unknown'},{id:'Unknown',env:'Safari'},{id:'toString',env:'Native'}])assert.equal(H.reviewLabel(126,h),'Build 126 · Unknown');
+ for(const h of [null,undefined,H.detect(1,1,0),{id:'FP',env:'Unknown'},{id:'Unknown',env:'Safari'},{id:'toString',env:'Native'}])assert.equal(H.reviewLabel(127,h),'Build 127 · Unknown');
  assert.equal((html.match(/id="headline-build"/g)||[]).length,1);
  const app=fs.readFileSync('src/app.js','utf8');
  assert.match(app,/const build=document\.querySelector\('meta\[name="form-build"\]'\)\.content/);
@@ -288,3 +288,5 @@ test('review viewport requests fixed scale and strict reference detection',()=>{
 });
 
 test('fixed shell isolates scrolling and preserves navigation anchors',()=>{assert.match(css,/#shell\{position:fixed;inset:0;overflow:hidden;/);assert.match(css,/html,body\{height:100%;overflow:hidden;overscroll-behavior:none\}/);assert.match(css,/#shell>#scroll\{overscroll-behavior:contain\}/);assert.match(html,/<\/section><nav aria-label="Navigation"/);assert.match(html,/apple-mobile-web-app-title" content="Lab"/);});
+
+test('Lab uses a raster Apple touch icon and manifest icons',()=>{assert.match(html,/rel="apple-touch-icon" sizes="180x180" href="lab-icon-180.png\?v=127"/);const m=JSON.parse(fs.readFileSync('manifest.webmanifest'));assert.equal(m.name,'Lab');for(const n of [180,192,512]){const p=fs.readFileSync(`lab-icon-${n}.png`);assert.equal(p.readUInt32BE(16),n);assert.equal(p.readUInt32BE(20),n);assert.equal(p.subarray(1,4).toString(),'PNG');}assert.deepEqual(m.icons.map(i=>i.sizes),['192x192','512x512']);});
