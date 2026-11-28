@@ -330,3 +330,6 @@ Replace dark orange streak fill with classic Apple system orange #FF9500. Single
 
 ## Build 104
 Align visible header signature to Home/Workouts outer card edge; consolidate duplicated scroll/header margins and date visibility. Preserve camera alignment, theme and training data. Browser and physical verification pending.
+
+## Build 105
+Align Home greeting and build label to both cards' inner content edge using shared padding and outline tokens. No card size, hardware or data changes. Browser and physical acceptance pending.

@@ -131,3 +131,5 @@ Build 102 extends opt-in surface rendering to shared navigation and timer. Navig
 Build 103 consolidates streak presentation colors in one CSS token. No controller changes.
 
 Build 104 centralizes scroll content inset ownership and shared header horizontal alignment; signature offset is derived from stroke and glyph width. No data or hardware changes.
+
+Build 105 introduces a shared card content-inset token and binds Home headline text and build metadata to it; other headers retain their existing alignment.
