@@ -461,3 +461,6 @@ Increase navigation edge separation globally with theme-adaptive 1 px shared SVG
 
 ## Build 143 — Single-line Progress date
 Use a compact muted weekday/date caption on the shared headline axis; preserve title, build metadata wrapping, glass, geometry and orientation calibration.
+
+## Build 144 — Chat Pill navigation and date baseline
+Use shared capsule paths, 68 px cross-axis dimension, 52 px controls and .5 px optical perimeter. Update rail reservation and scroll clearance. Align date to title using CSS first baseline.

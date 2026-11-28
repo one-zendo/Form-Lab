@@ -47,7 +47,7 @@ if(!el.isConnected)return;
 const {width:w,height:hostHeight}=el.getBoundingClientRect();
 if(!(w>0&&hostHeight>0))return;
 const h=visibleHeight(el.dataset.surface,el.dataset.size,hostHeight,t);
-const path=surfacePath(el.dataset.surface,w,h,t);
+const custom=parseFloat(getComputedStyle(el).getPropertyValue("--surface-outline"));const path=surfacePath(el.dataset.surface,w,h,Number.isFinite(custom)&&custom>=0?{...t,outline:custom}:t);
 if(!path){el.querySelector(':scope > .form-surface')?.remove();cache.delete(el);return;}
 let svg=el.querySelector(':scope > .form-surface');
 const key=[w,h,path].join(':');
