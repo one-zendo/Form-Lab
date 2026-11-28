@@ -1,4 +1,4 @@
-const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset exposes Home, empty Workouts and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Home','Workouts','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="135"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,135);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');test('reset exposes Progress, empty Workouts and Profile with submenus',()=>{assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Progress','Workouts','Profile','Username','Diagnostics']);assert.match(html,/Training performance/);assert.match(html,/Training consistency/);assert.match(html,/form-build" content="136"/);assert.equal(JSON.parse(fs.readFileSync('version.json')).build,136);assert.doesNotMatch(css,/border-radius/);assert.match(css,/--card-radius:24px/);assert.match(css,/--button-radius:16px/);});test('shared curve and hardware profiles',()=>{const {curve}=require('../src/corners.js');assert.match(curve(100,100,24,.5,.38,1.25),/^M 29.875 0.5/);const H=require('../src/hardware.js');assert.equal(H.detect(594,466,90).id,'FL1');assert.equal(H.detect(594,466,270).id,'FL2');});
  test('approved global tokens have one CSS owner and curve consumes them',()=>{const js=fs.readFileSync('src/corners.js','utf8');const values={'card-radius':'24px','button-radius':'16px','curve-ratio':'.38','curve-multiplier':'1.25','outline-width':'1px','compact':'36px','standard':'48px','large':'56px','input':'54px','target':'44px','card-padding':'16px','inset':'calc(var(--card-padding) + var(--outline-width))'};const root=css.match(/^:root\{([^}]+)\}/)[1];for(const [key,value] of Object.entries(values)){const pattern=new RegExp('--'+key+':([^;}]*)','g');const entries=[...css.matchAll(pattern)];assert.equal(entries.length,1,key+' must have one declaration');assert.equal(entries[0][1],value,key);assert.ok(root.includes('--'+key+':'+value),key+' must be global');}for(const key of ['card-radius','button-radius','curve-ratio','curve-multiplier','outline-width'])assert.ok(js.includes("'--"+key+"'"),key+' consumed by renderer');assert.doesNotMatch(js,/\b1\.25\b|=\.38\b/);const {curve}=require('../src/corners.js');const number=key=>parseFloat(values[key]);const args=[100,100,number('card-radius'),number('outline-width')/2,number('curve-ratio'),number('curve-multiplier')];const path=curve(...args);assert.match(path,/^M 29.875 0.5/);assert.notEqual(curve(...args.slice(0,5),1),path);assert.notEqual(curve(...args.slice(0,4),.5,args[5]),path);assert.equal(curve(...args.slice(0,5)),'');assert.equal((css.match(/padding:var\(--inset\)/g)||[]).length,1);});
 
 test('surface families share explicit geometry and fractional dimensions',()=>{
@@ -157,7 +157,7 @@ test('interaction token ownership and layered rendering',()=>{
  assert.match(css,/stroke-width:calc\(var\(--outline-width\) \+ 2 \* \(var\(--focus-gap\) \+ var\(--focus-width\)\)\)/);
  const js=fs.readFileSync('src/corners.js','utf8');assert.match(js,/appendInteractionLayers/);assert.match(js,/maskUnits:'userSpaceOnUse'/);assert.match(js,/querySelectorAll\('path'\)/);
  const interaction=fs.readFileSync('src/interactions.js','utf8');assert.match(interaction,/aria-busy/);assert.match(interaction,/aria-disabled/);assert.match(interaction,/active\.has\(button\)/);assert.match(interaction,/addEventListener\('submit'/);assert.match(interaction,/role','status'/);
- assert.match(html,/src\/interactions\.js\?v=135/);assert.deepEqual([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m=>m[1]),['form-loading-spin']);
+ assert.match(html,/src\/interactions\.js\?v=136/);assert.deepEqual([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m=>m[1]),['form-loading-spin']);
  const {blocked}=require('../src/interactions.js');assert.equal(blocked(null),false);assert.equal(blocked({closest:s=>s.includes('[aria-busy=true]')?{}:null}),true);assert.equal(blocked({closest:()=>null}),false);
 });
 test('Studio pressed text and focus contrast including destructive exception',()=>{
@@ -189,14 +189,14 @@ test('approved global motion roles and reduced-motion overrides',()=>{
  assert.doesNotMatch(css,/transition:\s*all/);
  const m=require('../src/motion.js');assert.equal(m.milliseconds('240ms'),240);assert.equal(m.milliseconds('1s'),1000);assert.equal(m.milliseconds('0ms'),0);assert.equal(m.milliseconds('invalid'),0);
  const js=fs.readFileSync('src/motion.js','utf8');assert.match(js,/panel\.inert=!open/);assert.match(js,/panel\.contains\(document\.activeElement\)\)controller\.focus/);assert.match(js,/getComputedStyle\(highlight\)\.transform/);assert.match(js,/addEventListener\('labgeometry',onGeometry\)/);assert.match(js,/if\(e\.matches\)settle/);assert.doesNotMatch(js,/setTimeout|setInterval/);
- assert.match(html,/src\/motion\.js\?v=135/);
+ assert.match(html,/src\/motion\.js\?v=136/);
 });
 
 test('icon-only navigation inherits shared surfaces and preserves all ten placement profiles',()=>{
  const nav=html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
  const buttons=[...nav.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
  assert.equal(buttons.length,3);
- for(const [i,name] of ['Home','Workouts','Profile'].entries()){
+ for(const [i,name] of ['Progress','Workouts','Profile'].entries()){
  const [,attrs,body]=buttons[i];
  for(const a of ['data-nav="'+name+'"','aria-label="'+name+'"','data-surface="button"','data-variant="selection"','type="button"'])assert.ok(attrs.includes(a));
  assert.match(body,/^<svg\b[^>]*aria-hidden="true"[^>]*focusable="false"[^>]*>[\s\S]*<\/svg>$/);
@@ -216,7 +216,7 @@ test('icon-only navigation inherits shared surfaces and preserves all ten placem
 test('shared headline structure, alignment and retained ten profile calibrations',()=>{
  const header=html.match(/<header>[\s\S]*?<\/header>/)[0];
  assert.equal((html.match(/<header>/g)||[]).length,1);
- assert.match(header,/<div class="headline-title"><h1><span id="headline">FORM<\/span><span class="headline-build-gap" aria-hidden="true"> <\/span><small class="headline-build" id="headline-build">Build 135 · Unknown<\/small><\/h1><\/div><div id="home-date">/);
+ assert.match(header,/<div class="headline-title"><h1><span id="headline">Progress<\/span><span class="headline-build-gap" aria-hidden="true"> <\/span><small class="headline-build" id="headline-build">Build 136 · Unknown<\/small><\/h1><\/div><div id="progress-date">/);
  assert.match(header,/<svg width="24" height="32" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 4V28" stroke="currentColor" stroke-width="3"/);
  assert.match(css,/\.headline-row\{display:grid;grid-template-columns:var\(--inset\) minmax\(0,1fr\) auto;align-items:start;min-height:44px;--headline-axis:max\(22px,\.875rem\);--headline-line:1\.75rem\}/);
  assert.match(css,/\.headline-row>svg\{margin-top:calc\(var\(--headline-axis\) - 16px\);transform:translateX\(calc\(\(3px - 24px\)\/2\)\);overflow:visible\}/);
@@ -225,7 +225,7 @@ test('shared headline structure, alignment and retained ten profile calibrations
  assert.match(css,/\.headline-build-gap\{font:0\/0 var\(--font-family\);word-spacing:var\(--space-associated\)\}/);
  assert.match(css,/\.headline-build\{display:inline-block;color:var\(--muted\);white-space:nowrap;vertical-align:baseline\}/);
  assert.doesNotMatch(css,/\.headline-build\{[^}]*margin/);
- assert.match(css,/#home-date\{text-align:right;display:grid;margin-left:var\(--space-content\);margin-top:max\(0px,calc\(var\(--headline-axis\) - 1\.375rem\)\)\}/);
+ assert.match(css,/#progress-date\{text-align:right;display:grid;margin-left:var\(--space-content\);margin-top:max\(0px,calc\(var\(--headline-axis\) - 1\.375rem\)\)\}/);
  assert.match(css,/#scroll\{height:100%;overflow:auto;padding: max\(var\(--top\),var\(--safeT\)\)/);
  assert.match(css,/header\{margin-bottom:12px\}/);
  assert.match(css,/\.headline-row h1,\[data-type=page-headline\]\{font:var\(--type-page-headline\)\}/);
@@ -246,7 +246,7 @@ test('shared headline structure, alignment and retained ten profile calibrations
  assert.equal(margin+17,margin+16+1);
  }
  }
- const app=fs.readFileSync('src/app.js','utf8');assert.match(app,/\$\('headline'\)\.textContent=page==='Home'/);assert.match(app,/\$\('home-date'\)\.hidden=page!=='Home'/);
+ const app=fs.readFileSync('src/app.js','utf8');assert.match(app,/\$\('headline'\)\.textContent=page;/);assert.match(app,/\$\('progress-date'\)\.hidden=page!=='Progress'/);
 });
 
 test('headline margin ownership and first-line anchoring',()=>{
@@ -266,9 +266,9 @@ test('shared review metadata follows existing detector across all ten configurat
  const H=require('../src/hardware.js');
  for(const [id,ref] of Object.entries(H.refs))for(const [env,size] of [['Native',ref.full],['Safari',ref.safari]]){
  const angle=id==='FL1'?90:id==='FL2'?270:0;
- assert.equal(H.reviewLabel(135,H.detect(...size,angle)),'Build 135 · '+id+' '+env);
+ assert.equal(H.reviewLabel(136,H.detect(...size,angle)),'Build 136 · '+id+' '+env);
  }
- for(const h of [null,undefined,H.detect(1,1,0),{id:'FP',env:'Unknown'},{id:'Unknown',env:'Safari'},{id:'toString',env:'Native'}])assert.equal(H.reviewLabel(135,h),'Build 135 · Unknown');
+ for(const h of [null,undefined,H.detect(1,1,0),{id:'FP',env:'Unknown'},{id:'Unknown',env:'Safari'},{id:'toString',env:'Native'}])assert.equal(H.reviewLabel(136,h),'Build 136 · Unknown');
  assert.equal((html.match(/id="headline-build"/g)||[]).length,1);
  const app=fs.readFileSync('src/app.js','utf8');
  assert.match(app,/const build=document\.querySelector\('meta\[name="form-build"\]'\)\.content/);
@@ -289,13 +289,13 @@ test('review viewport requests fixed scale and strict reference detection',()=>{
 
 test('fixed shell isolates scrolling and preserves navigation anchors',()=>{assert.match(css,/#shell\{position:relative;width:var\(--viewport-width,100%\);height:var\(--viewport-height,100dvh\);overflow:hidden;/);assert.match(css,/html,body\{height:100%;overflow:hidden;overscroll-behavior:none\}/);assert.match(css,/#shell>#scroll\{overscroll-behavior:contain\}/);assert.match(html,/<\/section><nav aria-label="Navigation"/);assert.match(html,/apple-mobile-web-app-title" content="Lab"/);});
 
-test('Lab uses a raster Apple touch icon and manifest icons',()=>{assert.match(html,/rel="apple-touch-icon" sizes="180x180" href="lab-icon-180.png\?v=135"/);const m=JSON.parse(fs.readFileSync('manifest.webmanifest'));assert.equal(m.name,'Lab');for(const n of [180,192,512]){const p=fs.readFileSync(`lab-icon-${n}.png`);assert.equal(p.readUInt32BE(16),n);assert.equal(p.readUInt32BE(20),n);assert.equal(p.subarray(1,4).toString(),'PNG');}assert.deepEqual(m.icons.map(i=>i.sizes),['192x192','512x512']);});
+test('Lab uses a raster Apple touch icon and manifest icons',()=>{assert.match(html,/rel="apple-touch-icon" sizes="180x180" href="lab-icon-180.png\?v=136"/);const m=JSON.parse(fs.readFileSync('manifest.webmanifest'));assert.equal(m.name,'Lab');for(const n of [180,192,512]){const p=fs.readFileSync(`lab-icon-${n}.png`);assert.equal(p.readUInt32BE(16),n);assert.equal(p.readUInt32BE(20),n);assert.equal(p.subarray(1,4).toString(),'PNG');}assert.deepEqual(m.icons.map(i=>i.sizes),['192x192','512x512']);});
 
 test('shell uses measured layout viewport and disables noneditable selection',()=>{const {viewportSize}=require('../src/layout.js');for(const [w,h] of [[382,678],[594,466],[669,869],[867,669]])assert.deepEqual(viewportSize([w,h]),[w,h]);for(const bad of [null,[0,1],[1,-1],[NaN,1],[1,Infinity]])assert.equal(viewportSize(bad),null);assert.match(css,/-webkit-user-select:none;user-select:none/);assert.match(css,/-webkit-user-select:text;user-select:text/);});
 
-test('Lab checks every two seconds and only reloads for a newer valid release',()=>{const {interval,newer}=require('../src/update.js');assert.equal(interval,2000);for(const build of [134,135,136])assert.equal(newer(135,{series:'form-diagnostic',build}),build>135);assert.equal(newer(135,{series:'other',build:136}),false);assert.equal(newer(135,{series:'form-diagnostic',build:'136'}),false);assert.match(html,/src\/update\.js\?v=135/);});
+test('Lab checks every two seconds and only reloads for a newer valid release',()=>{const {interval,newer}=require('../src/update.js');assert.equal(interval,2000);for(const build of [135,136,137])assert.equal(newer(136,{series:'form-diagnostic',build}),build>136);assert.equal(newer(136,{series:'other',build:137}),false);assert.equal(newer(136,{series:'form-diagnostic',build:'137'}),false);assert.match(html,/src\/update\.js\?v=136/);});
 
-test('Studio Glass uses one shared indicator and empty Workouts',()=>{assert.match(html,/<div data-page="Workouts" hidden><\/div>/);assert.match(html,/id="nav-indicator" data-surface="button"/);const {nearest,clamp}=require('../src/navigation.js');assert.equal(nearest([8,64,120],90),1);assert.equal(nearest([8,64,120],119),2);assert.equal(clamp(-2,8,120),8);assert.equal(clamp(150,8,120),120);assert.match(css,/nav\[data-drag=true\] #nav-indicator/);assert.match(html,/src\/navigation\.js\?v=135/);});
+test('Studio Glass uses one shared indicator and empty Workouts',()=>{assert.match(html,/<div data-page="Workouts" hidden><\/div>/);assert.match(html,/id="nav-indicator" data-surface="button"/);const {nearest,clamp}=require('../src/navigation.js');assert.equal(nearest([8,64,120],90),1);assert.equal(nearest([8,64,120],119),2);assert.equal(clamp(-2,8,120),8);assert.equal(clamp(150,8,120),120);assert.match(css,/nav\[data-drag=true\] #nav-indicator/);assert.match(html,/src\/navigation\.js\?v=136/);});
 
 test('Safari landscape rails center within safe vertical bounds independently of Native',()=>{assert.ok(css.includes("#shell[data-env=Safari][data-rail=true]:is([data-profile=FL1],[data-profile=FL2]) nav{top:calc((100% + var(--safeT) - var(--safeB))/2);transform:translateY(-50%)}"));const {resolve}=require('../src/layout.js');for(const id of ['FL1','FL2'])assert.equal(resolve(id,'Safari').rail,true);for(const id of ['FP','UP','UL'])assert.equal(resolve(id,'Safari').rail,false);});
 
@@ -306,3 +306,5 @@ test('scroll indicators hidden without disabling scroll',()=>{assert.match(css,/
 test('navigation suppresses duplicate press paint and native tap highlight',()=>{assert.match(css,/#shell\{-webkit-tap-highlight-color:transparent\}/);assert.match(css,/#shell>nav button\[data-nav\]>\.form-surface>\.form-press-layer>\.form-press\{opacity:0\}/);});
 
 test('Studio Flow shares geometry and timing without changing history source',()=>{assert.equal((html.match(/data-motion-highlight data-surface="button"/g)||[]).length,2);const js=fs.readFileSync('src/history.js','utf8');assert.match(js,/FormMotion.selection\(track,h,b\)/);assert.match(js,/FormMotion.duration\('extended'\)/);assert.match(js,/FormMotion.duration\('quick'\)/);assert.match(js,/cancelAnimationFrame\(frame\)/);assert.match(js,/if\(data\)\{const defs/);assert.match(css,/#performance-card .progress-segments>button>\.form-surface>\.form-press-layer>\.form-press\{opacity:0\}/);});
+
+test('Progress replaces Home without changing navigation structure or dashboard layout',()=>{assert.match(html,/data-nav="Progress"[^>]*aria-label="Progress"[^>]*aria-current="page"><svg data-lucide="chart-no-axes-combined" width="24" height="24"/);assert.doesNotMatch(html,/data-(?:page|nav)="Home"/);assert.match(html,/id="progress-dashboard"/);assert.match(css,/#progress-dashboard\{display:grid;grid-template-columns:minmax\(0,1fr\)/);assert.match(css,/#shell:is\(\[data-profile=FL1\],\[data-profile=FL2\],\[data-profile=UL\]\) #progress-dashboard\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);const app=fs.readFileSync('src/app.js','utf8');assert.match(app,/go\('Progress'\)/);assert.match(app,/textContent=page;/);});

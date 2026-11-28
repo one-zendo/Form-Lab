@@ -437,3 +437,6 @@ Suppress Safari native tap highlight within the shell and duplicate global press
 
 ## Build 135 — Studio Flow
 Training Performance uses shared moving selector surfaces, real-history line and gradient chart, coordinated metric transitions, reduced motion, and suppressed duplicate selector press paint. No storage or hardware changes. Browser and device acceptance pending.
+
+## Build 136 — Progress destination
+Rename the existing Home analytics destination to Progress, including shared title, chart icon, routing and CSS identifiers. Retain date, card compositions, three destinations and all orientation placements.
