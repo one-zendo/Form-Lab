@@ -470,3 +470,6 @@ Preview selection on touch-down, track drag from touched target, commit once on 
 
 ## Build 146 — Rebuilt navigation motion
 Single captured pointer lifecycle, translation-only capsule motion, optical touch feedback, direct drag and release selection.
+
+## Build 147 — Targeted headline clearance
+Reduce FL2 Safari top from 26 to 5 px and UP/UL Safari from 8 to 5 px. No other layout or motion changes.
