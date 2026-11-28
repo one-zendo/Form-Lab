@@ -276,3 +276,7 @@ Emoji-free displayed workout titles. Syntax and normalization examples passed; b
 
 ## Build 87
 Apply approved global radius and compact internal alignment; update regression assertions. Static CSS and JavaScript syntax checks passed; CI and deployment pending.
+
+
+## Build 88
+Two-column routine grid, vertical deduplicated labels, last-trained date and full-width Start. Syntax and helper checks passed, regression assertions updated; full CI and deployment pending.

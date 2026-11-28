@@ -97,3 +97,5 @@ Build 85 extends the existing routine draft editor with scoped presentation clas
 Build 86 centralizes displayed workout-title normalization in history.js without storage migration.
 
 Build 87 consolidates routine card radii into global --card and separates internal spacing from inter-card spacing. No controller changes.
+
+Build 88 derives routine presentation and last-trained labels from existing data; new active and completed sessions retain the originating routine_id. Legacy records are unchanged.
