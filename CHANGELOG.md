@@ -425,3 +425,6 @@ Three destinations, empty Workouts page with shared headline, expanded horizonta
 
 ## Build 131 — Safari navigation placement
 Center FL1 and FL2 right rails vertically within safe viewport bounds; retain expanded bottom navigation for FP, UP and UL. Native placement, hardware geometry and Studio Glass interaction unchanged. Physical acceptance pending.
+
+## Build 132 — Navigation cascade correction
+Explicit shell-owned navigation selector outranks the shared relative surface rule. Retain all orientation anchors, geometry, motion and content. Physical acceptance pending.
