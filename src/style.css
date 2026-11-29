@@ -214,7 +214,3 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 }
 #routine-paper[data-editing=false] [data-paper-control],
 #routine-paper[data-editing=true] [data-paper-edit] { visibility: hidden; }
-
-/* Build 158: FP card hosts reach the drawable viewport edges; original safe content axes remain. */
-#shell[data-profile=FP]:is([data-env=Native],[data-env=Safari]) #scroll article[data-surface=card]{--fp-card-left:calc(var(--safeL) + var(--margin));--fp-card-right:calc(var(--safeR) + var(--rail) + var(--margin));margin-inline-start:calc(-1 * var(--fp-card-left));margin-inline-end:calc(-1 * var(--fp-card-right));padding-inline-start:calc(var(--inset) + var(--fp-card-left));padding-inline-end:calc(var(--inset) + var(--fp-card-right))}
-#shell[data-profile=FP]:is([data-env=Native],[data-env=Safari]) #scroll article[data-surface=card][data-padding=compact]{padding-inline-start:calc(var(--compact-inset) + var(--fp-card-left));padding-inline-end:calc(var(--compact-inset) + var(--fp-card-right))}

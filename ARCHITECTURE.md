@@ -38,7 +38,3 @@ Build 152: src/muscles.js owns read-only routine summaries and curated template-
 Build 156: src/routine-editor.js owns the native modal, inline fields and isolated routine draft. src/history.js supplies the active personal or demo data key, existing validator and summary refresh. Save reads current storage, checks that the original routine still matches by ID and value, and writes a single updated dataset with other routines, history and metadata preserved. The Web Locks API serializes cooperating editor saves when available. Corrupt data, write errors and stale drafts are surfaced without replacing the draft. Existing keys and schemas are retained. src/update.js defers Lab reloads while the modal is open.
 
 The dialog uses the shared SVG surface and motion runtime. Browser regressions exercise the five hardware profiles in both viewport environments, with separate Chromium and WebKit runs, plus persistence and focus behavior. Simulated browser coverage and physical acceptance are tracked independently.
-
-Build 157: FP-only scroll-content article layout extends card hosts using the shared associated spacing token with matching inline padding compensation. Existing SVG renderer, viewport and rail ownership remain unchanged.
-
-Build 158 supersedes the limited FP extension using existing shell safe inset, rail and margin tokens to expand scroll-content article hosts with equal padding compensation. No viewport detection or hardware changes.
