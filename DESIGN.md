@@ -424,3 +424,6 @@ Restore the complete pre-rebuild shared stylesheet and retain the new Training c
 
 ## Build 205 — Tappable Training metrics
 Compact period select in card header, date navigation, trackless 8px comparison bars with matching semantic colors, subtle neutral SVG surfaces for every metric, selected semantic tint and outline (neutral Obsidian). Preserve actual period analytics, percentages, icon colors, history disclosure, shared motion and hardware. Browser acceptance pending.
+
+## Build 206 — Training Intelligence
+Selected metric identity and actual period change above two full-width, trackless comparison bars, 18 CSS px high with 9px ends; labels and values above each bar. Previous bar uses 22% semantic opacity; both scale against the larger actual total. Neutral metric selection surface with semantic outline and existing Obsidian override. Compact caption labels, date navigation and history retained. Shared typography, analytics, motion, hardware and storage unchanged. Browser acceptance pending.
