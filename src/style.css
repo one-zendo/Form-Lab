@@ -285,7 +285,8 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #routine-paper[data-collapsing=true] .paper-exercise-bar input{white-space:nowrap;text-overflow:clip}
 
 /* Build 181 — Progress data marks; shared card geometry remains unchanged. */
-.progress-bar{fill:var(--analytics-volume-inactive);pointer-events:none}
+.progress-bar{fill:var(--analytics-volume);pointer-events:none}
+#performance-chart:has([aria-pressed=true]) [aria-pressed=false] .progress-bar{fill:var(--analytics-volume-inactive)}
 #performance-chart [aria-pressed=true] .progress-bar,#performance-chart [role=button]:focus-visible .progress-bar{fill:var(--analytics-volume)}
 #performance-chart [role=button]{cursor:pointer}
 #progress-bar-value,.progress-summary-detail,.progress-extra-detail{color:var(--muted)}

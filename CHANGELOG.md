@@ -613,3 +613,6 @@ Add a metric-aware total label, data-derived chart scale and subtle gridlines, r
 
 ## Build 187 — Final Progress refinement
 Compact native period selector, inline accessible chart selection, weekly workout and active-day counts, comparable strength estimate, top-five muscle groups, latest historical record and duration chart with session detail. Retain existing calibrated layout, shared surfaces, theme tokens and motion. Native select is used instead of a custom anchored menu; muscle expansion lists groups rather than exercise breakdown. Runtime and deployment acceptance pending.
+
+## Build 188 — Training chart color correction
+Default bars use the shared analytics-volume token in Studio and Obsidian. Only nonselected bars dim when a selection exists. Existing focus, selection, motion and geometry retained. Browser acceptance pending.
