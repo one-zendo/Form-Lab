@@ -722,3 +722,6 @@ Fix modal close/selection lifecycle: invalidate asynchronous loads synchronously
 
 ## Build 219 — regression repair pass
 CI job 141442862064: 51/73 unit tests passed; 0/68 browser test nodes passed (includes parent suites). Correct two confirmed browser harness defects: await actual empty detail status rather than visibility, assert retry is hidden, and normalize whitespace around the exact Training comparison label. Runtime source and mappings unchanged. Routine Editor and stale static assertions remain unresolved; new CI pending.
+
+## FORM Reborn — documentation preparation
+Added protected design and architecture rebuild contracts. Existing measurements and historical requirements retained pending reconciliation; no runtime, data, calibration, build number or test changes. Baseline measurements and implementation verification remain pending.

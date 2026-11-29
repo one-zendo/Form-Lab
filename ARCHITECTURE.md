@@ -1,4 +1,16 @@
 # FORM architecture
+
+## FORM Reborn — engineering contract (Build 220 preparation)
+
+Reconstruct only where simplification is beneficial. Retain proven modules and public contracts. DESIGN.md defines the protected visual baseline. Maintain a dependency inventory and identify one owner for each responsibility before removing code:
+- Hardware/layout/diagnostics: independent geometry, viewport calibration and measurement overlays.
+- Shared UI: tokens, surface renderer, typography, icons, interaction feedback and motion; screens consume these rather than redefining them.
+- Training domain: routine drafts, active session transitions, catalog identity and read-only analytics; no duplicate state machines.
+- Persistence: preserve all existing storage keys, dataset isolation, validation, concurrency and failure behavior. Consolidate access only after compatibility tests; no destructive migration.
+- Application shell: navigation, appearance, lifecycle and refresh; feature modules own only their own UI and state.
+
+Use measured baseline comparisons and behavior tests across all ten configurations in both browser engines. Keep historical build notes until their still-active requirements have been reconciled into a current specification; do not delete them merely to shorten documentation. No performance improvement, absence of conflicts or test success is claimed until measured. This documentation pass does not change the runtime build number.
+
 Build 156 uses the retained strict detector and viewport scale convention. Shared SVG surface renderer and CSS tokens; hardware detection retained, layout profiles retained, Home read-only metrics, Profile username and diagnostics. Workouts includes the saved-routine editor. Username and routine saves are explicit local writes. Physical acceptance remains pending.
 Approved geometry and size tokens are owned by :root in src/style.css. The SVG renderer consumes the CSS curve multiplier and ratio explicitly; its pure curve helper has no independent design defaults. Card content inset is derived in CSS and applied by one shared selector. Local screen layout remains independent; component spacing and typography are globally tokenized. 
 

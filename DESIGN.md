@@ -1,5 +1,20 @@
 # FORM — Design Standard
 
+## Rebuild contract — FORM Reborn (Build 220 preparation)
+
+This section governs the engineering rebuild; it does not approve a visual redesign or new measurements. Preserve the latest approved design for each component, including independently calibrated Native and Safari layouts. Later explicitly approved component changes supersede earlier descriptions of the same property only; unaffected requirements remain in force. Historical build notes below are retained as evidence during reconciliation, not a license to combine mutually exclusive implementations. A runtime discrepancy is a defect to investigate, not automatic approval to change a measurement.
+
+### Protected acceptance baseline
+- Preserve canonical Duo SVG assets, physical dimensions, camera boundaries, orientation detection, layout profiles, viewport exclusions, measured safe regions, and unknown/unverified calibration status. Do not infer Native from Safari.
+- Preserve shared continuous surface geometry (24px card and 16px button nominal radii, existing curve parameters and outline rules), 17px standard and 13px compact card insets, 44px minimum interaction targets, 36/48/56px visible button sizes, 54px input height, existing typography roles including 19px body, and 4/8/12/16/24/32px spacing roles. Values remain CSS logical pixels, not newly measured native points.
+- Preserve current headline/date and navigation alignment, Studio Glass, appearance themes, existing motion roles and reduced-motion behavior. Keep all latest approved page-specific dimensions and arrangements, including the compact Training selector (Build 208), trackless comparison bars (Build 206), unified routine card (Build 210), compact routine preview and explicit pencil entry, Digital Paper editor, Active Workout, Exercise Library detail and shared picker.
+- Preserve existing workout data, local/provider exercise identities, custom exercises, history, recovery, preferences and website URL. Retain verified media mappings; unresolved mappings remain explicit placeholders until provider evidence supports them.
+- Simplify implementation, not requirements: one owner per token, geometry, state transition, event lifecycle, chart calculation and persistence operation; reuse working modules; remove superseded code only after checking all consumers. No compensating layout overrides or duplicated orientation screens.
+
+### Acceptance before replacing the runtime
+Capture baseline screenshots and numerical bounds for headline, navigation, content, representative cards, editor and active-workout surfaces in all ten Duo configurations in Chromium and WebKit. Record approved values separately from observed defects. Compare candidate against approved requirements and baseline with documented tolerances; do not invent missing calibration. Exercise real storage-compatible fixtures for routine edit, workout completion/recovery, picker cancellation/selection, history and analytics. Retain relevant existing assertions; replace obsolete assumptions with equally meaningful current behavior checks. Report unexecuted checks and physical device acceptance separately. Commit atomically to main only after candidate verification; verify deployment separately.
+
+
 ## 00 · Duo hardware and orientation standard
 
 The following reference dimensions are in points (width × height), distinct from component CSS logical pixels. Native denotes the full-display reference, not a verified native implementation.
