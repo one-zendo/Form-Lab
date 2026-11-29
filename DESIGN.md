@@ -99,7 +99,7 @@ Purpose determines appearance and behavior independently of geometry and size. A
 
 | Variant | Purpose | Surface | Text |
 | --- | --- | --- | --- |
-| Primary | Main action | Studio foreground fill; no visible outline | Contrasting surface color |
+| Primary | Main action | Studio primary-fill token; no visible outline | Contrasting primary-text token |
 | Secondary | Alternative action | Studio surface fill; shared outline | Studio foreground |
 | Selection | Mutually exclusive options | Selected: Studio selection fill; unselected: transparent; neither has a visible outline | Selected: foreground; unselected: muted |
 | Destructive | Removal action | Subtle red tint; no visible outline | Red, with sufficient contrast |
@@ -328,7 +328,7 @@ Set, weight and range controls share the existing compact height and 8px radius.
 
 
 ### Build 176 — Appearance
-Profile → Theme offers System, Light, Dark and Obsidian. Obsidian is the initial selection; explicit choices persist locally, System tracks OS appearance. Obsidian uses black canvas, #1c1c1e surfaces, #2c2c2e inputs, #f5f5f7 text, #98989d secondary text and #a3e635 workout accent. Ordinary Save controls remain monochromatic. Hardware and geometry unchanged.
+Profile → Theme offers System, Light, Dark and Obsidian. Light (Studio) is the initial selection; explicit choices persist locally, System tracks OS appearance. Obsidian uses black canvas, #1c1c1e surfaces, #2c2c2e inputs, #f5f5f7 text, #98989d secondary text and #a3e635 workout accent. Ordinary Save controls remain monochromatic. Hardware and geometry unchanged.
 
 
 ### Build 177 — Consolidation
@@ -356,3 +356,6 @@ Approved hero training card spans both columns, Strength and Consistency pair, M
 
 ## Build 183 — Studio semantic analytics colors
 Studio Light uses Volume/Strength #3478F6, Consistency #EF963B, Muscle distribution #9B71DD, Records #D3A038 and Training time #34A886; Studio Dark uses appearance-adjusted versions of these roles. System follows resolved appearance. Obsidian overrides analytics roles with neutral ink/muted tokens. Color applies to existing chart marks and semantic icons only, not geometry or analytics. Existing theme selection labels, storage, motion and navigation remain unchanged.
+
+## Build 184 — Apple-inspired Studio default
+Light (Studio) is the initial theme for new or unset preferences; explicit saved choices remain intact. Studio uses Apple-inspired blue, purple, orange, indigo and cyan analytics tokens with dark appearance variants. Shared primary actions use contrast-adjusted blue; Obsidian retains neutral primary and analytics tokens and its existing workout accent. Geometry, storage schema and motion are unchanged. Browser, deployment and physical acceptance pending.

@@ -94,3 +94,6 @@ The current shell has Progress, Workouts and Profile tabs, with Profile subpages
 Build 181: src/progress.js owns pure read-only summary analytics. history.js retains period and metric aggregation and existing animation lifecycle, and passes active workouts and canonical muscle catalog to the summary module. Epley estimate for 1–12 reps (single rep uses actual weight); warmups excluded from strength and muscle summaries. Records are session-best improvements over prior observed history, not first observations. Unknown muscle IDs are unclassified. No storage or hardware change.
 
 Build 182: history.js renders monochrome data marks from the existing FormProgress summaries, with shared FormMotion.expand for supporting card disclosure. No analytics schema, storage, hardware or navigation changes. Card placement is CSS-owned; surfaces remain shared SVG.
+
+## Build 184 — Apple-inspired Studio default
+Light (Studio) is the initial theme for new or unset preferences; explicit saved choices remain intact. Studio uses Apple-inspired blue, purple, orange, indigo and cyan analytics tokens with dark appearance variants. Shared primary actions use contrast-adjusted blue; Obsidian retains neutral primary and analytics tokens and its existing workout accent. Geometry, storage schema and motion are unchanged. Browser, deployment and physical acceptance pending.

@@ -601,3 +601,6 @@ Approved hierarchy and monochrome charts, labeled muscle bars, comparable streng
 
 ## Build 183 — Studio semantic chart colors
 Shared root analytics color tokens with Studio light/dark variants and monochromatic Obsidian overrides. Existing chart values, geometry and motion retained. Added theme-switch browser coverage. CI and physical acceptance pending.
+
+## Build 184 — Apple-inspired Studio default
+Light (Studio) is the initial theme for new or unset preferences; explicit saved choices remain intact. Studio uses Apple-inspired blue, purple, orange, indigo and cyan analytics tokens with dark appearance variants. Shared primary actions use contrast-adjusted blue; Obsidian retains neutral primary and analytics tokens and its existing workout accent. Geometry, storage schema and motion are unchanged. Browser, deployment and physical acceptance pending.
