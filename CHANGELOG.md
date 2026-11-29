@@ -574,3 +574,7 @@ Compact set and weight fields aligned with range fields; preserve touch targets.
 
 ## Build 176
 Add persistent Profile theme selector and Obsidian default. Resolve existing dark rules through selected appearance. JavaScript syntax checked; browser verification pending.
+
+
+## Build 177
+Remove unused legacy menu selectors and helper, consolidate four resolved dark root blocks, reconcile active design and architecture notes. Syntax and static removal checks passed; full browser and deployment verification pending.

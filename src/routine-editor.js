@@ -205,14 +205,6 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     applyMode();
   }
 
-  function appendRange(fields, range, change) {
-    for (const [label, key] of [['Rep range start', 'start'], ['Rep range end', 'end']]) {
-      const control = field(label, range, key, {integer: true});
-      if (change) control.addEventListener('input', change);
-      fields.append(control);
-    }
-  }
-
   function applyMode() {
     dialog.dataset.editing = String(editing);
     titleToggle.hidden=editing;heading.hidden=!editing;titleToggle.setAttribute('aria-label','Collapse routine: '+FormMuscles.cleanTitle(draft.title));undo.hidden=!editing||!lastRemoval;
@@ -228,7 +220,6 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     bottom.disabled=!editing;
     bottom.replaceChildren(FormIcons.create(editing?'plus':'play'),document.createTextNode(editing?'Add exercise':'Start'));
     for(const details of body.querySelectorAll('details')){if(!editing)details.open=false;details.querySelector('summary').tabIndex=editing?0:-1;}
-    for(const toggle of body.querySelectorAll('.paper-set-details summary'))toggle.setAttribute('aria-disabled',String(!editing));
 
   }
 
