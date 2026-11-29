@@ -60,7 +60,7 @@ if (typeof module === 'object' && module.exports) {
   return;
 }
 
-function connect({storage, key, fallback, valid, onSave}) {
+function connect({storage, key, fallback, valid, onSave, onStart}) {
   const dialog = document.getElementById('routine-paper');
   const form = dialog.querySelector('form');
   const body = dialog.querySelector('.routine-paper-content');
@@ -192,7 +192,7 @@ function connect({storage, key, fallback, valid, onSave}) {
     for (const button of dialog.querySelectorAll('[data-paper-control]')) button.disabled = !editing;
     edit.disabled = editing;
     close.disabled = editing;
-    bottom.disabled=!editing;
+    bottom.disabled=!editing&&!onStart;
     bottom.replaceChildren(FormIcons.create(editing?'pencil':'play'),document.createTextNode(editing?'Add exercise':'Start'));
     for(const details of body.querySelectorAll('details')){if(!editing)details.open=false;details.querySelector('summary').tabIndex=editing?0:-1;}
 
@@ -212,7 +212,7 @@ function connect({storage, key, fallback, valid, onSave}) {
     heading.querySelector('input').focus({preventScroll: true});
     FormMotion.play(body, [{opacity: 0.75}, {opacity: 1}], 'quick', 'standard');
   });
-  bottom.addEventListener('click',()=>{if(!editing)return;draft.exercises.push({index:draft.exercises.length,title:'',notes:'',sets:[]});render();body.querySelector('.paper-exercise:last-of-type .paper-exercise-bar input').focus();});
+  bottom.addEventListener('click',()=>{if(!editing){if(onStart){dialog.close();onStart(original);}return;}draft.exercises.push({index:draft.exercises.length,title:'',notes:'',sets:[]});render();body.querySelector('.paper-exercise:last-of-type .paper-exercise-bar input').focus();});
   cancel.addEventListener('click', discard);
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('cancel', event => {
