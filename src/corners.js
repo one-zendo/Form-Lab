@@ -26,7 +26,7 @@ if(family==='circle'||family==='capsule'){
 if(family==='circle'&&w!==h)return '';
 return capsule(w,h,i);
 }
-const radius=family==='button'?t.button:family==='card'||family==='input'||family==='settings'?t.card:null;
+const radius=family==='button'?t.button:family==='mini-card'?t.button:family==='card'||family==='input'||family==='settings'?t.card:null;
 return curve(w,h,radius,i,t.ratio,t.multiplier);
 }
 if(typeof module==='object'&&module.exports){module.exports={curve,capsule,surfacePath,visibleHeight};return;}

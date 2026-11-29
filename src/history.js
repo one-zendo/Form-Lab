@@ -109,19 +109,26 @@ function renderRoutines(focusId){
     const previewId='routine-preview-'+data.routines.indexOf(routine);preview.id=previewId;
     const control=controls.firstElementChild;
     for(const trigger of [names,control]){trigger.setAttribute('aria-controls',previewId);trigger.setAttribute('aria-expanded','false');}
-    const performance=routinePerformance(routine);preview.append(performance.panel,node('strong','Exercises'));for(const exercise of routine.exercises){
-      const group=node('section');group.className='routine-preview-exercise';
-      const label=node('div');label.className='routine-preview-label';
-      label.append(node('strong',FormMuscles.cleanTitle(exercise.title)),node('small',exercise.sets.length+' sets'));
-      const chips=node('div');chips.className='routine-preview-chips';
-      for(const set of exercise.sets){
+    const performance=routinePerformance(routine);
+    const exerciseHeading=node('h4','Exercises');exerciseHeading.className='routine-preview-heading';exerciseHeading.dataset.type='secondary';
+    const exerciseList=node('div');exerciseList.className='routine-preview-exercises';
+    preview.append(performance.panel,exerciseHeading,exerciseList);
+    for(const exercise of routine.exercises){
+      const group=node('section');group.className='routine-preview-exercise';group.dataset.surface='mini-card';
+      const title=node('h5',FormMuscles.cleanTitle(exercise.title));title.className='routine-preview-name';title.dataset.type='secondary';group.append(title);
+      const rest=node('span');rest.className='routine-preview-rest';rest.dataset.type='caption';rest.append(icon('timer'));
+      const seconds=exercise.rest_seconds;const hasRest=typeof seconds==='number'&&Number.isFinite(seconds)&&seconds>=0;
+      rest.append(node('span',hasRest?Math.floor(seconds/60)+':'+String(Math.round(seconds)%60).padStart(2,'0'):'—'));rest.setAttribute('aria-label',hasRest?'Rest '+seconds+' seconds':'Rest not specified');group.append(rest);
+      for(const label of ['Set','kg','Reps']){const cell=node('span',label);cell.className='routine-preview-column';cell.dataset.type='micro';group.append(cell);}
+      exercise.sets.forEach((set,index)=>{
         const range=exercise.rep_mode==='range'||(exercise.rep_mode!=='single'&&set.rep_range?.start!=null);
         const reps=range?(set.rep_range?.start??'—')+'–'+(set.rep_range?.end??'—'):(set.reps??'—');
-        const chip=node('span',(set.type==='warmup'?'W · ':set.type==='failure'?'F · ':set.type==='dropset'?'D · ':'')+(set.weight_kg??'—')+' × '+reps);chips.append(chip);
-      }
-      group.append(label,chips);preview.append(group);
+        const types={warmup:'W',failure:'F',dropset:'D',drop:'D',amrap:'A'};
+        const setLabel=types[set.type]||String(index+1);
+        for(const [i,v] of [setLabel,String(set.weight_kg??'—'),String(reps)].entries()){const cell=node('span',v);cell.className='routine-preview-value';cell.dataset.type='caption';cell.dataset.numerals='tabular';if(i===0){cell.classList.add('routine-preview-set');cell.setAttribute('aria-label','Set '+(index+1)+(types[set.type]?', '+set.type:''));}group.append(cell);}
+      });
+      exerciseList.append(group);
     }
-    preview.append(node('small','kg × reps'));
     const editPreview=node('button');editPreview.type='button';editPreview.className='routine-header-control routine-preview-edit';editPreview.setAttribute('aria-label','Edit routine: '+info.title);editPreview.append(icon('pencil'));editPreview.addEventListener('click',()=>showRoutine(routine,editPreview,true));controls.prepend(editPreview);
     let opened=expandedRoutines.has(routine.id);
     function syncPreview(){

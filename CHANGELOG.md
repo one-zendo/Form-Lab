@@ -681,3 +681,6 @@ Centered borderless period control, 236 CSS px maximum width (three 76px options
 
 ## Build 209 — Routine performance
 Replace existing inline routine chart with reusable FormRoutinePerformance renderer; shared FormProgress routineSeries and axisScale use stable routine IDs, real completed records, and existing metric calculations. Calendar range 1/3/6/12 months, labeled axes, actual time spacing, semantic Studio colors, compact gray selection surface and direct pointer/keyboard scrubbing. Shared extended entrance, standard metric/date transitions and paperExit collapse; reduced motion respected. No title-based attribution, data migration or hardware changes. Browser acceptance pending.
+
+## Build 210 — Unified routine card
+Retain 12px compact outer padding plus 1px outline, 44px header targets and 56px Start. Integrate performance without enclosing preview fill or inset; 12px major section spacing, separate value and unit, centered 248px gray selection. Mini exercises use shared SVG mini-card geometry (16px button radius token), 8px inset/gap, 4px internal gap, 24px set rows, shared secondary/caption/micro typography. One three-column grid centers timer group on Reps axis and preserves set types, weights, rep ranges and actual rest seconds. No storage or hardware changes; existing chart and motion retained. Browser acceptance pending.
