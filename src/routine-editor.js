@@ -141,7 +141,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   function render() {
     heading.replaceChildren(field('Routine name',draft,'title',{required:true,compact:true}));
     titleToggle.textContent=FormMuscles.cleanTitle(draft.title);
-    muscles.textContent=FormMuscles.summarize(draft).groups.join(', ');
+    const muscleInfo=FormMuscles.summarize(draft),groups=muscleInfo.groups.join(', ');muscles.textContent=groups+(muscleInfo.unknown?(groups?' · ':'')+'Unclassified':'');
     body.replaceChildren();
     const description=element('details');
     description.className='paper-advanced';

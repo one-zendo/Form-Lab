@@ -74,7 +74,7 @@ function renderRoutines(focusId){
     title.dataset.type='card-title';
     const groups=info.groups.join(', ');
     const muscles=node('small',groups+(info.unknown?(groups?' · ':'')+'Unclassified':''));
-    muscles.dataset.type='caption';
+    muscles.dataset.type='caption';muscles.className='routine-muscles';
     names.append(title);
     const icon=FormIcons.create;
     const controls=node('div');controls.className='routine-header-controls';
