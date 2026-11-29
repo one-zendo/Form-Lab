@@ -578,3 +578,7 @@ Add persistent Profile theme selector and Obsidian default. Resolve existing dar
 
 ## Build 177
 Remove unused legacy menu selectors and helper, consolidate four resolved dark root blocks, reconcile active design and architecture notes. Syntax and static removal checks passed; full browser and deployment verification pending.
+
+
+## Build 178
+Refine routine motion without replacing custom choreography. Syntax checked; browser and deployment verification pending.

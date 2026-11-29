@@ -333,3 +333,7 @@ Profile → Theme offers System, Light, Dark and Obsidian. Obsidian is the initi
 
 ### Build 177 — Consolidation
 Build 175 compact fields and set behavior, Build 176 theme selection and existing Studio Glass remain authoritative. Remove retired set-details and More fields styling and unused range helper. One resolved dark root token block, with Obsidian overrides following it. Preserve conditional accessibility overrides and existing headline rendering pending browser acceptance.
+
+
+### Build 178 — FORM Motion
+Preserve custom card bounds morph, reserved grid slot, FLIP movement, 7px background blur and header choreography. Remove whole-body edit fade; animate note disclosure, set row spacing and explicit menu dismissal using shared motion roles. Theme paint transitions use standard timing. Reduced motion remains governed by shared duration aliases. Browser acceptance pending.
