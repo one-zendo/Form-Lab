@@ -325,3 +325,7 @@ Expanded routine title uses shared Page Headline; collapsed title and muscle cap
 
 ### Build 175 — Compact routine fields
 Set, weight and range controls share the existing compact height and 8px radius. Weight and individual range fields are capped at 48px, set surface at 38px, with existing row alignment and touch height retained. Normal numbering excludes special sets. Normal and warm-up changes propagate forward; failure and drop remain individual.
+
+
+### Build 176 — Appearance
+Profile → Theme offers System, Light, Dark and Obsidian. Obsidian is the initial selection; explicit choices persist locally, System tracks OS appearance. Obsidian uses black canvas, #1c1c1e surfaces, #2c2c2e inputs, #f5f5f7 text, #98989d secondary text and #a3e635 workout accent. Ordinary Save controls remain monochromatic. Hardware and geometry unchanged.

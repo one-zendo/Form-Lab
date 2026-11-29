@@ -570,3 +570,7 @@ Preserve imported one-sided rep targets and their copies; validate edited ranges
 
 ## Build 175
 Compact set and weight fields aligned with range fields; preserve touch targets. Normal and warm-up selections propagate from the selected set onward; new sets inherit type. Remove More fields menu without deleting stored distance or duration.
+
+
+## Build 176
+Add persistent Profile theme selector and Obsidian default. Resolve existing dark rules through selected appearance. JavaScript syntax checked; browser verification pending.
