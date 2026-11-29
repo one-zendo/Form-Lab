@@ -69,6 +69,9 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   const undo=dialog.querySelector('[data-paper-undo]');
   let lastRemoval=null, popup=null, pendingRow=false;
   const openNotes=new Set();
+  const editedRanges=new WeakSet();
+  function invalidRange(range,edited){return !!range&&((edited&&((range.start==null)!==(range.end==null)))||(range.start!=null&&range.end!=null&&Number(range.start)>Number(range.end)));}
+  function validateRangeRow(row,set){const bad=invalidRange(set.rep_range,editedRanges.has(set));for(const input of row.querySelectorAll('.paper-range input')){input.setCustomValidity(bad?'Enter both rep limits in increasing order, or leave both blank.':'');if(bad)input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid');}return !bad;}
   const muscles = dialog.querySelector('[data-paper-muscles]');
   const bottom = dialog.querySelector('[data-paper-bottom]');
   const edit = dialog.querySelector('[data-paper-edit]');
@@ -191,10 +194,11 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
         const toggle=miniButton(symbol,null,()=>showMenu(toggle,206,panel=>{for(const [v,label,mark] of [['warmup','Warm-up','W'],['normal','Normal',String(setIndex+1)],['failure','Failure','F'],['dropset','Drop set','D']])choose(panel,label,type===v,()=>{set.type=v;render();},mark,v);const advanced=element('details');advanced.className='paper-mini-advanced';advanced.append(element('summary','More fields'),field('Distance (m)',set,'distance_meters',{step:'any'}),field('Time (seconds)',set,'duration_seconds',{integer:true}));panel.append(advanced);}));
         toggle.dataset.setType=type;toggle.classList.add('paper-set-number');toggle.disabled=!editing;toggle.setAttribute('aria-label','Set '+(setIndex+1)+' type');
         row.append(toggle,weightField(set,unit));
-        if(range){const rangeFields=element('div');rangeFields.className='paper-range';const values=set.rep_range&&typeof set.rep_range==='object'?set.rep_range:{start:set.reps??null,end:set.reps??null};for(const [label,key] of [['Minimum reps','start'],['Maximum reps','end']]){const wrap=field(label,values,key,{integer:true,compact:true});wrap.addEventListener('input',()=>{set.rep_range=values;});if(key==='end')rangeFields.append(element('span','–'));rangeFields.append(wrap);}row.append(rangeFields);}else row.append(field('Reps',set,'reps',{integer:true,compact:true}));
+        if(range){const rangeFields=element('div');rangeFields.className='paper-range';const values=set.rep_range&&typeof set.rep_range==='object'?set.rep_range:{start:set.reps??null,end:set.reps??null};for(const [label,key] of [['Minimum reps','start'],['Maximum reps','end']]){const wrap=field(label,values,key,{integer:true,compact:true});wrap.addEventListener('input',()=>{set.rep_range=values;editedRanges.add(set);validateRangeRow(row,set);status.textContent='';});if(key==='end')rangeFields.append(element('span','–'));rangeFields.append(wrap);}row.append(rangeFields);}else row.append(field('Reps',set,'reps',{integer:true,compact:true}));
+        if(range)validateRangeRow(row,set);
         row.append(removeControl('Remove set '+(setIndex+1),'x',()=>{if(pendingRow||!editing)return;pendingRow=true;row.inert=true;rowMotion(row,false,()=>{pendingRow=false;if(editing&&!closing)removeItem(exercise.sets,setIndex,'Set');});}));rows.append(row);
       }
-      const addSet=action('Add set',()=>{if(pendingRow)return;const prev=exercise.sets.at(-1);const next={index:exercise.sets.length,type:'normal',weight_kg:prev?.weight_kg??null,reps:prev?.reps??null};if(range&&prev?.rep_range)next.rep_range=copy(prev.rep_range);exercise.sets.push(next);render();const target=body.querySelectorAll('.paper-exercise')[exerciseIndex];const row=target.querySelector('.paper-set-rows').lastElementChild;if(row)rowMotion(row,true);target.querySelector('[data-add-set]').focus({preventScroll:true});});
+      const addSet=action('Add set',()=>{if(pendingRow)return;const prev=exercise.sets.at(-1);const next={index:exercise.sets.length,type:'normal',weight_kg:prev?.weight_kg??null,reps:prev?.reps??null};if(range){next.rep_range=prev?.rep_range?copy(prev.rep_range):{start:prev?.reps??null,end:prev?.reps??null};if(prev&&editedRanges.has(prev))editedRanges.add(next);}exercise.sets.push(next);status.textContent='';render();const target=body.querySelectorAll('.paper-exercise')[exerciseIndex];const row=target.querySelector('.paper-set-rows').lastElementChild;if(row)rowMotion(row,true);target.querySelector('[data-add-set]').focus({preventScroll:true});});
       addSet.dataset.addSet='';delete addSet.dataset.surface;delete addSet.dataset.size;delete addSet.dataset.variant;addSet.prepend(FormIcons.create('plus'));section.append(addSet);body.append(section);
     }
     body.append(description);
@@ -273,12 +277,12 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     if (!form.reportValidity()) return;
     draft.title=FormMuscles.cleanTitle(draft.title);
     for(const exercise of draft.exercises)exercise.title=FormMuscles.cleanTitle(exercise.title);
-    for (const exercise of draft.exercises) {
-      if (exercise.sets.some(set => {
-        const range = set?.rep_range;
-        return rangeMode(exercise) && range && ((range.start == null) !== (range.end == null) || range.start > range.end);
-      })) {
-        status.textContent = 'Enter both rep range limits in increasing order, or leave both blank.';
+    for(const [exerciseIndex,exercise] of draft.exercises.entries()){
+      if(!rangeMode(exercise))continue;
+      for(const [setIndex,set] of exercise.sets.entries()){
+        if(!invalidRange(set?.rep_range,editedRanges.has(set)))continue;
+        const row=body.querySelectorAll('.paper-exercise')[exerciseIndex]?.querySelector('[data-set-index="'+setIndex+'"]');
+        if(row){validateRangeRow(row,set);const input=row.querySelector('.paper-range input');input?.focus();input?.reportValidity();}
         return;
       }
     }
