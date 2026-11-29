@@ -598,3 +598,6 @@ Build 181 follow-up: strength trend and muscle distribution SVG marks, reduced-m
 
 ## Build 182 — FORM monochrome Progress
 Approved hierarchy and monochrome charts, labeled muscle bars, comparable strength change, readable duration, shared card disclosure, and updated browser assertions. Main release authorized by user. CI and Pages acceptance pending; inherited Build 181 regression failures remain outstanding.
+
+## Build 183 — Studio semantic chart colors
+Shared root analytics color tokens with Studio light/dark variants and monochromatic Obsidian overrides. Existing chart values, geometry and motion retained. Added theme-switch browser coverage. CI and physical acceptance pending.
