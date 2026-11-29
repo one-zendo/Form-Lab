@@ -433,3 +433,6 @@ Replace header dropdown with full-width Week, Month, Year segmented control abov
 
 ## Build 208 — Compact Training selector
 Centered borderless period control, 236 CSS px maximum width (three 76px options with 4px gaps), shared compact visible height and accessible target height, caption labels, gray sliding selection using the shared renderer and FORM Motion. Bare date navigation. Remove Training history disclosure and its renderer/styles from this card only; preserve workout history records and supplemental analytics. Browser acceptance pending.
+
+## Build 209 — Routine performance
+Replace existing inline routine chart with reusable FormRoutinePerformance renderer; shared FormProgress routineSeries and axisScale use stable routine IDs, real completed records, and existing metric calculations. Calendar range 1/3/6/12 months, labeled axes, actual time spacing, semantic Studio colors, compact gray selection surface and direct pointer/keyboard scrubbing. Shared extended entrance, standard metric/date transitions and paperExit collapse; reduced motion respected. No title-based attribution, data migration or hardware changes. Browser acceptance pending.

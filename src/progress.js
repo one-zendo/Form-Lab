@@ -14,5 +14,10 @@ function summarize(workouts,start,end,catalog={}){
  const strength=[...series.values()].sort((a,b)=>b.length-a.length||b.at(-1).time-a.at(-1).time)[0]||[];
  return {count,hours,average:count?hours*60/count:0,muscles:[...muscles].sort((a,b)=>b[1]-a[1]),records,strength};
 }
-const api={estimate,summarize};if(typeof module!=='undefined')module.exports=api;else root.FormProgress=api;
+function routineSeries(workouts,id,months,metric,valueFor,now=new Date()){
+ const cutoff=new Date(now),day=cutoff.getDate();cutoff.setDate(1);cutoff.setMonth(cutoff.getMonth()-months);cutoff.setDate(Math.min(day,new Date(cutoff.getFullYear(),cutoff.getMonth()+1,0).getDate()));
+ return workouts.filter(w=>w.routine_id===id&&Date.parse(w.start_time)>=+cutoff&&Date.parse(w.start_time)<=+now&&Date.parse(w.end_time)<=+now&&Date.parse(w.end_time)>=Date.parse(w.start_time)).map(w=>({time:Date.parse(w.start_time),value:valueFor(w,metric)*(metric==='Time'?60:1)})).filter(p=>valid(p.value)).sort((a,b)=>a.time-b.time);
+}
+function axisScale(values){const max=values.reduce((a,b)=>Math.max(a,b),0),raw=Math.max(1,max/3),power=10**Math.floor(Math.log10(raw)),step=([1,2,2.5,5,10].find(n=>n*power>=raw)||10)*power;return {step,max:step*3};}
+const api={estimate,summarize,routineSeries,axisScale};if(typeof module!=='undefined')module.exports=api;else root.FormProgress=api;
 })(globalThis);
