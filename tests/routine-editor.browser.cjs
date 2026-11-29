@@ -43,7 +43,7 @@ async function openWorkouts(page, angle) {
     }
   }, {angle, key, initial});
   await page.goto(origin());
-  await page.getByRole('button', {name: 'Workouts'}).click();
+  await page.locator('nav').getByRole('button', {name: 'Workouts',exact:true}).click();
 }
 
 for (const [name, engine] of Object.entries({chromium, webkit})) {
@@ -136,7 +136,7 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
           assert.equal(await page.evaluate(() => localStorage.getItem('form.demo.import.v1')), 'untouched demo storage');
           assert.equal(await page.evaluate(() => localStorage.getItem('form.preferences.v1')), '{"name":"Existing user"}');
           await page.reload();
-          await page.getByRole('button', {name: 'Workouts'}).click();
+          await page.locator('nav').getByRole('button', {name: 'Workouts',exact:true}).click();
           await open();
           await edit.click();
           await paper.getByLabel('Routine name').fill('Unsaved draft');

@@ -23,15 +23,16 @@ const mappings=Object.freeze({
 "3092FADD":Object.freeze({id:"Ser9eQp",name:"Machine Triceps Extension",equipment:Object.freeze(["leverage machine"])}),
 "F8356514":Object.freeze({id:"I3tsCnC",name:"hanging leg raise",equipment:Object.freeze(["bodyweight"])}),
 "37FCC2BB":Object.freeze({id:"NbVPDMW",name:"dumbbell biceps curl",equipment:Object.freeze(["dumbbell"])}),
-"BC10A922":Object.freeze({id:"9Ap7miY",name:"decline crunch",equipment:Object.freeze(["bodyweight"])})
+"BC10A922":Object.freeze({id:"9Ap7miY",name:"decline crunch",equipment:Object.freeze(["bodyweight"])}),
+"878CD1D0":Object.freeze({id:"znQUdHY",name:"dumbbell seated shoulder press",equipment:Object.freeze(["dumbbell"])})
 });
-function resolve(id){if(!Object.hasOwn(mappings,id))return null;const m=mappings[id];return Object.freeze({...m,gifUrl:'https://static.exercisedb.dev/media/'+m.id+'.gif'});}
+function resolve(id){if(typeof id==='string'&&/^exercisedb:[A-Za-z0-9_-]+$/.test(id)){const provider=id.slice(11);return Object.freeze({id:provider,name:'ExerciseDB exercise',gifUrl:'https://static.exercisedb.dev/media/'+provider+'.gif'});}if(!Object.hasOwn(mappings,id))return null;const m=mappings[id];return Object.freeze({...m,gifUrl:'https://static.exercisedb.dev/media/'+m.id+'.gif'});}
 function list(){return Object.keys(mappings).map(localId=>Object.freeze({localId,...resolve(localId)}));}
 const api={source,mappings,resolve,list};if(typeof module==='object'&&module.exports){module.exports=api;return;}
 const visible=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){visible.unobserve(entry.target);entry.target.formLoad();}}):null;
 function thumbnail(exercise){
  const host=document.createElement('span');host.className='exercise-media';host.dataset.mediaState='placeholder';host.setAttribute('aria-label','Exercise illustration unavailable');host.append(FormIcons.create('dumbbell'));
- const id=exercise?.exercise_template_id;if(!Object.hasOwn(mappings,id)){host.dataset.mediaState='unmatched';host.title='No verified exercise illustration';return host;}
+ const id=exercise?.exercise_template_id;if(!resolve(id)){host.dataset.mediaState='unmatched';host.title='No verified exercise illustration';return host;}
  let started=false;host.formLoad=async()=>{if(started||!host.isConnected)return;started=true;try{const match=resolve(id);if(!host.isConnected)return;if(!match){host.dataset.mediaState='unmatched';host.title='No exact ExerciseDB match';return;}const img=document.createElement('img');img.alt='';img.loading='eager';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();host.dataset.mediaState='media-error';host.title='Exercise image unavailable';};host.dataset.mediaState='loading';img.hidden=true;host.append(img);img.onload=()=>{if(!host.isConnected)return;img.hidden=false;host.replaceChildren(img);host.dataset.mediaState='loaded';host.setAttribute('aria-label',match.name+' demonstration');};img.src=match.gifUrl;}catch{host.dataset.mediaState='network-error';host.title='ExerciseDB request unavailable';}};
  // Animation is optional: honor reduced motion and keep workout logging independent of the provider.
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(()=>{if(host.isConnected){if(visible)visible.observe(host);else host.formLoad();}});
