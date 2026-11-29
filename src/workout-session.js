@@ -6,7 +6,7 @@ function transition(data,action,now=Date.now()){
  const next=copy(data), s=next.activeSession;
  if(action.type==='start'){
   if(s)throw Error('Resume the existing workout first');
-  const r=next.routines.find(r=>r.id===action.routineId);
+  const r=action.routineId===null?{id:null,title:'Empty workout',exercises:[]}:next.routines.find(r=>r.id===action.routineId);
   if(!r||!action.id||next.workouts.some(w=>w.id===action.id))throw Error('Invalid workout');
   next.activeSession={id:action.id,routine_id:r.id,title:r.title,start_time:new Date(now).toISOString(),pausedAt:null,pausedMs:0,restUntil:null,exercises:copy(r.exercises).map(e=>({...e,sets:e.sets.map(t=>({...t,completed:false}))}))};
   return next;
@@ -16,6 +16,8 @@ function transition(data,action,now=Date.now()){
  case 'pause': if(s.pausedAt===null){s.pausedAt=now;s.restRemaining=Math.max(0,(s.restUntil||now)-now);s.restUntil=null;}break;
  case 'resume': if(s.pausedAt!==null){s.pausedMs+=Math.max(0,now-s.pausedAt);s.pausedAt=null;s.restUntil=s.restRemaining?now+s.restRemaining:null;delete s.restRemaining;}break;
  case 'skipRest':s.restUntil=null;s.restRemaining=0;break;
+ case 'addExercise':{if(s.pausedAt!==null||typeof action.title!=='string'||!action.title.trim())throw Error('Invalid exercise');s.exercises.push({index:s.exercises.length,title:action.title.trim(),sets:[{index:0,type:'normal',completed:false}]});break;}
+ case 'addSet':{const e=s.exercises[action.exercise];if(!e||s.pausedAt!==null)throw Error('Invalid exercise');e.sets.push({index:e.sets.length,type:'normal',completed:false});break;}
  case 'log':{
  if(s.pausedAt!==null)throw Error('Resume before logging');
  const e=s.exercises[action.exercise],t=e?.sets[action.set];
