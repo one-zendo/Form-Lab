@@ -4,3 +4,5 @@ test('deduplicates requests and never searches unknown IDs',async()=>{let calls=
 test('failed provider request can be retried',async()=>{let calls=0;const api=createCatalog(async()=>{calls++;return {ok:false};});await assert.rejects(api.resolve('D04AC939'));await assert.rejects(api.resolve('D04AC939'));assert.equal(calls,2);});
 
 test('all seed IDs accounted for, ambiguous variants do not search',async()=>{assert.equal(Object.keys(candidates).length,41);let calls=0;const api=createCatalog(async()=>{calls++;return {ok:true,json:async()=>({exercises:[row]})};});assert.equal(await api.resolve('FBB62888'),null);assert.equal(calls,0);assert.equal((await api.resolve('D04AC939')).id,'fixture');});
+
+test('uses search parameter rather than q',async()=>{const api=createCatalog(async url=>{assert.equal(new URL(url).searchParams.get('search'),'barbell squat');return {ok:true,json:async()=>({data:[row]})};});assert.equal((await api.resolve('D04AC939')).id,'fixture');});

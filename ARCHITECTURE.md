@@ -146,3 +146,6 @@ Non-commercial free V1 API per https://oss.exercisedb.dev/docs; credit ExerciseD
 
 ## Build 212 — Exercise media coverage and loading repair (partial)
 Account for all 41 seed exercise IDs, with 36 conservative search candidates and 5 ambiguous variants intentionally unresolved. Candidate names are not verified provider mappings. Keep exact name/equipment and official CDN ID validation. Accept documented response envelope variants, attach image before load, avoid double lazy loading, distinguish unmatched, network and media errors. Direct API and CDN curl failed DNS resolution in implementation environment; web fetch also failed. No live external IDs or GIF rendering claimed. Add coverage and a manual CI live probe. Preserve records and geometry.
+
+## Build 213 — ExerciseDB search parameter correction
+Job 141433393249 confirmed HTTP 200 with empty data for q searches, and official example GIF decoded at 180x180 in Chromium and WebKit. Change search parameter to search, consistent with AscendAPI search conventions. Retain exact match and CDN validation. Add URL regression and require exact squat/shoulder-press GIF decoding in both engines. Corrected search and actual exercise mappings pending live verification; no external IDs guessed or persisted. No storage or geometry changes.

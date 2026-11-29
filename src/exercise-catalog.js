@@ -58,7 +58,7 @@ function createCatalog(fetcher){
  function resolve(id){
   const candidate=Object.hasOwn(candidates,id)?candidates[id]:null;if(!candidate)return Promise.resolve(null);
   if(pending.has(id))return pending.get(id);
-  const task=tail.then(async()=>{const response=await fetcher(base+'/exercises/search?q='+encodeURIComponent(candidate[0])+'&limit=10',{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(10000):undefined});if(!response.ok)throw Error('ExerciseDB unavailable');const payload=await response.json();const rows=Array.isArray(payload)?payload:Array.isArray(payload.data)?payload.data:Array.isArray(payload.exercises)?payload.exercises:null;if(!rows)throw Error('Unexpected ExerciseDB response');return exactMatch(rows,candidate);});
+  const task=tail.then(async()=>{const response=await fetcher(base+'/exercises/search?search='+encodeURIComponent(candidate[0])+'&limit=10',{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(10000):undefined});if(!response.ok)throw Error('ExerciseDB unavailable');const payload=await response.json();const rows=Array.isArray(payload)?payload:Array.isArray(payload.data)?payload.data:Array.isArray(payload.exercises)?payload.exercises:null;if(!rows)throw Error('Unexpected ExerciseDB response');return exactMatch(rows,candidate);});
   tail=task.catch(()=>null);pending.set(id,task);task.catch(()=>{pending.delete(id);});return task;
  }
  return {resolve};
