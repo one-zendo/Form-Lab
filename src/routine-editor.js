@@ -82,7 +82,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   let original, draft, opener, editing = false, saving = false, closing = false, sourceCard = null, directEdit=false, returnScroll=0;
   const shell=document.getElementById('shell');
   const grid=document.getElementById('routine-grid');
-  function fitPaper(){const r=shell.getBoundingClientRect(),s=getComputedStyle(shell),n=k=>parseFloat(s.getPropertyValue(k))||0,m=n('--margin');const l=r.left+n('--safeL')+m,t=r.top+n('--safeT')+m,w=r.width-n('--safeL')-n('--safeR')-2*m,h=r.height-n('--safeT')-n('--safeB')-2*m;for(const [key,value] of Object.entries({left:l,top:t,width:Math.max(1,w),height:Math.max(1,h)}))dialog.style.setProperty('--paper-'+key,value+'px');}
+  function fitPaper(){Layout.fitModal(shell,dialog,'paper');}
   function reserve(open){if(!sourceCard?.isConnected)return;if(open){sourceCard.style.setProperty('--paper-reserved-height',dialog.getBoundingClientRect().height+'px');sourceCard.dataset.paperExpanded='true';}else{delete sourceCard.dataset.paperExpanded;sourceCard.style.removeProperty('--paper-reserved-height');}}
   function stopEntry(){for(const el of [dialog,body,bottom])FormMotion.cancel(el);}
   function enterPaper(from,startFrom){

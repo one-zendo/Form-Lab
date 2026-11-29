@@ -499,3 +499,6 @@ Routine editor and active workout open one nested calibrated modal picker with s
 
 ## Build 219 — Picker stabilization
 Fix modal close/selection lifecycle: invalidate asynchronous loads synchronously, restore opener before selection callback, preserve the editor's new-field focus, cancel explicitly. Preserve filters on catalog arrival, reset filters on new picker sessions, share progress with concurrent catalog consumers, bound custom titles and contain picker overflow. Add concurrent-loader unit regression and browser picker selection/custom coverage. Build 218 CI log unavailable (404) at inspection; existing failures and remaining 19 mappings unresolved. No data migration or calibration changes. Tests added but execution not yet verified.
+
+## Build 220 — shared modal layout
+Preserve the existing safe-area-only Routine Paper policy and headline-reserved Active Workout/picker policy through one Layout.fitModal adapter. No measurement changes. Remove identical duplicate picker grid declaration. Baseline run 46295504214 passed 22/22; candidate browser verification pending.

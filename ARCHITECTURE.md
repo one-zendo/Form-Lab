@@ -182,3 +182,6 @@ Fix modal close/selection lifecycle: invalidate asynchronous loads synchronously
 
 ## Baseline instrumentation
 The independent baseline harness captures screenshots and numeric bounds across both engines and all ten configurations using isolated fixture storage. Its dedicated workflow uploads captures even on test failure. The runtime is untouched until captures are inspected; subsequent source consolidation must preserve the ledger and validated measurements.
+
+## Build 220 — modal geometry ownership
+Layout.modalBounds owns pure geometry; Layout.fitModal reads shell tokens and applies the existing CSS custom properties for Routine Paper or inline bounds for Active Workout and picker. Consumers retain their existing fit triggers. No storage changes.

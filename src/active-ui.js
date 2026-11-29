@@ -6,7 +6,7 @@ function connect({shell,getData,perform}){
  const button=(label,fn,variant)=>{const b=node('button',label);b.type='button';if(variant){b.dataset.surface='button';b.dataset.variant=variant;}b.onclick=fn;return b;};
  const header=node('header',undefined,'active-header'),body=node('div',undefined,'active-body'),footer=node('footer',undefined,'active-footer'),status=node('div',undefined,'active-status');status.setAttribute('role','status');dialog.append(header,body,footer,status);
  const collapsed=new Set();let queue=Promise.resolve();
- function fit(){const r=shell.getBoundingClientRect(),c=getComputedStyle(shell),n=k=>parseFloat(c.getPropertyValue(k))||0,m=n('--margin'),top=Math.max(n('--safeT'),n('--top'));Object.assign(dialog.style,{left:r.left+n('--safeL')+m+'px',top:r.top+top+m+'px',width:Math.max(1,r.width-n('--safeL')-n('--safeR')-2*m)+'px',height:Math.max(1,r.height-top-n('--safeB')-2*m)+'px'});}
+ function fit(){Layout.fitModal(shell,dialog,'headline');}
  function act(action,refresh=true){queue=queue.then(async()=>{status.textContent='';try{await perform(action);if(refresh)render();return true;}catch(e){status.textContent=e.message||'Unable to save workout';if(!dialog.open){const target=document.getElementById('routine-management-status');if(target)target.textContent=status.textContent;}return false;}});return queue;}
  function start(routine){if(getData()?.formSession){render();return;}collapsed.clear();return act({type:'start',routineId:routine?.id??null,id:crypto.randomUUID()});}
  function time(ms){const sec=Math.floor(Math.max(0,ms)/1000);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}

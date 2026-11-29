@@ -728,3 +728,6 @@ Added protected design and architecture rebuild contracts. Existing measurements
 
 ## FORM Reborn — measurement ledger and capture harness
 Reconciled explicit superseded design rules, extracted ten runtime layout configurations, and added isolated browser capture workflow. No runtime changes or new build number. Browser measurements and acceptance pending.
+
+## Build 220 — first source reconstruction
+Consolidate three modal fitting calculations with two retained policies, remove duplicate picker grid declaration, synchronize build metadata, add geometry regression coverage. Baseline 22/22 passed; full candidate CI and physical acceptance pending. No data migration.
