@@ -1,5 +1,5 @@
 # FORM architecture
-Build 125 (strict detection and viewport scale test). Shared SVG surface renderer and CSS tokens; hardware detection retained, layout profiles retained, Home read-only metrics, Profile username and diagnostics. No workout editor, timer or import runtime. Existing storage untouched except explicit username saves. Static reset integrity checks only; browser and physical acceptance pending.
+Build 156 uses the retained strict detector and viewport scale convention. Shared SVG surface renderer and CSS tokens; hardware detection retained, layout profiles retained, Home read-only metrics, Profile username and diagnostics. Workouts includes the saved-routine editor. Username and routine saves are explicit local writes. Physical acceptance remains pending.
 Approved geometry and size tokens are owned by :root in src/style.css. The SVG renderer consumes the CSS curve multiplier and ratio explicitly; its pure curve helper has no independent design defaults. Card content inset is derived in CSS and applied by one shared selector. Local screen layout remains independent; component spacing and typography are globally tokenized. 
 
 The shared surface renderer reads root tokens, measures fractional bounds and explicitly dispatches card/input/settings, continuous button and true arc families. Resize and DOM observers register/release surfaces, refresh on reveal and skip unchanged paths. Direct-child SVG paint selectors isolate nested surfaces. 
@@ -33,3 +33,8 @@ Build 123 uses the existing hardware read result and HTML build meta to populate
 Build 125 restores Build 123 hardware detector and diagnostics exactly, and changes only the viewport meta zoom request plus release metadata, documentation and tests. Browser enforcement and physical acceptance are pending; no gesture interception.
 
 Build 152: src/muscles.js owns read-only routine summaries and curated template-ID classification; unknown IDs remain unclassified. No external library or mutation. Recompute on render; future routine editing must invoke rendering.
+
+
+Build 156: src/routine-editor.js owns the native modal, inline fields and isolated routine draft. src/history.js supplies the active personal or demo data key, existing validator and summary refresh. Save reads current storage, checks that the original routine still matches by ID and value, and writes a single updated dataset with other routines, history and metadata preserved. The Web Locks API serializes cooperating editor saves when available. Corrupt data, write errors and stale drafts are surfaced without replacing the draft. Existing keys and schemas are retained. src/update.js defers Lab reloads while the modal is open.
+
+The dialog uses the shared SVG surface and motion runtime. Browser regressions exercise the five hardware profiles in both viewport environments, with separate Chromium and WebKit runs, plus persistence and focus behavior. Simulated browser coverage and physical acceptance are tracked independently.

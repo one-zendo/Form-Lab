@@ -497,3 +497,9 @@ Fix routine Start surface being resized to icon dimensions; use shared icon fact
 
 ## Build 155
 Move empty workout action to bottom, remove filled surface, use standalone play icon. No data or hardware changes. CI and physical acceptance pending.
+
+## Build 156 — Digital Paper routine editor
+
+- Open a saved routine in a floating full-screen card. The pencil switches the existing fields to edit mode while preserving their geometry. Shared motion settles immediately when reduced motion is enabled.
+- Edit routine details, exercises and sets. Explicit Save updates the selected routine in the active dataset. Cancel discards the draft. Storage errors and concurrent edits keep the draft open.
+- Add data and browser regressions, restore the malformed headline integrity assertion, and include Chromium and WebKit in GitHub Actions. Physical Duo and iOS Safari acceptance remain pending.

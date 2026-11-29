@@ -1,4 +1,97 @@
-(()=>{const mode=FormDemo.resolve(localStorage),keys=FormDemo.storageKeys(mode),key=keys.data,el=id=>document.getElementById(id);let data=mode==='demo'?FormDemo.fresh():null;const localDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const dayOf=w=>localDate(new Date(w.start_time));const valid=(d)=>d&&Array.isArray(d.workouts)&&Array.isArray(d.routines)&&[...d.workouts,...d.routines].every(w=>w&&typeof w.id==='string'&&typeof w.title==='string'&&Array.isArray(w.exercises)&&w.exercises.every(e=>e&&typeof e.title==='string'&&Array.isArray(e.sets)))&&d.workouts.every(w=>Number.isFinite(Date.parse(w.start_time))&&Number.isFinite(Date.parse(w.end_time)));try{const stored=JSON.parse(localStorage.getItem(key)||'null');if(valid(stored))data=stored;}catch{}function renderRoutines(){const grid=el('routine-grid');if(!grid||!data?.routines?.length)return;grid.replaceChildren();for(const routine of data.routines){const info=FormMuscles.summarize(routine),card=document.createElement('article');card.dataset.surface='card';card.dataset.contentStack='';card.className='routine-card';const header=document.createElement('div');header.className='routine-card-header';const names=document.createElement('div');names.dataset.relatedStack='';const title=node('h3',info.title);title.dataset.type='card-title';const muscles=node('small',info.groups.join(', ')+(info.unknown?(info.groups.length?' · ':'')+'Unclassified':''));muscles.dataset.type='caption';names.append(title,muscles);const more=node('button','');more.type='button';more.setAttribute('aria-label','Routine options');more.disabled=true;const icon=FormIcons.create;more.append(icon('ellipsis'));header.append(names,more);const actions=document.createElement('div');actions.className='routine-actions';const counts=document.createElement('div');counts.dataset.relatedStack='';for(const label of [info.exercises+' '+(info.exercises===1?'exercise':'exercises'),info.sets+' '+(info.sets===1?'set':'sets')]){const detail=node('small',label);detail.dataset.type='caption';counts.append(detail);}const start=node('button','');start.type='button';start.dataset.surface='button';start.dataset.variant='primary';start.disabled=true;start.append(icon('play'),document.createTextNode('Start'));actions.append(counts,start);card.append(header,actions);grid.append(card);}}renderRoutines();function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n;}let metric='Volume',period='1W';const num=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0?v:null;
+(()=>{const mode=FormDemo.resolve(localStorage),keys=FormDemo.storageKeys(mode),key=keys.data,el=id=>document.getElementById(id);let data;const localDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const dayOf=w=>localDate(new Date(w.start_time));const valid=(d)=>d&&Array.isArray(d.workouts)&&Array.isArray(d.routines)&&[...d.workouts,...d.routines].every(w=>w&&typeof w.id==='string'&&typeof w.title==='string'&&Array.isArray(w.exercises)&&w.exercises.every(e=>e&&typeof e.title==='string'&&Array.isArray(e.sets)))&&d.workouts.every(w=>Number.isFinite(Date.parse(w.start_time))&&Number.isFinite(Date.parse(w.end_time)));const fallback=()=>mode==='demo'?FormDemo.fresh():null;
+function readStoredTraining(){
+  try {
+    const raw=localStorage.getItem(key);
+    const stored=raw===null?fallback():JSON.parse(raw);
+    return valid(stored)?stored:null;
+  } catch {return null;}
+}
+data=readStoredTraining()||fallback();
+
+const grid=el('routine-grid');
+const empty=el('routine-empty');
+const openRoutine=FormRoutineEditor.connect({
+  storage:localStorage,key,valid,fallback,
+  onSave(updated,id){
+    data=updated;
+    return renderRoutines(id);
+  }
+});
+
+function showRoutine(routine, trigger){
+  const latest=readStoredTraining();
+  if(!latest || JSON.stringify(latest.routines)===JSON.stringify(data.routines)){
+    openRoutine(routine,trigger);
+    return;
+  }
+  data=latest;
+  const replacement=renderRoutines(routine.id);
+  const current=data.routines.find(item=>item.id===routine.id);
+  if(replacement && current)openRoutine(current,replacement);
+}
+
+function renderRoutines(focusId){
+  let replacement;
+  if(!data?.routines.length){
+    grid.replaceChildren(empty);
+    return;
+  }
+  const cards=data.routines.map(routine=>{
+    const info=FormMuscles.summarize(routine);
+    const card=node('article');
+    card.dataset.surface='card';
+    card.dataset.contentStack='';
+    card.className='routine-card';
+
+    const header=node('div');
+    header.className='routine-card-header';
+    const names=node('div');
+    names.dataset.relatedStack='';
+    const title=node('h3',info.title);
+    title.dataset.type='card-title';
+    const groups=info.groups.join(', ');
+    const muscles=node('small',groups+(info.unknown?(groups?' · ':'')+'Unclassified':''));
+    muscles.dataset.type='caption';
+    names.append(title,muscles);
+
+    const more=node('button');
+    more.type='button';
+    more.setAttribute('aria-label','Open routine: '+info.title);
+    more.addEventListener('click',()=>showRoutine(routine,more));
+    if(routine.id===focusId)replacement=more;
+    const icon=FormIcons.create;
+    more.append(icon('ellipsis'));
+    header.append(names,more);
+
+    const actions=node('div');
+    actions.className='routine-actions';
+    const counts=node('div');
+    counts.dataset.relatedStack='';
+    for(const [count,singular,plural] of [[info.exercises,'exercise','exercises'],[info.sets,'set','sets']]){
+      const detail=node('small',count+' '+(count===1?singular:plural));
+      detail.dataset.type='caption';
+      counts.append(detail);
+    }
+    const start=node('button');
+    start.type='button';
+    start.dataset.surface='button';
+    start.dataset.variant='primary';
+    start.disabled=true;
+    start.append(icon('play'),document.createTextNode('Start'));
+    actions.append(counts,start);
+    card.append(header,actions);
+    return card;
+  });
+  grid.replaceChildren(...cards);
+  return replacement;
+}
+renderRoutines();
+function node(tag,text){
+  const n=document.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  return n;
+}
+let metric='Volume',period='1W';const num=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0?v:null;
 function valueFor(w,m){if(m==='Time'){const elapsed=(Date.parse(w.end_time)-Date.parse(w.start_time))/3600000;return Number.isFinite(elapsed)&&elapsed>=0?elapsed:0;}let total=0;for(const e of w.exercises)for(const s of e.sets){const reps=num(s?.reps),weight=num(s?.weight_kg);if(reps!==null&&(m==='Reps'||weight!==null))total+=m==='Reps'?reps:reps*weight;}return total;}
 function buckets(now,p){const end=new Date(now);end.setHours(0,0,0,0);end.setDate(end.getDate()+1);const starts=[];if(p==='1W'||p==='1M'){const n=p==='1W'?7:28,step=p==='1W'?1:7;for(let i=n;i>=0;i-=step){const d=new Date(end);d.setDate(d.getDate()-i);starts.push(d);}}else{const month=new Date(now.getFullYear(),now.getMonth()+1,1);for(let i=12;i>=0;i--)starts.push(new Date(month.getFullYear(),month.getMonth()-i,1));starts[starts.length-1]=end;}return starts;}
 function stats(now,m,p){const dates=buckets(now,p),workouts=data?.workouts||[],vals=dates.slice(0,-1).map((d,i)=>workouts.filter(w=>Date.parse(w.start_time)>=+d&&Date.parse(w.start_time)<+dates[i+1]).reduce((a,w)=>a+valueFor(w,m),0));const start=dates[0],prev=new Date(start);if(p==='1Y')prev.setFullYear(prev.getFullYear()-1);else prev.setDate(prev.getDate()-(p==='1W'?7:28));const prior=workouts.filter(w=>Date.parse(w.start_time)>=+prev&&Date.parse(w.start_time)<+start).reduce((a,w)=>a+valueFor(w,m),0);return{vals,total:vals.reduce((a,b)=>a+b,0),prior,dates};}

@@ -209,7 +209,7 @@ Preserve the existing card order, global R24 surface, R16 selection geometry, st
 
 Safari Home Screen default name is Lab in both the web manifest and Apple title metadata; internal app branding remains FORM. The Lab icon is a white Lucide-style Flask Conical on pure black. Provide explicit 180 × 180 PNG Apple Touch Icon and 192 × 192 and 512 × 512 PNG manifest icons; keep the SVG favicon. Existing shortcuts may require removal and reinstallation to refresh cached artwork.
 
-The review app checks the deployed version.json every 2000 ms while visible, with cache bypass, and reloads only for a valid newer build in the form-diagnostic series. Pause while hidden or editing the username; check on return to foreground. Do not reload on the same build or interrupt text editing. Keep release metadata and versioned asset references synchronized. This is a Lab review convenience, not a production update contract.
+The review app checks the deployed version.json every 2000 ms while visible, with cache bypass, and reloads only for a valid newer build in the form-diagnostic series. Pause while hidden, editing the username or viewing or editing an open routine; check on return to foreground. Do not reload on the same build or interrupt text editing. Keep release metadata and versioned asset references synchronized. This is a Lab review convenience, not a production update contract.
 
 ## Open review items
 
@@ -262,3 +262,12 @@ Remove My routines section label; move Add routine to shared headline trailing c
 
 ### Build 155 — Empty workout action
 Move Start empty workout to the end of scrollable Workouts content. Centered plain text action with shared blue focus color and standalone Lucide play icon, no surface, circle or outline. Retain global minimum touch target and disabled state until runtime exists. Routine Start buttons unchanged.
+
+
+### Build 156 — Digital Paper routine editor
+
+Open an existing routine from its Workouts card menu control. Present one modal floating card across the usable shell with existing safe-area and margin tokens, shared R24 surface, a stationary title and actions, and an independently scrolling body. The modal owns keyboard focus while open and restores it to the originating routine control on dismissal. The pencil enters inline edit mode in place. The same field nodes, rows and control slots stay in place when switching modes. Flat fields use the Studio divider and focus treatments. Edit controls become available in their reserved slots, and structural changes may add or remove rows.
+
+Edit the routine name and description, exercise names, notes and rest, and set type, weight, repetitions, rep range, distance and time. Exercises and sets can be added or removed. Cancel or Escape in edit mode discards the draft and returns to the routine view. Close or Escape from the view returns to Workouts. Explicit Save applies changes to the selected routine in the active training dataset and refreshes its summary. If saving fails, retain the draft and show the reason. Add routine and workout-start actions retain their existing unavailable state.
+
+Presentation uses shared Extended/Entry motion and edit activation uses Quick/Standard opacity. Reduced motion settles immediately. Underlying Workouts layout, hardware assets, diagnostics and navigation retain their existing placement. Physical acceptance remains pending.

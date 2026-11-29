@@ -7,6 +7,8 @@
   "chevron-down": "<path d=\"m6 9 6 6 6-6\" />",
   "chevron-right": "<path d=\"m9 18 6-6-6-6\" />",
   "chevron-left": "<path d=\"m15 18-6-6 6-6\" />",
+  "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />",
+  "x": "<path d=\"m18 6-12 12\" /><path d=\"m6 6 12 12\" />",
   "check": "<path d=\"M20 6 9 17l-5-5\" />",
   "flask-conical": "<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\" />\n  <path d=\"M6.453 15h11.094\" />\n  <path d=\"M8.5 2h7\" />"
 });if(typeof module==='object'&&module.exports){module.exports=icons;return;}const ns='http://www.w3.org/2000/svg';function create(name){if(!Object.hasOwn(icons,name))throw Error('Unknown icon: '+name);const svg=document.createElementNS(ns,'svg');svg.setAttribute('data-lucide',name);svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');paint(svg);return svg;}function paint(svg){const name=svg.dataset.lucide;if(!Object.hasOwn(icons,name))throw Error('Unknown icon: '+name);svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','2');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.innerHTML=icons[name];}document.querySelectorAll('svg[data-lucide]').forEach(paint);window.FormIcons=Object.freeze({create});})();

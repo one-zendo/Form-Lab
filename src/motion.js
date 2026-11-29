@@ -35,5 +35,5 @@ let layoutKey='';
 function onGeometry(){const shell=document.getElementById('shell');if(!shell)return;const key=[shell.dataset.profile,shell.dataset.env,shell.dataset.rail].join(':');if(layoutKey&&key!==layoutKey)settle();layoutKey=key;}
 preference.addEventListener?.('change',e=>{if(e.matches)settle();});
 addEventListener('labgeometry',onGeometry);onGeometry();
-window.FormMotion=Object.freeze({duration,expand,reveal,selection,settle});
+window.FormMotion=Object.freeze({duration,play,cancel,expand,reveal,selection,settle});
 })();

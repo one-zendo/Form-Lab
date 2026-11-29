@@ -1,11 +1,15 @@
-name: FORM reset integrity
+name: FORM quality
 on: [push, workflow_dispatch]
 jobs:
-  reset:
+  quality:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: for f in src/*.js; do node --check "$f" || exit 1; done; node --test tests/reset.test.cjs
+      - run: for f in src/*.js tests/*.cjs; do node --check "$f" || exit 1; done
+      - run: node --test --test-isolation=none tests/*.test.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node --test --test-isolation=none tests/routine-editor.browser.cjs

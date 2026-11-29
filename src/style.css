@@ -140,3 +140,77 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #routine-add{grid-column:3;grid-row:1;align-self:start;margin-top:calc(var(--headline-axis) - var(--target)/2);padding-inline:0;width:var(--target)}#routine-add[hidden]{display:none}
 
 #workout-empty{display:flex;align-items:center;justify-content:center;gap:var(--space-associated);align-self:center;color:var(--focus-color);padding:0 var(--space-padding)}#workout-empty svg{width:var(--icon-card);height:var(--icon-card);flex:none}
+
+/* Digital Paper uses the shell safe insets and the shared card renderer. */
+#routine-paper {
+  position: fixed;
+  inset: calc(var(--safeT) + var(--margin)) calc(var(--safeR) + var(--margin))
+    calc(var(--safeB) + var(--margin)) calc(var(--safeL) + var(--margin));
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+#routine-paper::backdrop { background: color-mix(in srgb, var(--ink) 20%, transparent); }
+#routine-paper > form {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  height: 100%;
+  min-width: 0;
+  gap: var(--space-associated);
+}
+.routine-paper-bar, .routine-paper-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-related);
+}
+.routine-paper-bar h2, .routine-paper-footer [role=status] {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.routine-paper-bar button { padding: 0; display: grid; place-items: center; }
+.routine-paper-bar svg { width: var(--icon-card); height: var(--icon-card); }
+.routine-paper-content {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: var(--space-related);
+}
+.routine-paper-content::-webkit-scrollbar { display: none; }
+.routine-paper-content fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--space-associated);
+  border: var(--outline-width) solid var(--outline);
+}
+.routine-paper-content legend { font: var(--type-caption); }
+.routine-paper-content label { display: grid; min-width: 0; }
+.routine-paper-content :is(input, textarea, select) {
+  min-height: var(--target);
+  width: 100%;
+  min-width: 0;
+  padding-inline: var(--space-associated);
+  border: 0;
+  box-shadow: inset 0 calc(-1 * var(--outline-width)) var(--outline);
+  appearance: none;
+  background: transparent;
+  color: var(--ink);
+  opacity: 1;
+  font: var(--type-body);
+}
+.routine-paper-content textarea { resize: none; }
+.routine-paper-content :is(input, textarea, select):focus { outline-color: var(--focus-color); }
+.routine-paper-set {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 8rem),1fr));
+  gap: var(--space-associated);
+}
+#routine-paper[data-editing=false] [data-paper-control],
+#routine-paper[data-editing=true] [data-paper-edit] { visibility: hidden; }
