@@ -14,7 +14,7 @@ document.addEventListener('pointerdown',()=>{routineShell.dataset.routineInput='
 document.addEventListener('keydown',event=>{if(event.key==='Tab'||event.key.startsWith('Arrow')||event.key==='Enter'||event.key===' ')routineShell.dataset.routineInput='keyboard';},true);
 const empty=el('routine-empty');
 const routineStatus=el('routine-management-status');
-let managing=false;
+let managing=false;const expandedRoutines=new Set();
 async function manage(routine,action,menuButton){
   if(managing)return false;
   if(action==='delete'&&!window.confirm('Delete this routine? Workout history will be kept.'))return false;
@@ -35,6 +35,7 @@ const openRoutine=FormRoutineEditor.connect({
   onManage(routine,action){return manage(routine,action,grid.querySelector('.routine-open')||el('workouts-dashboard'));},
   onSave(updated,id){
     data=updated;
+    expandedRoutines.add(id);
     return renderRoutines(id);
   }
 });
@@ -69,7 +70,7 @@ function renderRoutines(focusId){
     names.type='button';names.className='routine-open';
     names.setAttribute('aria-label','Open routine: '+info.title);names.setAttribute('aria-expanded','false');
     names.addEventListener('click',()=>toggle());
-    if(routine.id===focusId)replacement=names;
+
     const title=node('h3',info.title);
     title.dataset.type='card-title';
     const groups=info.groups.join(', ');
@@ -120,13 +121,20 @@ function renderRoutines(focusId){
       group.append(label,chips);preview.append(group);
     }
     preview.append(node('small','kg × reps'));
-    const editPreview=node('button','Edit routine');editPreview.type='button';editPreview.className='routine-preview-edit';editPreview.addEventListener('click',()=>showRoutine(routine,names,true));preview.append(editPreview);
-    let opened=false;
-    function toggle(){
-      opened=!opened;
+    const editPreview=node('button');editPreview.type='button';editPreview.className='routine-header-control routine-preview-edit';editPreview.setAttribute('aria-label','Edit routine: '+info.title);editPreview.append(icon('pencil'));editPreview.addEventListener('click',()=>showRoutine(routine,editPreview,true));controls.prepend(editPreview);
+    let opened=expandedRoutines.has(routine.id);
+    function syncPreview(){
       for(const trigger of [names,control])trigger.setAttribute('aria-expanded',String(opened));
       control.replaceChildren(icon(opened?'chevron-up':'chevron-down'));
       control.setAttribute('aria-label',(opened?'Collapse routine: ':'Expand routine: ')+info.title);
+      editPreview.hidden=!opened;
+    }
+    syncPreview();preview.hidden=!opened;
+    if(routine.id===focusId)replacement=opened?editPreview:names;
+    function toggle(){
+      opened=!opened;
+      if(opened)expandedRoutines.add(routine.id);else expandedRoutines.delete(routine.id);
+      syncPreview();
       FormMotion.cancel(preview);
       if(opened){preview.hidden=false;const height=preview.getBoundingClientRect().height;FormMotion.play(preview,[{height:'0px',opacity:0},{height:height+'px',opacity:1}],'standard','standard');}
       else{const height=preview.getBoundingClientRect().height;const motion=FormMotion.play(preview,[{height:height+'px',opacity:1},{height:'0px',opacity:0}],'standard','standard');if(motion)motion.finished.then(()=>{if(!opened)preview.hidden=true;},()=>{if(!opened)preview.hidden=true;});else preview.hidden=true;}

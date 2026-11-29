@@ -118,3 +118,6 @@ Paper exit uses a dedicated shared 300ms role, measured released card bounds, ea
 
 ## Build 195 — Compact routine preview
 Routine cards use compact inset, upper-right 44px chevron, 4px metadata spacing, 8px section spacing and full-width large Start. Inline read-only set chips show stored kg and reps/ranges; Edit routine opens existing Digital Paper. Existing disabled Start behavior retained. Hardware unchanged. Shared WAAPI motion for preview height and opacity. Browser and physical acceptance pending.
+
+## Build 196 — Explicit routine editing
+Expanded inline previews expose a bare pencil in the header with the shared 44px target; collapsed cards hide it. Pencil opens Digital Paper directly in edit mode. Save rebuilds the expanded preview and restores pencil focus; direct-edit cancel closes without saving. Expanded IDs are transient UI state, and scroll position is restored on close. No hardware or storage schema changes. Syntax checked; browser and physical acceptance pending.

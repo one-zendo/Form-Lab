@@ -79,7 +79,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   const save = dialog.querySelector('[data-paper-save]');
   const cancel = dialog.querySelector('[data-paper-cancel]');
   const status = dialog.querySelector('[role=status]');
-  let original, draft, opener, editing = false, saving = false, closing = false, sourceCard = null;
+  let original, draft, opener, editing = false, saving = false, closing = false, sourceCard = null, directEdit=false, returnScroll=0;
   const shell=document.getElementById('shell');
   const grid=document.getElementById('routine-grid');
   function fitPaper(){const r=shell.getBoundingClientRect(),s=getComputedStyle(shell),n=k=>parseFloat(s.getPropertyValue(k))||0,m=n('--margin');const l=r.left+n('--safeL')+m,t=r.top+n('--safeT')+m,w=r.width-n('--safeL')-n('--safeR')-2*m,h=r.height-n('--safeT')-n('--safeB')-2*m;for(const [key,value] of Object.entries({left:l,top:t,width:Math.max(1,w),height:Math.max(1,h)}))dialog.style.setProperty('--paper-'+key,value+'px');}
@@ -259,6 +259,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     lastRemoval=null;
     editing = false;
     status.textContent = '';
+    if(directEdit){collapse();return;}
     render();
     dialog.focus({preventScroll:true});
   }
@@ -289,7 +290,8 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
 
     sourceCard=null;closing=false;
     editing = false;
-    opener?.focus({preventScroll: true});
+    if(directEdit){const scroll=document.getElementById('scroll');if(scroll)scroll.scrollTop=returnScroll;}
+    opener?.focus({preventScroll: true});directEdit=false;
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -345,6 +347,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     lastRemoval=null;
     draft = copy(routine);
     opener = trigger;
+    directEdit=Boolean(initialEditing);returnScroll=document.getElementById('scroll')?.scrollTop??0;
     editing = Boolean(initialEditing);
     status.textContent = '';
     render();
