@@ -345,3 +345,6 @@ Keep the returning source card hidden while releasing its reserved height; commi
 
 ### Build 180 — Exercise title exit
 Freeze exercise title input width at the expanded measurement during collapse and fade exercise title bars over Quick 120ms, clipping overflow without reflowing text. Keep the existing reverse card morph and routine header unchanged.
+
+## Build 181 — Progress redesign
+Six shared card surfaces: Training volume (retain Volume, Reps and Time selectors), Strength, Consistency, Muscle distribution, Personal records and Training time. Retain 1W/1M/1Y bucket semantics and existing geometry profiles. Volume chart uses rounded SVG marks with no tracks, keyboard and tap selection, and existing motion and theme tokens. Additional card details use existing typography and disclosure. Values come from active training history only; no illustrative figures. Candidate visual and physical acceptance pending.

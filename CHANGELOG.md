@@ -590,3 +590,6 @@ Fix premature source-card reveal and potential final-frame geometry snap during 
 
 ## Build 180
 Stabilize exercise title text during reverse morph. Syntax checked; visual acceptance pending.
+
+## Build 181 — Progress redesign candidate
+Six cards and interactive rounded bars; retained Reps and Time selectors, period aggregation, shared surfaces and theme tokens. Added analytics regression tests. Browser, CI and physical acceptance pending. Isolated branch only; no deployment. Existing baseline static tests contain stale Build 161 expectations and are not weakened here.

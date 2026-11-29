@@ -283,3 +283,13 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 
 #routine-paper[data-collapsing=true] .paper-exercise-bar{opacity:0;overflow:hidden;white-space:nowrap}
 #routine-paper[data-collapsing=true] .paper-exercise-bar input{white-space:nowrap;text-overflow:clip}
+
+/* Build 181 — Progress data marks; shared card geometry remains unchanged. */
+.progress-bar{fill:var(--progress-blue);opacity:.55;pointer-events:none}
+#performance-chart [aria-pressed=true] .progress-bar,#performance-chart [role=button]:focus-visible .progress-bar{opacity:1}
+#performance-chart [role=button]{cursor:pointer}
+#progress-bar-value,.progress-summary-detail,.progress-extra-detail{color:var(--muted)}
+#progress-bar-value{min-height:1.42857143em}
+.progress-extra-detail small{font:var(--type-caption);overflow-wrap:anywhere}
+.progress-card summary{min-height:var(--target);cursor:pointer}
+.progress-summary-value{overflow-wrap:anywhere}
