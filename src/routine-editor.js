@@ -72,7 +72,16 @@ function connect({storage, key, fallback, valid, onSave}) {
   const save = dialog.querySelector('[data-paper-save]');
   const cancel = dialog.querySelector('[data-paper-cancel]');
   const status = dialog.querySelector('[role=status]');
-  let original, draft, opener, editing = false, saving = false;
+  let original, draft, opener, editing = false, saving = false, closing = false, sourceCard = null;
+  const shell=document.getElementById('shell');
+  const grid=document.getElementById('routine-grid');
+  function cardRects(){return new Map([...grid.querySelectorAll('.routine-card')].map(card=>[card,card.getBoundingClientRect()]));}
+  function moveCards(before){for(const [card,old] of before){if(!card.isConnected||card===sourceCard)continue;const next=card.getBoundingClientRect();const x=old.left-next.left,y=old.top-next.top;if(x||y)FormMotion.play(card,[{transform:`translate(${x}px,${y}px)`},{transform:'none'}],'extended','standard');}}
+  function reserve(open){if(!sourceCard?.isConnected)return;const before=cardRects();if(open){sourceCard.style.setProperty('--paper-reserved-height',dialog.getBoundingClientRect().height+'px');sourceCard.dataset.paperExpanded='true';}else{delete sourceCard.dataset.paperExpanded;sourceCard.style.removeProperty('--paper-reserved-height');}moveCards(before);}
+  function bounds(rect){return {left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',right:'auto',bottom:'auto'};}
+  function morph(from,to){if(!from||!to||!from.width||!from.height||!to.width||!to.height)return null;return FormMotion.play(dialog,[bounds(from),bounds(to)],'extended','standard');}
+  function collapse(){if(closing||saving||!dialog.open)return;closing=true;const from=dialog.getBoundingClientRect();reserve(false);const target=sourceCard?.isConnected?sourceCard.getBoundingClientRect():null;dialog.dataset.collapsing='true';shell.removeAttribute('data-paper-open');const motion=morph(from,target);const finish=()=>{if(dialog.open)dialog.close();};if(motion)motion.finished.then(finish,finish);else finish();}
+  addEventListener('labgeometry',()=>{if(dialog.open&&!closing&&sourceCard?.isConnected)reserve(true);});
   function element(tag, text) {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -218,16 +227,19 @@ function connect({storage, key, fallback, valid, onSave}) {
   });
   bottom.addEventListener('click',()=>{if(!editing)return;draft.exercises.push({index:draft.exercises.length,title:'',notes:'',sets:[]});render();body.querySelector('.paper-exercise:last-of-type .paper-exercise-bar input').focus();});
   cancel.addEventListener('click', discard);
-  close.addEventListener('click', () => dialog.close());
+  close.addEventListener('click', collapse);
   dialog.addEventListener('cancel', event => {
-    if (saving || editing) {
-      event.preventDefault();
-      if (!saving) discard();
-    }
+    event.preventDefault();
+    if(saving||closing)return;
+    if(editing)discard();else collapse();
   });
   dialog.addEventListener('close', () => {
     FormMotion.cancel(dialog);
     FormMotion.cancel(body);
+    reserve(false);
+    shell.removeAttribute('data-paper-open');
+    delete dialog.dataset.collapsing;
+    sourceCard=null;closing=false;
     editing = false;
     opener?.focus({preventScroll: true});
   });
@@ -266,11 +278,15 @@ function connect({storage, key, fallback, valid, onSave}) {
     }
     const refreshedOpener = onSave(updated, original.id);
     opener = refreshedOpener || opener;
-    dialog.close();
+    if(sourceCard?.isConnected){delete sourceCard.dataset.paperExpanded;sourceCard.style.removeProperty('--paper-reserved-height');}
+    sourceCard=opener?.closest('.routine-card')||null;
+    collapse();
   });
 
   return function open(routine, trigger) {
-    if (dialog.open) return;
+    if (dialog.open || closing) return;
+    sourceCard=trigger?.closest('.routine-card')||null;
+    const from=sourceCard?.getBoundingClientRect();
     original = routine;
     draft = copy(routine);
     opener = trigger;
@@ -279,10 +295,11 @@ function connect({storage, key, fallback, valid, onSave}) {
     render();
     dialog.showModal();
     body.scrollTop = 0;
-    close.focus();
-    FormMotion.play(dialog, [
-      {opacity: 0, translate: '0 var(--motion-reveal)'}, {opacity: 1, translate: '0 0'}
-    ], 'extended', 'entry');
+    close.focus({preventScroll:true});
+    const to=dialog.getBoundingClientRect();
+    reserve(true);
+    shell.dataset.paperOpen='true';
+    morph(from,to);
   };
 }
 

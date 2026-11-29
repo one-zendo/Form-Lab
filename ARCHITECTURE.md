@@ -46,3 +46,7 @@ Build 161 retains the existing routine-editor transaction and modal, changing on
 
 ## Build 163 — Digital Paper exercise refinement
 Set numbers occupy an adaptive column with the shared 44 CSS px minimum target; value columns share remaining space equally with the shared 4 px gap. Advanced set fields and removal are contextual overlays in edit mode, not in-flow detail rows. Primary grid geometry is retained across modes. Existing rest synchronization, validation, storage and main-branch workout availability are unchanged. Browser and physical acceptance pending. The workout engine branch is not merged.
+
+
+## Build 164 — Coordinated routine paper motion
+Retain the full usable-shell modal, stationary edit geometry, and original routine grid. View close uses the shared chevron-down icon; edit cancellation retains X. Morph actual source-card bounds to modal bounds and back via Extended/Standard motion. Reserve the measured modal height in the source grid slot during expansion; animate displaced cards to their new positions and restore the slot on collapse. Blur the underlying header, scroll region and navigation by 7 CSS px, not the paper. Reduced motion settles immediately. Save/cancel persistence and unavailable workout-start behavior are retained. Browser and physical acceptance pending.

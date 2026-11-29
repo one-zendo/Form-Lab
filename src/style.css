@@ -156,7 +156,15 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
   color: var(--ink);
   overflow: visible;
 }
-#routine-paper::backdrop { background: color-mix(in srgb, var(--ink) 20%, transparent); }
+#routine-paper::backdrop { background: transparent; }
+#shell>#scroll,#shell>header,#shell>nav{transition:filter var(--duration-extended) var(--ease-standard)}
+#shell[data-paper-open]>:is(#scroll,header,nav){filter:blur(7px)}
+#routine-grid{align-items:start}
+#routine-grid .routine-card[data-paper-expanded=true]{min-height:var(--paper-reserved-height);visibility:hidden}
+#routine-paper[data-collapsing=true]{overflow:hidden;pointer-events:none}
+#routine-paper[data-collapsing=true] .routine-paper-content{opacity:0;transition:opacity var(--duration-quick) var(--ease-standard)}
+@media(prefers-reduced-motion:reduce){#shell>#scroll,#shell>header,#shell>nav,#routine-paper .routine-paper-content{transition:none}}
+
 #routine-paper > form {
   display: grid;
   grid-template-rows: auto minmax(0,1fr) auto;
