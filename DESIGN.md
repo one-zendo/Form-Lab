@@ -337,3 +337,7 @@ Build 175 compact fields and set behavior, Build 176 theme selection and existin
 
 ### Build 178 — FORM Motion
 Preserve custom card bounds morph, reserved grid slot, FLIP movement, 7px background blur and header choreography. Remove whole-body edit fade; animate note disclosure, set row spacing and explicit menu dismissal using shared motion roles. Theme paint transitions use standard timing. Reduced motion remains governed by shared duration aliases. Browser acceptance pending.
+
+
+### Build 179 — Reverse paper morph
+Keep the returning source card hidden while releasing its reserved height; commit the measured destination bounds before the reverse animation. Reveal the source only when the dialog closes. Content fade uses extended timing. Preserve existing FLIP and blur.

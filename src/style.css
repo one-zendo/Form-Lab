@@ -162,7 +162,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #shell[data-paper-open]>:is(#scroll,header,nav){filter:blur(7px)}
 #routine-grid .routine-card[data-paper-expanded=true]{min-height:var(--paper-reserved-height);visibility:hidden}
 #routine-paper[data-collapsing=true]{pointer-events:none}
-#routine-paper[data-collapsing=true] .routine-paper-content{opacity:0;transition:opacity var(--duration-quick) var(--ease-standard)}
+#routine-paper[data-collapsing=true] .routine-paper-content{opacity:0;transition:opacity var(--duration-extended) var(--ease-standard)}
 #routine-paper>form{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:var(--space-associated);height:100%;min-height:0;min-width:0;overflow:hidden}
 .routine-paper-bar{display:grid;grid-template-columns:minmax(0,1fr) var(--target) var(--target);gap:var(--space-related);align-items:center;min-height:var(--target)}
 .paper-heading,.paper-heading h2{min-width:0;margin:0}.paper-heading [data-paper-title-toggle]{display:flex;align-items:center;justify-content:flex-start;text-align:start;width:100%;min-width:0;min-height:var(--target);padding:0;font:var(--type-page-headline);text-transform:uppercase;letter-spacing:-.04375rem;overflow-wrap:anywhere}.paper-heading [hidden]{display:none!important}#routine-paper[data-editing=true] .paper-heading{padding-inline-end:20px}
@@ -278,3 +278,5 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #routine-paper .paper-inline-note{overflow:hidden}
 #routine-paper .paper-cell::before,#routine-paper .paper-set-number::before{transition:background-color var(--duration-standard) var(--ease-standard),opacity var(--duration-standard) var(--ease-standard)}
 :root, .form-surface>path{transition:background-color var(--duration-standard) var(--ease-standard),color var(--duration-standard) var(--ease-standard),fill var(--duration-standard) var(--ease-standard),stroke var(--duration-standard) var(--ease-standard)}
+
+#routine-grid .routine-card[data-paper-returning=true]{visibility:hidden}

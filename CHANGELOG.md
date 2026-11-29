@@ -582,3 +582,7 @@ Remove unused legacy menu selectors and helper, consolidate four resolved dark r
 
 ## Build 178
 Refine routine motion without replacing custom choreography. Syntax checked; browser and deployment verification pending.
+
+
+## Build 179
+Fix premature source-card reveal and potential final-frame geometry snap during reverse paper morph. Syntax checked; runtime verification pending.

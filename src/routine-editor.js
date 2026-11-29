@@ -88,7 +88,23 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   function reserve(open){if(!sourceCard?.isConnected)return;const before=cardRects();if(open){sourceCard.style.setProperty('--paper-reserved-height',dialog.getBoundingClientRect().height+'px');sourceCard.dataset.paperExpanded='true';}else{delete sourceCard.dataset.paperExpanded;sourceCard.style.removeProperty('--paper-reserved-height');}moveCards(before);}
   function bounds(rect){return {left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',right:'auto',bottom:'auto'};}
   function morph(from,to){if(!from||!to||!from.width||!from.height||!to.width||!to.height)return null;return FormMotion.play(dialog,[bounds(from),bounds(to)],'extended','standard');}
-  function collapse(){if(closing||saving||!dialog.open)return;closing=true;const from=dialog.getBoundingClientRect();reserve(false);const target=sourceCard?.isConnected?sourceCard.getBoundingClientRect():null;dialog.dataset.collapsing='true';shell.removeAttribute('data-paper-open');FormMotion.play(edit,[{opacity:1},{opacity:0}],'extended','standard');FormMotion.play(close.querySelector('svg'),[{transform:'rotate(0deg)'},{transform:'rotate(-90deg)'}],'extended','standard');const motion=morph(from,target);const finish=()=>{if(dialog.open)dialog.close();};if(motion)motion.finished.then(finish,finish);else finish();}
+  function collapse(){
+    if(closing||saving||!dialog.open)return;
+    closing=true;dismissMenu();
+    const from=dialog.getBoundingClientRect();
+    FormMotion.cancel(dialog);
+    if(sourceCard?.isConnected)sourceCard.dataset.paperReturning='true';
+    reserve(false);
+    const target=sourceCard?.isConnected?sourceCard.getBoundingClientRect():null;
+    dialog.dataset.collapsing='true';shell.removeAttribute('data-paper-open');
+    FormMotion.play(edit,[{opacity:getComputedStyle(edit).opacity},{opacity:0}],'extended','standard');
+    FormMotion.play(close.querySelector('svg'),[{transform:getComputedStyle(close.querySelector('svg')).transform},{transform:'rotate(-90deg)'}],'extended','standard');
+    // Commit final geometry before animation so the last frame cannot snap back.
+    if(target?.width&&target?.height)for(const key of ['left','top','width','height'])dialog.style.setProperty('--paper-'+key,target[key]+'px');
+    const motion=morph(from,target);
+    const finish=()=>{if(sourceCard?.isConnected)delete sourceCard.dataset.paperReturning;if(dialog.open)dialog.close();};
+    if(motion)motion.finished.then(finish,finish);else finish();
+  }
   addEventListener('labgeometry',()=>{if(dialog.open&&!closing){fitPaper();if(sourceCard?.isConnected)reserve(true);}});
   function element(tag, text) {
     const node = document.createElement(tag);
@@ -256,6 +272,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     reserve(false);
     shell.removeAttribute('data-paper-open');
     delete dialog.dataset.collapsing;
+    if(sourceCard?.isConnected)delete sourceCard.dataset.paperReturning;
     sourceCard=null;closing=false;
     editing = false;
     opener?.focus({preventScroll: true});
