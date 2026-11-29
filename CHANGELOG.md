@@ -651,3 +651,6 @@ Fresh active workout engine and initial UI integration. Existing dataset keys an
 ## Build 199 — Training and routine performance
 
 Training offers six metrics and calendar period comparisons. Expanded routines show session-specific Volume, Reps and Duration using stable routine IDs, with selectable date ranges. Unlinked historical sessions are not attributed by title. Header blur is deferred. Browser and deployment acceptance remain pending.
+
+## Build 200
+Extract Training card UI, repair icon and selection-track initialization, use shared surfaces and animate comparison widths. Browser verification pending.

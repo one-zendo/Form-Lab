@@ -406,3 +406,6 @@ Stationary title and Finish, independently scrolling shared exercise cards, comp
 ## Build 199 — Training and routine performance
 
 Training offers six metrics and calendar period comparisons. Expanded routines show session-specific Volume, Reps and Duration using stable routine IDs, with selectable date ranges. Unlinked historical sessions are not attributed by title. Header blur is deferred. Browser and deployment acceptance remain pending.
+
+## Build 200 · Training card
+Two-column metric selection, shared SVG button paint, semantic theme colors, 8px tile gap, 12px content inset, 10px comparison bars and shared motion. Existing hardware references unchanged. Browser acceptance pending.
