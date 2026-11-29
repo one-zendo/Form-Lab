@@ -690,3 +690,5 @@ Non-commercial free V1 API per https://oss.exercisedb.dev/docs; credit ExerciseD
 
 ## Build 212 — Exercise media coverage and loading repair (partial)
 Account for all 41 seed exercise IDs, with 36 conservative search candidates and 5 ambiguous variants intentionally unresolved. Candidate names are not verified provider mappings. Keep exact name/equipment and official CDN ID validation. Accept documented response envelope variants, attach image before load, avoid double lazy loading, distinguish unmatched, network and media errors. Direct API and CDN curl failed DNS resolution in implementation environment; web fetch also failed. No live external IDs or GIF rendering claimed. Add coverage and a manual CI live probe. Preserve records and geometry.
+
+Diagnostic only: capture actual provider response envelopes and independently decode official example CDN media in Chromium and WebKit. No runtime change or build increment.

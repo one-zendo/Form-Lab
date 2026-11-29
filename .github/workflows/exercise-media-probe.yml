@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - src/exercise-catalog.js
+      - tests/exercise-media-live.cjs
       - .github/workflows/exercise-media-probe.yml
 jobs:
   probe:
@@ -15,5 +16,5 @@ jobs:
           node-version: 22
       - run: node --test tests/exercise-catalog.test.cjs
       - run: npm install --no-save --no-package-lock playwright
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: node tests/exercise-media-live.cjs
