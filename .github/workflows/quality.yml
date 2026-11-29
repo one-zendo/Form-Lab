@@ -9,7 +9,7 @@ jobs:
         with:
           node-version: 22
       - run: for f in src/*.js tests/*.cjs; do node --check "$f" || exit 1; done
-      - run: node --test --test-isolation=none tests/*.test.cjs
+      - run: node --test tests/*.test.cjs
       - run: npm install --no-save --no-package-lock playwright@1.62.1
       - run: npx playwright install --with-deps chromium webkit
-      - run: node --test --test-isolation=none tests/routine-editor.browser.cjs
+      - run: node --test tests/routine-editor.browser.cjs
