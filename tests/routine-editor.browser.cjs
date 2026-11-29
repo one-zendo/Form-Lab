@@ -79,9 +79,12 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
               assert.ok(bounds.width > width * 0.8 && bounds.height > height * 0.8);
               await paper.locator(':scope > .form-surface > path[d]').waitFor({state: 'attached'});
               const field = await title.boundingBox();
+              const row = paper.locator('.paper-table-row').nth(1);
+              const rowBounds = await row.boundingBox();
               assert.equal(await title.getAttribute('readonly'), '');
               await edit.click();
               assert.deepEqual(await title.boundingBox(), field);
+              assert.deepEqual(await row.boundingBox(), rowBounds);
               assert.deepEqual(await paper.boundingBox(), bounds);
               assert.equal(await paper.evaluate(el => el.getAnimations({subtree: true}).length), 0);
               await title.fill('Unsaved changes');
@@ -115,6 +118,7 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
           await edit.click();
           await paper.getByLabel('Routine name').fill('Updated routine');
           await paper.getByLabel('Weight (kg)').first().fill('22.5');
+          await paper.getByText('Set 2 details',{exact:true}).click();
           await paper.getByRole('button', {name: 'Remove set'}).last().click();
           await paper.getByRole('button', {name: 'Add set', exact: true}).click();
           await paper.getByLabel('Reps', {exact: true}).last().fill('0');

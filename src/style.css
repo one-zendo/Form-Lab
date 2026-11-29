@@ -217,3 +217,20 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 
 /* Build 160: Workouts overview; existing card bounds and global surfaces retained. */
 .routine-card{cursor:pointer}.routine-card-header>.routine-open{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:start;padding:0;overflow-wrap:anywhere}.routine-management{position:relative;flex:none!important}.routine-menu{position:absolute;inset-inline-end:0;top:100%;z-index:3;display:grid;gap:var(--space-related);min-width:max-content}.routine-card:has(.routine-menu:not([hidden])){z-index:2}.routine-actions>button{width:100%;justify-content:center}
+
+/* Build 161: Digital Paper, stationary header and table slots. */
+.paper-heading{flex:1;min-width:0}.paper-heading h2{margin:0}.paper-heading small{display:block;color:var(--muted)}
+.paper-mode-slot{display:grid;flex:none}.paper-mode-slot>button{grid-area:1/1;width:var(--standard);min-height:var(--standard);padding:0}
+#routine-paper[data-editing=true] [data-paper-close]{visibility:hidden}
+.routine-paper-footer{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-related)}.routine-paper-footer [role=status]:empty{display:none}.routine-paper-footer [data-paper-bottom]{width:100%}.routine-paper-footer [data-paper-bottom] svg{width:var(--icon-card);height:var(--icon-card)}
+.paper-exercise{display:grid;gap:var(--space-related);border-top:var(--outline-width) solid var(--outline);padding-top:var(--space-content);min-width:0}
+.paper-exercise-bar{display:flex;align-items:center;gap:var(--space-associated)}.paper-exercise-bar>.paper-cell{flex:1;min-width:0}.paper-exercise-options{flex:none;width:var(--target);position:relative}.paper-exercise-options summary{display:grid;place-items:center;min-height:var(--target);list-style:none;cursor:pointer}.paper-exercise-options summary svg{width:var(--icon-card);height:var(--icon-card)}.paper-options-body{position:absolute;right:0;top:100%;z-index:3;background:var(--surface);padding:var(--space-associated);width:min(220px,65vw);display:grid;gap:var(--space-related)}
+.paper-table-row{display:grid;grid-template-columns:minmax(0,.55fr) repeat(3,minmax(0,1fr));align-items:center;gap:var(--space-related);text-align:center;font:var(--type-secondary)}.paper-table-head{color:var(--muted);font:var(--type-caption)}
+#routine-paper .paper-cell{display:grid;min-width:0}.paper-cell>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#routine-paper .paper-cell input{width:100%;min-width:0;min-height:var(--target);padding:0 var(--space-related);box-shadow:none;border:0;background:transparent;color:var(--ink);opacity:1;appearance:none}
+#routine-paper .paper-table-row input{text-align:center;font:var(--type-secondary);font-variant-numeric:tabular-nums}
+#routine-paper .paper-heading input{font:var(--type-large-title)}#routine-paper .paper-exercise-bar input{font:var(--type-card-title)}
+#routine-paper[data-editing=true] .paper-cell input{background:var(--canvas)}
+#routine-paper[data-editing=false] :is(.paper-exercise-options,.paper-advanced){visibility:hidden;pointer-events:none}
+.paper-advanced summary{font:var(--type-caption);color:var(--muted);cursor:pointer}.paper-advanced{min-width:0}
+#routine-paper[data-editing=true] [data-paper-bottom]{--button-fill:var(--surface);--button-stroke:var(--outline);color:var(--ink)}

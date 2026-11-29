@@ -40,3 +40,5 @@ Build 156: src/routine-editor.js owns the native modal, inline fields and isolat
 The dialog uses the shared SVG surface and motion runtime. Browser regressions exercise the five hardware profiles in both viewport environments, with separate Chromium and WebKit runs, plus persistence and focus behavior. Simulated browser coverage and physical acceptance are tracked independently.
 
 Build 160 adds routine management transactions to routine-editor.js; history.js owns overview interactions and focus restoration. Existing data keys, renderer and FP geometry retained.
+
+Build 161 retains the existing routine-editor transaction and modal, changing only field presentation and synchronized rest inputs. Header and set grid share the same elements across modes.

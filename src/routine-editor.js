@@ -65,6 +65,8 @@ function connect({storage, key, fallback, valid, onSave}) {
   const form = dialog.querySelector('form');
   const body = dialog.querySelector('.routine-paper-content');
   const heading = dialog.querySelector('h2');
+  const muscles = dialog.querySelector('[data-paper-muscles]');
+  const bottom = dialog.querySelector('[data-paper-bottom]');
   const edit = dialog.querySelector('[data-paper-edit]');
   const close = dialog.querySelector('[data-paper-close]');
   const save = dialog.querySelector('[data-paper-save]');
@@ -88,7 +90,7 @@ function connect({storage, key, fallback, valid, onSave}) {
     return button;
   }
 
-  function field(label, object, key, {step, integer, required, multiline, values} = {}) {
+  function field(label, object, key, {step, integer, required, multiline, values, compact} = {}) {
     const wrapper = element('label');
     const caption = element('span', label);
     caption.dataset.type = 'caption';
@@ -111,6 +113,7 @@ function connect({storage, key, fallback, valid, onSave}) {
       object[key] = input.type === 'number' ? numberValue(input.value) : input.value;
       if (required) validateTitle(input);
     });
+    if(compact){wrapper.className='paper-cell';input.setAttribute('aria-label',label);} 
     wrapper.append(caption, input);
     return wrapper;
   }
@@ -120,70 +123,54 @@ function connect({storage, key, fallback, valid, onSave}) {
   }
 
   function render() {
-    heading.textContent = FormMuscles.title(original.title);
-    body.replaceChildren(
-      field('Routine name', draft, 'title', {required: true}),
-      field('Description', draft, 'description', {multiline: true})
-    );
+    heading.replaceChildren(field('Routine name',draft,'title',{required:true,compact:true}));
+    muscles.textContent=FormMuscles.summarize(draft).groups.join(', ');
+    body.replaceChildren();
+    const description=element('details');
+    description.className='paper-advanced';
+    description.append(element('summary','Routine details'),field('Description',draft,'description',{multiline:true}));
+    body.append(description);
     for (const [exerciseIndex, exercise] of draft.exercises.entries()) {
-      const section = element('fieldset');
-      section.append(element('legend', 'Exercise ' + (exerciseIndex + 1)),
-        field('Exercise name', exercise, 'title', {required: true}),
-        field('Notes', exercise, 'notes', {multiline: true}),
-        field('Rest (seconds)', exercise, 'rest_seconds', {integer: true}));
-      for (const [setIndex, set] of exercise.sets.entries()) {
-        if (!set || typeof set !== 'object' || Array.isArray(set)) continue;
-        const row = element('fieldset');
-        const fields = element('div');
-        fields.className = 'routine-paper-set';
-        fields.append(
-          field('Type', set, 'type', {values: ['normal', 'warmup', 'dropset', 'failure']}),
-          field('Weight (kg)', set, 'weight_kg', {step: 'any'}),
-          field('Reps', set, 'reps', {integer: true})
-        );
-        if (!set.rep_range || typeof set.rep_range !== 'object') {
-          const originalRange = set.rep_range;
-          const range = {start: null, end: null};
-          appendRange(fields, range, () => {
-            if (range.start !== null || range.end !== null) set.rep_range = range;
-            else if (originalRange === undefined) delete set.rep_range;
-            else set.rep_range = originalRange;
-          });
-        } else {
-          appendRange(fields, set.rep_range);
-        }
-        fields.append(field('Distance (m)', set, 'distance_meters', {step: 'any'}),
-          field('Time (seconds)', set, 'duration_seconds', {integer: true}));
-        row.append(element('legend', 'Set ' + (setIndex + 1)), fields,
-          action('Remove set', () => {
-            exercise.sets.splice(setIndex, 1);
-            renumber(exercise.sets);
-            render();
-            body.querySelectorAll('[data-add-set]')[exerciseIndex].focus();
-          }, true));
-        section.append(row);
+      const section=element('section');
+      section.className='paper-exercise';
+      const bar=element('div');bar.className='paper-exercise-bar';
+      const name=field('Exercise name',exercise,'title',{required:true,compact:true});
+      const options=element('details');options.className='paper-exercise-options';
+      const summary=element('summary');summary.setAttribute('aria-label','Exercise options');summary.append(FormIcons.create('ellipsis'));
+      options.append(summary);
+      const extra=element('div');extra.className='paper-options-body';
+      extra.append(field('Notes',exercise,'notes',{multiline:true}),
+        action('Remove exercise',()=>{draft.exercises.splice(exerciseIndex,1);renumber(draft.exercises);render();bottom.focus();},true));
+      options.append(extra);bar.append(name,options);section.append(bar);
+      const labels=element('div');labels.className='paper-table-row paper-table-head';
+      for(const label of ['Set','kg','Reps','Rest'])labels.append(element('span',label));
+      section.append(labels);
+      const rests=[];
+      for(const [setIndex,set] of exercise.sets.entries()){
+        if(!set||typeof set!=='object'||Array.isArray(set))continue;
+        const row=element('div');row.className='paper-table-row';
+        row.append(element('span',String(setIndex+1)),
+          field('Weight (kg)',set,'weight_kg',{step:'any',compact:true}),
+          field('Reps',set,'reps',{integer:true,compact:true}));
+        const rest=field('Rest (seconds)',exercise,'rest_seconds',{integer:true,compact:true});
+        const restInput=rest.querySelector('input');rests.push(restInput);
+        restInput.addEventListener('input',()=>{for(const peer of rests)if(peer!==restInput)peer.value=restInput.value;});
+        row.append(rest);section.append(row);
+        const advanced=element('details');advanced.className='paper-advanced paper-set-details';
+        advanced.append(element('summary','Set '+(setIndex+1)+' details'));
+        const fields=element('div');fields.className='routine-paper-set';
+        fields.append(field('Type',set,'type',{values:['normal','warmup','dropset','failure']}));
+        if(!set.rep_range||typeof set.rep_range!=='object'){
+          const originalRange=set.rep_range,range={start:null,end:null};
+          appendRange(fields,range,()=>{if(range.start!==null||range.end!==null)set.rep_range=range;else if(originalRange===undefined)delete set.rep_range;else set.rep_range=originalRange;});
+        }else appendRange(fields,set.rep_range);
+        fields.append(field('Distance (m)',set,'distance_meters',{step:'any'}),field('Time (seconds)',set,'duration_seconds',{integer:true}));
+        advanced.append(fields,action('Remove set',()=>{exercise.sets.splice(setIndex,1);renumber(exercise.sets);render();body.querySelectorAll('[data-add-set]')[exerciseIndex].focus();},true));
+        section.append(advanced);
       }
-      const addSet = action('Add set', () => {
-        exercise.sets.push({index: exercise.sets.length, type: 'normal', weight_kg: null, reps: null});
-        render();
-        body.querySelectorAll('[data-add-set]')[exerciseIndex].focus();
-      });
-      addSet.dataset.addSet = '';
-      section.append(addSet, action('Remove exercise', () => {
-        draft.exercises.splice(exerciseIndex, 1);
-        renumber(draft.exercises);
-        render();
-        body.querySelector('[data-add-exercise]').focus();
-      }, true));
-      body.append(section);
+      const addSet=action('Add set',()=>{exercise.sets.push({index:exercise.sets.length,type:'normal',weight_kg:null,reps:null});render();body.querySelectorAll('[data-add-set]')[exerciseIndex].focus();});
+      addSet.dataset.addSet='';section.append(addSet);body.append(section);
     }
-    const addExercise = action('Add exercise', () => {
-      draft.exercises.push({index: draft.exercises.length, title: '', notes: '', sets: []});
-      render();
-      body.querySelector('fieldset:last-of-type input').focus();
-    });
-    addExercise.dataset.addExercise = '';
-    body.append(addExercise);
     applyMode();
   }
 
@@ -197,7 +184,7 @@ function connect({storage, key, fallback, valid, onSave}) {
 
   function applyMode() {
     dialog.dataset.editing = String(editing);
-    for (const input of body.querySelectorAll('input, textarea, select')) {
+    for (const input of dialog.querySelectorAll('input, textarea, select')) {
       input.readOnly = !editing;
       if (input.tagName === 'SELECT') input.disabled = !editing;
       input.tabIndex = editing ? 0 : -1;
@@ -205,6 +192,10 @@ function connect({storage, key, fallback, valid, onSave}) {
     for (const button of dialog.querySelectorAll('[data-paper-control]')) button.disabled = !editing;
     edit.disabled = editing;
     close.disabled = editing;
+    bottom.disabled=!editing;
+    bottom.replaceChildren(FormIcons.create(editing?'pencil':'play'),document.createTextNode(editing?'Add exercise':'Start'));
+    for(const details of body.querySelectorAll('details')){if(!editing)details.open=false;details.querySelector('summary').tabIndex=editing?0:-1;}
+
   }
 
   function discard() {
@@ -218,9 +209,10 @@ function connect({storage, key, fallback, valid, onSave}) {
   edit.addEventListener('click', () => {
     editing = true;
     applyMode();
-    body.querySelector('input').focus({preventScroll: true});
+    heading.querySelector('input').focus({preventScroll: true});
     FormMotion.play(body, [{opacity: 0.75}, {opacity: 1}], 'quick', 'standard');
   });
+  bottom.addEventListener('click',()=>{if(!editing)return;draft.exercises.push({index:draft.exercises.length,title:'',notes:'',sets:[]});render();body.querySelector('.paper-exercise:last-of-type .paper-exercise-bar input').focus();});
   cancel.addEventListener('click', discard);
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('cancel', event => {
@@ -238,7 +230,7 @@ function connect({storage, key, fallback, valid, onSave}) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!editing || saving) return;
-    for (const input of body.querySelectorAll('input[required]')) validateTitle(input);
+    for (const input of dialog.querySelectorAll('input[required]')) validateTitle(input);
     if (!form.reportValidity()) return;
     for (const exercise of draft.exercises) {
       if (exercise.sets.some(set => {

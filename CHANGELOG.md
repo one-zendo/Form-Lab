@@ -515,3 +515,6 @@ Revert both FP card expansion experiments (Builds 157 and 158) at user request. 
 
 ## Build 160
 Workouts overview: card body and accessible title button open existing Digital Paper editor; ellipsis opens management actions Duplicate, Move up/down, Delete with confirmation. Management reads current storage, rejects stale routines, uses existing dataset lock where available, and preserves workout history. Start occupies full card content width and remains disabled pending real session engine. Retain original FP layout and adaptive landscape grid. Browser and physical acceptance pending.
+
+## Build 161
+Digital Paper uses a stationary routine header, muscle summary, exercise title rows and Set/kg/Reps/Rest grid. Pencil and check share the same header slot; cancel and close share a second slot. Editing changes field paint and reveals reserved controls without changing primary grid geometry. Rest is an exercise-level value synchronized across rows. Advanced set fields and notes remain in expandable details; explicit edits to structure may change height. Start is disabled pending the session engine; edit mode replaces it with Add exercise. Existing draft, validation and persistence retained. Browser and physical acceptance pending.
