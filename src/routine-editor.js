@@ -84,11 +84,23 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   const grid=document.getElementById('routine-grid');
   function fitPaper(){const r=shell.getBoundingClientRect(),s=getComputedStyle(shell),n=k=>parseFloat(s.getPropertyValue(k))||0,m=n('--margin');const l=r.left+n('--safeL')+m,t=r.top+n('--safeT')+m,w=r.width-n('--safeL')-n('--safeR')-2*m,h=r.height-n('--safeT')-n('--safeB')-2*m;for(const [key,value] of Object.entries({left:l,top:t,width:Math.max(1,w),height:Math.max(1,h)}))dialog.style.setProperty('--paper-'+key,value+'px');}
   function reserve(open){if(!sourceCard?.isConnected)return;if(open){sourceCard.style.setProperty('--paper-reserved-height',dialog.getBoundingClientRect().height+'px');sourceCard.dataset.paperExpanded='true';}else{delete sourceCard.dataset.paperExpanded;sourceCard.style.removeProperty('--paper-reserved-height');}}
+  function stopEntry(){for(const el of [dialog,body,bottom])FormMotion.cancel(el);}
+  function enterPaper(from,startFrom){
+    if(!from?.width||!from.height||!FormMotion.duration('extended'))return;
+    const to=dialog.getBoundingClientRect(),startTo=bottom.getBoundingClientRect();
+    const bounds=r=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+    FormMotion.play(dialog,[bounds(from),bounds(to)],'extended','standard');
+    FormMotion.play(body,[{opacity:0,offset:0},{opacity:0,offset:.35},{opacity:1,offset:1}],'extended','standard');
+    if(startFrom?.width&&startTo.width){
+      const x=startFrom.left-startTo.left-(from.left-to.left),y=startFrom.top-startTo.top-(from.top-to.top);
+      FormMotion.play(bottom,[{transformOrigin:'top left',transform:'translate('+x+'px,'+y+'px) scale('+startFrom.width/startTo.width+','+startFrom.height/startTo.height+')'},{transformOrigin:'top left',transform:'none'}],'extended','standard');
+    }
+  }
   function collapse(){
     if(closing||saving||!dialog.open)return;
-    closing=true;dismissMenu();reserve(false);shell.removeAttribute('data-paper-open');dialog.close();
+    closing=true;stopEntry();dismissMenu();reserve(false);shell.removeAttribute('data-paper-open');dialog.close();
   }
-  addEventListener('labgeometry',()=>{if(dialog.open&&!closing){fitPaper();if(sourceCard?.isConnected)reserve(true);}});
+  addEventListener('labgeometry',()=>{if(dialog.open&&!closing){stopEntry();fitPaper();if(sourceCard?.isConnected)reserve(true);}});
   function element(tag, text) {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -233,7 +245,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   }
 
   edit.addEventListener('click', () => {
-    editing = true;
+    stopEntry();editing = true;
     render();
     dialog.focus({preventScroll: true});
     
@@ -307,6 +319,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   return function open(routine, trigger, initialEditing=false) {
     if (dialog.open || closing) return;
     sourceCard=trigger?.closest('.routine-card')||null;
+    const from=sourceCard?.getBoundingClientRect(),startFrom=sourceCard?.querySelector('.routine-start')?.getBoundingClientRect();
 
     original = routine;
     openNotes.clear();pendingRow=false;
@@ -323,6 +336,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
 
     reserve(true);
     shell.dataset.paperOpen='true';
+    if(!initialEditing)enterPaper(from,startFrom);
 
 
 

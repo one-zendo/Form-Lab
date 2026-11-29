@@ -383,3 +383,6 @@ Use compact shared inset, related spacing, full inner-height Start surface with 
 
 ## Build 192 — Static Workouts reset
 Remove routine editor morph, sibling movement, note disclosure, row and menu animations. Preserve immediate modal geometry, reserve/release, focus, save and draft behavior. Scope static CSS to routine grid and paper; shared navigation and Progress motion remain. JavaScript syntax checked; browser, CI and physical acceptance pending.
+
+## Build 193 — Motion 01
+Measured routine-to-paper entry uses shared extended/standard motion, staged body opacity and measured Start transform. Collapse, editing, menus and rows remain static. Entry cancels on collapse, edit or geometry change; reduced motion uses immediate state. Start transform is an approximation during changing parent bounds, pending browser acceptance. Existing Start remains disabled. Syntax checked; CI, deployment and physical acceptance pending.
