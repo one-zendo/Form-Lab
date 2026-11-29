@@ -67,7 +67,8 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   const heading = dialog.querySelector('h2');
   const titleToggle=dialog.querySelector('[data-paper-title-toggle]');
   const undo=dialog.querySelector('[data-paper-undo]');
-  let lastRemoval=null;
+  let lastRemoval=null, popup=null, pendingRow=false;
+  const openNotes=new Set();
   const muscles = dialog.querySelector('[data-paper-muscles]');
   const bottom = dialog.querySelector('[data-paper-bottom]');
   const edit = dialog.querySelector('[data-paper-edit]');
@@ -103,9 +104,22 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     return button;
   }
 
+  function dismissMenu(restore=false){if(!popup)return;const {panel,anchor}=popup;popup=null;panel.remove();anchor.setAttribute('aria-expanded','false');if(restore&&anchor.isConnected)anchor.focus({preventScroll:true});}
+  function miniButton(label,icon,handler){const b=element('button');b.type='button';b.className='paper-mini-trigger';b.append(element('span',label));if(icon)b.append(FormIcons.create(icon));b.addEventListener('click',handler);return b;}
+  function showMenu(anchor,width,build){if(!editing||saving||closing||pendingRow)return;if(popup?.anchor===anchor){dismissMenu(true);return;}dismissMenu();const panel=element('div');panel.className='paper-mini-menu';panel.style.width=width+'px';panel.setAttribute('role','group');panel.setAttribute('aria-label',anchor.getAttribute('aria-label')||anchor.textContent);popup={panel,anchor};anchor.setAttribute('aria-expanded','true');build(panel);dialog.append(panel);const d=dialog.getBoundingClientRect(),a=anchor.getBoundingClientRect(),p=panel.getBoundingClientRect(),inset=8;const x=Math.max(inset,Math.min(a.left-d.left,d.width-p.width-inset));const below=a.bottom-d.top+4,above=a.top-d.top-p.height-4;const y=below+p.height<=d.height-inset?below:above>=inset?above:Math.max(inset,Math.min(below,d.height-p.height-inset));panel.style.left=x+'px';panel.style.top=y+'px';FormMotion.play(panel,[{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],'standard','entry');panel.querySelector('button,select,[tabindex]')?.focus({preventScroll:true});}
+  function choose(panel,label,selected,handler,symbol,color){const b=element('button');b.type='button';b.className='paper-mini-option';if(symbol){const mark=element('span',symbol);mark.className='paper-type-mark';mark.dataset.setType=color;b.append(mark);}b.append(element('span',label));if(selected)b.append(FormIcons.create('check'));b.addEventListener('click',()=>{dismissMenu();handler();});panel.append(b);}
+  dialog.addEventListener('pointerdown',e=>{if(popup&&!popup.panel.contains(e.target)&&!popup.anchor.contains(e.target))dismissMenu();},true);
+  dialog.addEventListener('keydown',e=>{if(e.key==='Escape'&&popup){e.preventDefault();e.stopPropagation();dismissMenu(true);}},true);
+  body.addEventListener('scroll',()=>dismissMenu(),{passive:true});
+  addEventListener('labgeometry',()=>dismissMenu());
+  function timerMenu(anchor,exercise){showMenu(anchor,224,panel=>{panel.classList.add('paper-timer-menu');const heading=element('div','Rest timer');heading.className='paper-mini-heading';panel.append(heading);const wheels=element('div');wheels.className='paper-wheels';const current=Math.max(0,Math.min(645,Math.round((exercise.rest_seconds??0)/15)*15));const controls=[];for(const [label,values,selected] of [['min',Array.from({length:11},(_,i)=>i),Math.floor(current/60)],['sec',[0,15,30,45],current%60]]){const wrap=element('div');wrap.className='paper-wheel-wrap';const wheel=element('div');wheel.className='paper-wheel';wheel.tabIndex=0;wheel.setAttribute('role','spinbutton');wheel.setAttribute('aria-label',label==='min'?'Minutes':'Seconds');wheel.setAttribute('aria-valuemin',String(values[0]));wheel.setAttribute('aria-valuemax',String(values.at(-1)));const select=i=>{wheel.scrollTop=Math.max(0,Math.min(values.length-1,i))*40;};const sync=()=>{const i=Math.max(0,Math.min(values.length-1,Math.round(wheel.scrollTop/40)));wheel.setAttribute('aria-valuenow',String(values[i]));[...wheel.children].forEach((n,k)=>n.dataset.selected=String(k===i));};values.forEach((v,i)=>{const item=element('div',label==='sec'?String(v).padStart(2,'0'):String(v));item.addEventListener('click',()=>select(i));wheel.append(item);});wheel.addEventListener('scroll',sync,{passive:true});wheel.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();select(Math.round(wheel.scrollTop/40)+(e.key==='ArrowDown'?1:-1));sync();}});wrap.append(wheel,element('span',label));wheels.append(wrap);controls.push({wheel,values,selected,sync});}panel.append(wheels);const actions=element('div');actions.className='paper-timer-actions';const finish=value=>{exercise.rest_seconds=value;dismissMenu();anchor.querySelector('span').textContent=formatRest(value);anchor.focus({preventScroll:true});};const off=miniButton('Off',null,()=>finish(0)),done=miniButton('Done','check',()=>finish(controls.reduce((n,c,i)=>n+c.values[Math.max(0,Math.min(c.values.length-1,Math.round(c.wheel.scrollTop/40)))]*(i===0?60:1),0)));actions.append(off,done);panel.append(actions);requestAnimationFrame(()=>{if(!panel.isConnected)return;for(const x of controls){x.wheel.scrollTop=x.values.indexOf(x.selected)*40;x.sync();}});});}
+  function formatRest(value){return value==null?'Rest':value===0?'Off':Math.floor(value/60)+':'+String(value%60).padStart(2,'0');}
+  function rangeMode(exercise){return exercise.rep_mode==='range'||(exercise.rep_mode!=='single'&&exercise.sets.some(s=>s?.rep_range?.start!=null||s?.rep_range?.end!=null));}
+  function weightField(set,unit){const wrap=field('Weight ('+unit+')',set,'weight_kg',{step:'any',compact:true});if(unit==='lb'){const input=wrap.querySelector('input');input.value=set.weight_kg==null?'':String(Number((set.weight_kg/0.45359237).toFixed(4)));input.addEventListener('input',()=>{set.weight_kg=input.value===''?null:Number(input.value)*0.45359237;});}return wrap;}
+  function rowMotion(row,adding,finish){const height=row.getBoundingClientRect().height;const a=FormMotion.play(row,adding?[{height:'0px',opacity:0},{height:height+'px',opacity:1}]:[{height:height+'px',opacity:1},{height:'0px',opacity:0}],'standard','standard');if(a){row.style.overflow='hidden';a.finished.then(()=>{row.style.overflow='';finish?.();},()=>{row.style.overflow='';finish?.();});}else finish?.();}
   function removeControl(label,icon,handler){const b=element('button');b.type='button';b.dataset.paperControl='';b.className='paper-remove';b.setAttribute('aria-label',label);b.append(FormIcons.create(icon));b.addEventListener('click',handler);return b;}
-  function removeItem(items,index,label){if(!editing||saving||closing)return;const [item]=items.splice(index,1);renumber(items);lastRemoval={items,index,item};status.textContent=label+' removed.';render();undo.focus({preventScroll:true});}
-  undo.addEventListener('click',()=>{if(!editing||!lastRemoval)return;const {items,index,item}=lastRemoval;items.splice(index,0,item);renumber(items);lastRemoval=null;status.textContent='Removal undone.';render();dialog.focus({preventScroll:true});});
+  function removeItem(items,index,label){if(!editing||saving||closing||pendingRow)return;const [item]=items.splice(index,1);renumber(items);lastRemoval={items,index,item};status.textContent=label+' removed.';render();undo.focus({preventScroll:true});}
+  undo.addEventListener('click',()=>{if(!editing||!lastRemoval||pendingRow)return;const {items,index,item}=lastRemoval;items.splice(index,0,item);renumber(items);lastRemoval=null;status.textContent='Removal undone.';render();const restored=body.querySelectorAll('.paper-set-rows')[draft.exercises.findIndex(e=>e.sets===items)];if(restored?.children[index])rowMotion(restored.children[index],true);dialog.focus({preventScroll:true});});
   function field(label, object, key, {step, integer, required, multiline, values, compact} = {}) {
     const wrapper = element('label');
     const caption = element('span', label);
@@ -142,7 +156,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     heading.replaceChildren(field('Routine name',draft,'title',{required:true,compact:true}));
     titleToggle.textContent=FormMuscles.cleanTitle(draft.title);
     const muscleInfo=FormMuscles.summarize(draft),groups=muscleInfo.groups.join(', ');muscles.textContent=groups+(muscleInfo.unknown?(groups?' · ':'')+'Unclassified':'');
-    body.replaceChildren();
+    dismissMenu();body.replaceChildren();
     const description=element('details');
     description.className='paper-advanced';
     description.append(element('summary','Routine details'),field('Description',draft,'description',{multiline:true}));
@@ -160,37 +174,27 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
       const bar=element('div');bar.className='paper-exercise-bar';
       const name=field('Exercise name',exercise,'title',{required:true,compact:true});
       bar.append(name,removeControl('Remove exercise: '+FormMuscles.cleanTitle(exercise.title),'trash-2',()=>removeItem(draft.exercises,exerciseIndex,'Exercise')));section.append(bar);
+      const settings=element('div');settings.className='paper-exercise-settings';
+      const rest=miniButton(formatRest(exercise.rest_seconds),null,()=>timerMenu(rest,exercise));rest.prepend(FormIcons.create('timer'));rest.setAttribute('aria-label','Rest timer');rest.setAttribute('aria-haspopup','dialog');rest.disabled=!editing;
+      const note=miniButton(exercise.notes?'Note':'Add note',null,()=>{if(openNotes.has(exercise))openNotes.delete(exercise);else openNotes.add(exercise);notes.hidden=!openNotes.has(exercise);note.setAttribute('aria-expanded',String(!notes.hidden));});note.prepend(FormIcons.create('notebook-pen'));note.setAttribute('aria-expanded',String(openNotes.has(exercise)));settings.append(rest,note);section.append(settings);
+      const notes=field('Exercise note',exercise,'notes',{multiline:true});notes.className='paper-inline-note';notes.hidden=!openNotes.has(exercise);section.append(notes);
+      const unit=exercise.weight_unit==='lb'?'lb':'kg',range=rangeMode(exercise);
       const labels=element('div');labels.className='paper-table-row paper-table-head';
-      for(const label of ['Set','kg','Reps','Rest'])labels.append(element('span',label));
-      labels.append(element('span'));section.append(labels);
-      const rests=[];
+      const unitButton=miniButton(unit,'chevron-down',()=>showMenu(unitButton,192,panel=>{for(const [v,label] of [['default','Default (kg)'],['kg','Kilograms'],['lb','Pounds']])choose(panel,label,(exercise.weight_unit??'default')===v,()=>{exercise.weight_unit=v;render();});}));
+      const repButton=miniButton(range?'Range':'Reps','chevron-down',()=>showMenu(repButton,176,panel=>{for(const [v,label] of [['single','Reps'],['range','Rep range']])choose(panel,label,(range?'range':'single')===v,()=>{exercise.rep_mode=v;if(v==='range'){for(const s of exercise.sets)if(!s.rep_range||s.rep_range.start==null||s.rep_range.end==null)s.rep_range={start:s.reps??null,end:s.reps??null};}else{for(const s of exercise.sets)if(s.reps==null&&s.rep_range?.start!=null)s.reps=s.rep_range.start;}render();});}));
+      unitButton.disabled=repButton.disabled=!editing;labels.append(element('span','Set'),unitButton,repButton,element('span'));section.append(labels);
+      const rows=element('div');rows.className='paper-set-rows';section.append(rows);
       for(const [setIndex,set] of exercise.sets.entries()){
         if(!set||typeof set!=='object'||Array.isArray(set))continue;
-        const row=element('div');row.className='paper-table-row';
-        const advanced=element('details');advanced.className='paper-set-details';
-        const toggle=element('summary',String(setIndex+1));toggle.setAttribute('aria-label','Set '+(setIndex+1)+' options');
-        advanced.append(toggle);
-        row.append(advanced,
-          field('Weight (kg)',set,'weight_kg',{step:'any',compact:true}),
-          field('Reps',set,'reps',{integer:true,compact:true}));
-        const rest=field('Rest (seconds)',exercise,'rest_seconds',{integer:true,compact:true});
-        const restInput=rest.querySelector('input');rests.push(restInput);
-        restInput.addEventListener('input',()=>{for(const peer of rests)if(peer!==restInput)peer.value=restInput.value;});
-        row.append(rest,removeControl('Remove set '+(setIndex+1),'x',()=>removeItem(exercise.sets,setIndex,'Set')));section.append(row);
-        
-        const fields=element('div');fields.className='routine-paper-set';
-        fields.append(field('Type',set,'type',{values:['normal','warmup','dropset','failure']}));
-        if(!set.rep_range||typeof set.rep_range!=='object'){
-          const originalRange=set.rep_range,range={start:null,end:null};
-          appendRange(fields,range,()=>{if(range.start!==null||range.end!==null)set.rep_range=range;else if(originalRange===undefined)delete set.rep_range;else set.rep_range=originalRange;});
-        }else appendRange(fields,set.rep_range);
-        fields.append(field('Distance (m)',set,'distance_meters',{step:'any'}),field('Time (seconds)',set,'duration_seconds',{integer:true}));
-        const panel=element('div');panel.className='paper-set-panel';panel.append(fields);
-        advanced.append(panel);
-        advanced.addEventListener('toggle',()=>{if(advanced.open){for(const peer of body.querySelectorAll('.paper-set-details[open]'))if(peer!==advanced)peer.open=false;}});
+        const row=element('div');row.className='paper-table-row';row.dataset.setIndex=String(setIndex);
+        const type=set.type??'normal',symbol={warmup:'W',failure:'F',dropset:'D'}[type]??String(setIndex+1);
+        const toggle=miniButton(symbol,null,()=>showMenu(toggle,206,panel=>{for(const [v,label,mark] of [['warmup','Warm-up','W'],['normal','Normal',String(setIndex+1)],['failure','Failure','F'],['dropset','Drop set','D']])choose(panel,label,type===v,()=>{set.type=v;render();},mark,v);const advanced=element('details');advanced.className='paper-mini-advanced';advanced.append(element('summary','More fields'),field('Distance (m)',set,'distance_meters',{step:'any'}),field('Time (seconds)',set,'duration_seconds',{integer:true}));panel.append(advanced);}));
+        toggle.dataset.setType=type;toggle.classList.add('paper-set-number');toggle.disabled=!editing;toggle.setAttribute('aria-label','Set '+(setIndex+1)+' type');
+        row.append(toggle,weightField(set,unit));
+        if(range){const rangeFields=element('div');rangeFields.className='paper-range';const values=set.rep_range&&typeof set.rep_range==='object'?set.rep_range:{start:set.reps??null,end:set.reps??null};for(const [label,key] of [['Minimum reps','start'],['Maximum reps','end']]){const wrap=field(label,values,key,{integer:true,compact:true});wrap.addEventListener('input',()=>{set.rep_range=values;});if(key==='end')rangeFields.append(element('span','–'));rangeFields.append(wrap);}row.append(rangeFields);}else row.append(field('Reps',set,'reps',{integer:true,compact:true}));
+        row.append(removeControl('Remove set '+(setIndex+1),'x',()=>{if(pendingRow||!editing)return;pendingRow=true;row.inert=true;rowMotion(row,false,()=>{pendingRow=false;if(editing&&!closing)removeItem(exercise.sets,setIndex,'Set');});}));rows.append(row);
       }
-      const addSet=action('Add set',()=>{exercise.sets.push({index:exercise.sets.length,type:'normal',weight_kg:null,reps:null});render();body.querySelectorAll('[data-add-set]')[exerciseIndex].focus();});
-      const notes=element('details');notes.className='paper-notes';notes.append(element('summary','Exercise notes'),field('Notes',exercise,'notes',{multiline:true}));description.append(notes);
+      const addSet=action('Add set',()=>{if(pendingRow)return;const prev=exercise.sets.at(-1);const next={index:exercise.sets.length,type:'normal',weight_kg:prev?.weight_kg??null,reps:prev?.reps??null};if(range&&prev?.rep_range)next.rep_range=copy(prev.rep_range);exercise.sets.push(next);render();const target=body.querySelectorAll('.paper-exercise')[exerciseIndex];const row=target.querySelector('.paper-set-rows').lastElementChild;if(row)rowMotion(row,true);target.querySelector('[data-add-set]').focus({preventScroll:true});});
       addSet.dataset.addSet='';delete addSet.dataset.surface;delete addSet.dataset.size;delete addSet.dataset.variant;addSet.prepend(FormIcons.create('plus'));section.append(addSet);body.append(section);
     }
     body.append(description);
@@ -214,6 +218,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
       input.tabIndex = editing ? 0 : -1;
     }
     for (const button of dialog.querySelectorAll('[data-paper-control]')) button.disabled = !editing;
+    for(const button of body.querySelectorAll('.paper-mini-trigger'))if(!button.hasAttribute('aria-expanded')||button.getAttribute('aria-label')==='Rest timer')button.disabled=!editing;
     edit.disabled = editing;
     close.disabled = editing;
     bottom.disabled=!editing;
@@ -224,6 +229,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   }
 
   function discard() {
+    if(pendingRow)return;dismissMenu();openNotes.clear();
     draft = copy(original);
     lastRemoval=null;
     editing = false;
@@ -234,11 +240,11 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
 
   edit.addEventListener('click', () => {
     editing = true;
-    applyMode();
+    render();
     dialog.focus({preventScroll: true});
     FormMotion.play(body, [{opacity: 0.9}, {opacity: 1}], 'standard', 'standard');
   });
-  bottom.addEventListener('click',()=>{if(!editing)return;draft.exercises.push({index:draft.exercises.length,title:'',notes:'',sets:[]});render();body.querySelector('.paper-exercise:last-of-type .paper-exercise-bar input').focus();});
+  bottom.addEventListener('click',()=>{if(!editing||pendingRow)return;draft.exercises.push({index:draft.exercises.length,title:'',notes:'',sets:[]});render();body.querySelector('.paper-exercise:last-of-type .paper-exercise-bar input').focus();});
   cancel.addEventListener('click', discard);
   close.addEventListener('click', collapse);
   titleToggle.addEventListener('click',()=>{if(!editing)collapse();});
@@ -249,6 +255,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     if(editing)discard();else collapse();
   });
   dialog.addEventListener('close', () => {
+    dismissMenu();openNotes.clear();
     FormMotion.cancel(dialog);
     FormMotion.cancel(body);
     reserve(false);
@@ -260,7 +267,8 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!editing || saving) return;
+    if (!editing || saving || pendingRow) return;
+    dismissMenu();
     for (const input of dialog.querySelectorAll('input[required]')) validateTitle(input);
     if (!form.reportValidity()) return;
     draft.title=FormMuscles.cleanTitle(draft.title);
@@ -268,7 +276,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     for (const exercise of draft.exercises) {
       if (exercise.sets.some(set => {
         const range = set?.rep_range;
-        return range && ((range.start == null) !== (range.end == null) || range.start > range.end);
+        return rangeMode(exercise) && range && ((range.start == null) !== (range.end == null) || range.start > range.end);
       })) {
         status.textContent = 'Enter both rep range limits in increasing order, or leave both blank.';
         return;
@@ -306,6 +314,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     sourceCard=trigger?.closest('.routine-card')||null;
     const from=sourceCard?.getBoundingClientRect();
     original = routine;
+    openNotes.clear();pendingRow=false;
     lastRemoval=null;
     draft = copy(routine);
     opener = trigger;
