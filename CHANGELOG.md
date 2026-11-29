@@ -672,3 +672,6 @@ Compact period select in card header, date navigation, trackless 8px comparison 
 
 ## Build 206 — Training Intelligence
 Selected metric identity and actual period change above two full-width, trackless comparison bars, 18 CSS px high with 9px ends; labels and values above each bar. Previous bar uses 22% semantic opacity; both scale against the larger actual total. Neutral metric selection surface with semantic outline and existing Obsidian override. Compact caption labels, date navigation and history retained. Shared typography, analytics, motion, hardware and storage unchanged. Browser acceptance pending.
+
+## Build 207 — One-tap Training period selection
+Replace header dropdown with full-width Week, Month, Year segmented control above date navigation. Shared SVG button track and sliding selection surface use FORM Motion selection; selected option exposes aria-pressed, resizing recalibrates the indicator, same-period taps retain date offset. Preserve existing period calculations, date navigation, data and Duo hardware. Browser acceptance pending.
