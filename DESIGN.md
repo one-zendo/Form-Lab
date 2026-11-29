@@ -401,3 +401,8 @@ Register missing chevron-up in shared icon catalog; previous expansion threw bef
 
 ## Build 198 · Active workout
 Stationary title and Finish, independently scrolling shared exercise cards, compact set inputs, completion check and stationary rest controls. Existing hardware and layout tokens remain unchanged. Browser and physical acceptance pending.
+
+
+## Build 199 — Training and routine performance
+
+Training offers six metrics and calendar period comparisons. Expanded routines show session-specific Volume, Reps and Duration using stable routine IDs, with selectable date ranges. Unlinked historical sessions are not attributed by title. Header blur is deferred. Browser and deployment acceptance remain pending.
