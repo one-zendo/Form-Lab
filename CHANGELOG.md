@@ -654,3 +654,6 @@ Training offers six metrics and calendar period comparisons. Expanded routines s
 
 ## Build 200
 Extract Training card UI, repair icon and selection-track initialization, use shared surfaces and animate comparison widths. Browser verification pending.
+
+## Build 201
+Compact Training card with comparison above metric grid, shared selection fill and reduced spacing. Browser acceptance pending.

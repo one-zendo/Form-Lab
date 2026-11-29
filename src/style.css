@@ -379,8 +379,8 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .training-nav small{text-align:center}
 .training-compare,.training-metrics{display:grid;gap:var(--space-associated)}
 .training-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
-.training-tile[data-variant=selection]{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:88px;padding:var(--space-content);gap:var(--space-associated);text-align:left;--button-fill:var(--surface);--button-stroke:var(--outline);color:var(--ink)}
-.training-tile[data-variant=selection][aria-pressed=true]{--button-fill:var(--surface);--button-stroke:var(--training-accent)}
+.training-tile[data-variant=selection]{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:64px;padding:var(--space-associated);gap:var(--space-related);text-align:left;--button-fill:transparent;--button-stroke:none;color:var(--ink)}
+.training-tile[data-variant=selection][aria-pressed=true]{--button-fill:var(--selected);--button-stroke:none}
 .training-tile-head{width:100%;justify-content:flex-start;min-width:0;gap:var(--space-related)}
 .training-symbol{width:18px;height:18px;flex:none;color:var(--training-accent)}
 .training-mark{margin-inline-start:auto;color:var(--training-accent)}
@@ -388,3 +388,15 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .training-number{font-variant-numeric:tabular-nums;font-size:1.25em}
 .training-bar-track{background:var(--line);border-radius:5px;overflow:hidden}
 .training-bar{height:10px;background:var(--training-bar-color);border-radius:5px}
+
+/* Build 201 compact Training layout */
+#performance-card[data-content-stack]{gap:var(--space-associated)}
+#performance-card #performance-value[hidden],#performance-card .training-period:has(#period-select[hidden]){display:none}
+.training-comparison-heading,.training-tile-values{display:flex;align-items:center;justify-content:space-between;gap:var(--space-related);width:100%;min-width:0}
+.training-comparison-heading #performance-total-label{font:var(--type-secondary);color:var(--ink)}
+.training-comparison-heading #performance-change{font:var(--type-caption)}
+.training-bar-row{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,auto);align-items:center;gap:var(--space-associated)}
+.training-bar-label{min-width:4.5em}
+.training-bar-row>strong{font:var(--type-caption);font-variant-numeric:tabular-nums;text-align:end}
+.training-tile-values{flex-wrap:wrap}
+.training-metrics{gap:var(--space-related);padding-block:var(--space-related);border-block-start:1px solid var(--line)}

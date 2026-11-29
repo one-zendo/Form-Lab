@@ -409,3 +409,6 @@ Training offers six metrics and calendar period comparisons. Expanded routines s
 
 ## Build 200 · Training card
 Two-column metric selection, shared SVG button paint, semantic theme colors, 8px tile gap, 12px content inset, 10px comparison bars and shared motion. Existing hardware references unchanged. Browser acceptance pending.
+
+## Build 201 · Compact Training
+Comparison above borderless two-column metric grid; selected shared SVG fill only. 64 CSS px minimum cell height, shared 8px inset and 4px internal gap. Inline comparison bars and values; hide redundant headline. Retain calendar navigation and existing analytics and geometry. Browser acceptance pending.
