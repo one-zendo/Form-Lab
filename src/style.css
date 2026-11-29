@@ -146,7 +146,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .routine-card-header,.routine-actions{display:grid;grid-template-columns:minmax(0,1fr) calc(2 * var(--target) + var(--space-related));column-gap:var(--space-content);align-items:center;min-width:0}
 .routine-open{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;text-align:start;padding:0;min-width:0;min-height:var(--target);width:100%}.routine-open h3{text-align:start}
 .routine-card h3{margin:0;font:var(--type-card-title);overflow-wrap:anywhere}
-.routine-header-controls{display:flex;gap:var(--space-related);align-items:center}
+.routine-header-controls{display:flex;gap:var(--space-related);align-items:center;justify-content:flex-end}
 .routine-header-control{display:grid;place-items:center;width:var(--target);height:var(--target);padding:0}
 .routine-header-control>svg,.routine-actions button>svg[data-lucide]{width:var(--icon-card);height:var(--icon-card);flex:none}
 .routine-information{display:grid;gap:var(--space-related);min-width:0}
@@ -163,28 +163,28 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #routine-paper[data-collapsing=true]{pointer-events:none}
 #routine-paper[data-collapsing=true] .routine-paper-content{opacity:0;transition:opacity var(--duration-quick) var(--ease-standard)}
 #routine-paper>form{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:var(--space-associated);height:100%;min-height:0;min-width:0;overflow:hidden}
-.routine-paper-bar{display:grid;grid-template-columns:minmax(0,1fr) 64px var(--target);gap:var(--space-related);align-items:center;min-height:var(--target)}
-.paper-heading,.paper-heading h2{min-width:0;margin:0}
-.paper-mode-slot{display:grid;place-items:center;min-width:0}
+.routine-paper-bar{display:grid;grid-template-columns:minmax(0,1fr) var(--target) var(--target);gap:var(--space-related);align-items:center;min-height:var(--target)}
+.paper-heading,.paper-heading h2{min-width:0;margin:0}.paper-heading [data-paper-title-toggle]{display:flex;align-items:center;justify-content:flex-start;text-align:start;width:100%;min-width:0;min-height:var(--target);padding:0;font:var(--type-card-title);overflow-wrap:anywhere}.paper-heading [hidden]{display:none!important}#routine-paper[data-editing=true] .paper-heading{padding-inline-end:20px}
+.paper-mode-slot{display:grid;place-items:center;min-width:0;position:relative}
 .paper-mode-slot>button{grid-area:1/1;display:grid;place-items:center;width:var(--target);height:var(--target);min-height:var(--target);padding:0}
-#routine-paper [data-paper-save]{width:64px;font:500 .875rem/1.42857143 var(--font-family);color:var(--surface);--button-fill:var(--ink);--button-stroke:var(--ink)}
+#routine-paper [data-paper-save]{width:64px;position:absolute;right:0;top:0;font:500 .875rem/1.42857143 var(--font-family);color:var(--surface);--button-fill:var(--ink);--button-stroke:var(--ink)}
 #routine-paper [data-paper-save]>span{position:relative;z-index:1}
 .routine-paper-bar svg[data-lucide],.routine-paper-footer svg[data-lucide],.paper-exercise-options svg[data-lucide],[data-add-set] svg[data-lucide]{width:var(--icon-card);height:var(--icon-card);flex:none}
 .paper-muscles{font:var(--type-caption);color:var(--muted);min-width:0}
-.routine-paper-content{display:flex;flex-direction:column;gap:var(--space-section);min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.routine-paper-content[data-content-stack]{display:flex;flex-direction:column;gap:var(--space-section);min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
 .routine-paper-content::-webkit-scrollbar{display:none}
 .routine-paper-footer{display:grid;gap:var(--space-related);min-width:0}
 .routine-paper-footer [role=status]:empty{display:none}
 .routine-paper-footer [data-paper-bottom]{width:100%;height:var(--standard)}
 #routine-paper[data-editing=true] [data-paper-bottom]{--button-fill:var(--surface);--button-stroke:var(--outline);color:var(--ink)}
-.paper-exercise{display:grid;gap:var(--space-related);border-top:var(--outline-width) solid var(--outline);padding-top:var(--space-content);min-width:0;flex:none}
+.paper-exercise{position:relative;isolation:isolate;display:grid;gap:var(--space-related);padding:var(--space-associated);min-width:0;flex:none}.paper-exercise::before{content:"";position:absolute;inset:0;border:var(--outline-width) solid transparent;border-radius:var(--button-radius);pointer-events:none;transition:border-color var(--duration-standard) var(--ease-standard)}#routine-paper[data-editing=true] .paper-exercise::before{border-color:var(--outline)}
 .paper-exercise-bar{display:grid;grid-template-columns:minmax(0,1fr) var(--target);gap:var(--space-related);align-items:center}
 .paper-exercise-options{position:relative;min-width:0}
 .paper-exercise-options summary,.paper-set-details>summary{display:grid;place-items:center;min-height:var(--target);list-style:none;cursor:pointer}
 .paper-exercise-options summary::-webkit-details-marker,.paper-set-details>summary::-webkit-details-marker{display:none}
 .paper-options-body,.paper-set-panel{position:absolute;z-index:4;background:var(--surface);outline:var(--outline-width) solid var(--outline);padding:var(--space-associated);display:grid;gap:var(--space-associated);max-height:min(50dvh,24rem);overflow:auto}
 .paper-options-body{right:0;top:100%;width:min(220px,65vw)}
-.paper-table-row{position:relative;display:grid;grid-template-columns:minmax(var(--target),.55fr) repeat(3,minmax(var(--target),1fr));align-items:center;gap:var(--space-related);text-align:center;font:var(--type-secondary)}
+.paper-table-row{position:relative;display:grid;grid-template-columns:minmax(var(--target),.55fr) repeat(3,minmax(var(--target),1fr)) var(--target);align-items:center;gap:var(--space-related);text-align:center;font:var(--type-secondary)}
 .paper-table-head{color:var(--muted);font:var(--type-caption)}
 .paper-set-details{min-width:0}
 .paper-set-details>summary{font:var(--type-secondary)}
@@ -203,7 +203,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #routine-paper[data-editing=false] [data-paper-control],#routine-paper[data-editing=true] [data-paper-edit],#routine-paper[data-editing=true] [data-paper-close]{visibility:hidden}
 #routine-paper[data-editing=false] :is(.paper-exercise-options,.paper-set-details>summary){pointer-events:none}
 #routine-paper[data-editing=false] .paper-exercise-options{visibility:hidden}
-#routine-paper[data-editing=false] :is(.paper-advanced,[data-add-set]){display:none}
+#routine-paper[data-editing=false] .paper-advanced{display:none}#routine-paper [data-add-set]{min-height:var(--target)}
 #routine-paper [data-add-set]{display:flex;align-items:center;justify-content:center;gap:var(--space-related);font:var(--type-caption);color:var(--muted);padding:0}
 .paper-advanced{min-width:0;flex:none}
 .paper-advanced summary{font:var(--type-caption);color:var(--muted);cursor:pointer}
@@ -217,3 +217,6 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #shell[data-routine-input=pointer] :is(.routine-open,.routine-header-control):focus-visible{outline:none}
 #shell[data-routine-input=pointer] #routine-paper :is(button,input,summary):focus-visible{outline:none}
 #shell[data-routine-input=pointer] #routine-paper button:focus-visible>.form-surface>.form-focus{display:none}
+
+/* Build 169 shared header and direct draft deletion. */
+.paper-remove{display:grid;place-items:center;width:var(--target);height:var(--target);padding:0;color:var(--destructive-ink);transition:opacity var(--duration-standard) var(--ease-standard)}.paper-remove svg[data-lucide]{width:var(--icon-card);height:var(--icon-card)}.paper-feedback{display:flex;align-items:center;justify-content:space-between;gap:var(--space-related)}.paper-feedback:has([role=status]:empty):has([data-paper-undo][hidden]){display:none}.paper-feedback [data-paper-undo]{font:var(--type-caption);color:var(--focus-color);padding:0}.paper-feedback [hidden]{display:none}.paper-notes{margin-block-start:var(--space-associated)}#routine-paper[data-editing=false] .paper-remove{opacity:0}#routine-paper[data-collapsing=true] .paper-heading{pointer-events:none}#shell[data-routine-input=pointer] #routine-paper [data-paper-title-toggle]:focus-visible{outline:none}@media(prefers-reduced-motion:reduce){.paper-remove,.paper-exercise::before{transition:none}}

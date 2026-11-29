@@ -67,7 +67,7 @@ function renderRoutines(focusId){
     header.className='routine-card-header';
     const names=node('button');
     names.type='button';names.className='routine-open';
-    names.setAttribute('aria-label','Open routine: '+info.title);
+    names.setAttribute('aria-label','Open routine: '+info.title);names.setAttribute('aria-expanded','false');
     names.addEventListener('click',()=>showRoutine(routine,names));
     if(routine.id===focusId)replacement=names;
     const title=node('h3',info.title);
@@ -78,7 +78,7 @@ function renderRoutines(focusId){
     names.append(title);
     const icon=FormIcons.create;
     const controls=node('div');controls.className='routine-header-controls';
-    for(const [label,symbol,editing] of [['Edit routine: ','pencil',true],['Expand routine: ','chevron-right',false]]){
+    for(const [label,symbol,editing] of [['Expand routine: ','chevron-right',false]]){
       const control=node('button');control.type='button';control.className='routine-header-control';
       control.setAttribute('aria-label',label+info.title);control.append(icon(symbol));
       control.addEventListener('click',()=>showRoutine(routine,control,editing));controls.append(control);

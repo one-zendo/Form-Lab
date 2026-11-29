@@ -65,6 +65,9 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   const form = dialog.querySelector('form');
   const body = dialog.querySelector('.routine-paper-content');
   const heading = dialog.querySelector('h2');
+  const titleToggle=dialog.querySelector('[data-paper-title-toggle]');
+  const undo=dialog.querySelector('[data-paper-undo]');
+  let lastRemoval=null;
   const muscles = dialog.querySelector('[data-paper-muscles]');
   const bottom = dialog.querySelector('[data-paper-bottom]');
   const edit = dialog.querySelector('[data-paper-edit]');
@@ -81,7 +84,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   function reserve(open){if(!sourceCard?.isConnected)return;const before=cardRects();if(open){sourceCard.style.setProperty('--paper-reserved-height',dialog.getBoundingClientRect().height+'px');sourceCard.dataset.paperExpanded='true';}else{delete sourceCard.dataset.paperExpanded;sourceCard.style.removeProperty('--paper-reserved-height');}moveCards(before);}
   function bounds(rect){return {left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',right:'auto',bottom:'auto'};}
   function morph(from,to){if(!from||!to||!from.width||!from.height||!to.width||!to.height)return null;return FormMotion.play(dialog,[bounds(from),bounds(to)],'extended','standard');}
-  function collapse(){if(closing||saving||!dialog.open)return;closing=true;const from=dialog.getBoundingClientRect();reserve(false);const target=sourceCard?.isConnected?sourceCard.getBoundingClientRect():null;dialog.dataset.collapsing='true';shell.removeAttribute('data-paper-open');const motion=morph(from,target);const finish=()=>{if(dialog.open)dialog.close();};if(motion)motion.finished.then(finish,finish);else finish();}
+  function collapse(){if(closing||saving||!dialog.open)return;closing=true;const from=dialog.getBoundingClientRect();reserve(false);const target=sourceCard?.isConnected?sourceCard.getBoundingClientRect():null;dialog.dataset.collapsing='true';shell.removeAttribute('data-paper-open');FormMotion.play(edit,[{opacity:1},{opacity:0}],'extended','standard');FormMotion.play(close.querySelector('svg'),[{transform:'rotate(0deg)'},{transform:'rotate(-90deg)'}],'extended','standard');const motion=morph(from,target);const finish=()=>{if(dialog.open)dialog.close();};if(motion)motion.finished.then(finish,finish);else finish();}
   addEventListener('labgeometry',()=>{if(dialog.open&&!closing){fitPaper();if(sourceCard?.isConnected)reserve(true);}});
   function element(tag, text) {
     const node = document.createElement(tag);
@@ -100,6 +103,9 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     return button;
   }
 
+  function removeControl(label,icon,handler){const b=element('button');b.type='button';b.dataset.paperControl='';b.className='paper-remove';b.setAttribute('aria-label',label);b.append(FormIcons.create(icon));b.addEventListener('click',handler);return b;}
+  function removeItem(items,index,label){if(!editing||saving||closing)return;const [item]=items.splice(index,1);renumber(items);lastRemoval={items,index,item};status.textContent=label+' removed.';render();undo.focus({preventScroll:true});}
+  undo.addEventListener('click',()=>{if(!editing||!lastRemoval)return;const {items,index,item}=lastRemoval;items.splice(index,0,item);renumber(items);lastRemoval=null;status.textContent='Removal undone.';render();dialog.focus({preventScroll:true});});
   function field(label, object, key, {step, integer, required, multiline, values, compact} = {}) {
     const wrapper = element('label');
     const caption = element('span', label);
@@ -134,6 +140,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
 
   function render() {
     heading.replaceChildren(field('Routine name',draft,'title',{required:true,compact:true}));
+    titleToggle.textContent=FormMuscles.cleanTitle(draft.title);
     muscles.textContent=FormMuscles.summarize(draft).groups.join(', ');
     body.replaceChildren();
     const description=element('details');
@@ -152,16 +159,10 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
       section.className='paper-exercise';
       const bar=element('div');bar.className='paper-exercise-bar';
       const name=field('Exercise name',exercise,'title',{required:true,compact:true});
-      const options=element('details');options.className='paper-exercise-options';
-      const summary=element('summary');summary.setAttribute('aria-label','Exercise options');summary.append(FormIcons.create('ellipsis'));
-      options.append(summary);
-      const extra=element('div');extra.className='paper-options-body';
-      extra.append(field('Notes',exercise,'notes',{multiline:true}),
-        action('Remove exercise',()=>{draft.exercises.splice(exerciseIndex,1);renumber(draft.exercises);render();bottom.focus();},true));
-      options.append(extra);bar.append(name,options);section.append(bar);
+      bar.append(name,removeControl('Remove exercise: '+FormMuscles.cleanTitle(exercise.title),'trash-2',()=>removeItem(draft.exercises,exerciseIndex,'Exercise')));section.append(bar);
       const labels=element('div');labels.className='paper-table-row paper-table-head';
       for(const label of ['Set','kg','Reps','Rest'])labels.append(element('span',label));
-      section.append(labels);
+      labels.append(element('span'));section.append(labels);
       const rests=[];
       for(const [setIndex,set] of exercise.sets.entries()){
         if(!set||typeof set!=='object'||Array.isArray(set))continue;
@@ -175,7 +176,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
         const rest=field('Rest (seconds)',exercise,'rest_seconds',{integer:true,compact:true});
         const restInput=rest.querySelector('input');rests.push(restInput);
         restInput.addEventListener('input',()=>{for(const peer of rests)if(peer!==restInput)peer.value=restInput.value;});
-        row.append(rest);section.append(row);
+        row.append(rest,removeControl('Remove set '+(setIndex+1),'x',()=>removeItem(exercise.sets,setIndex,'Set')));section.append(row);
         
         const fields=element('div');fields.className='routine-paper-set';
         fields.append(field('Type',set,'type',{values:['normal','warmup','dropset','failure']}));
@@ -184,11 +185,12 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
           appendRange(fields,range,()=>{if(range.start!==null||range.end!==null)set.rep_range=range;else if(originalRange===undefined)delete set.rep_range;else set.rep_range=originalRange;});
         }else appendRange(fields,set.rep_range);
         fields.append(field('Distance (m)',set,'distance_meters',{step:'any'}),field('Time (seconds)',set,'duration_seconds',{integer:true}));
-        const panel=element('div');panel.className='paper-set-panel';panel.append(fields,action('Remove set',()=>{exercise.sets.splice(setIndex,1);renumber(exercise.sets);render();body.querySelectorAll('[data-add-set]')[exerciseIndex].focus();},true));
+        const panel=element('div');panel.className='paper-set-panel';panel.append(fields);
         advanced.append(panel);
         advanced.addEventListener('toggle',()=>{if(advanced.open){for(const peer of body.querySelectorAll('.paper-set-details[open]'))if(peer!==advanced)peer.open=false;}});
       }
       const addSet=action('Add set',()=>{exercise.sets.push({index:exercise.sets.length,type:'normal',weight_kg:null,reps:null});render();body.querySelectorAll('[data-add-set]')[exerciseIndex].focus();});
+      const notes=element('details');notes.className='paper-notes';notes.append(element('summary','Exercise notes'),field('Notes',exercise,'notes',{multiline:true}));description.append(notes);
       addSet.dataset.addSet='';delete addSet.dataset.surface;delete addSet.dataset.size;delete addSet.dataset.variant;addSet.prepend(FormIcons.create('plus'));section.append(addSet);body.append(section);
     }
     body.append(description);
@@ -205,6 +207,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
 
   function applyMode() {
     dialog.dataset.editing = String(editing);
+    titleToggle.hidden=editing;heading.hidden=!editing;titleToggle.setAttribute('aria-label','Collapse routine: '+FormMuscles.cleanTitle(draft.title));undo.hidden=!editing||!lastRemoval;
     for (const input of dialog.querySelectorAll('input, textarea, select')) {
       input.readOnly = !editing;
       if (input.tagName === 'SELECT') input.disabled = !editing;
@@ -222,6 +225,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
 
   function discard() {
     draft = copy(original);
+    lastRemoval=null;
     editing = false;
     status.textContent = '';
     render();
@@ -232,11 +236,13 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     editing = true;
     applyMode();
     dialog.focus({preventScroll: true});
-    FormMotion.play(body, [{opacity: 0.75}, {opacity: 1}], 'quick', 'standard');
+    FormMotion.play(body, [{opacity: 0.9}, {opacity: 1}], 'standard', 'standard');
   });
   bottom.addEventListener('click',()=>{if(!editing)return;draft.exercises.push({index:draft.exercises.length,title:'',notes:'',sets:[]});render();body.querySelector('.paper-exercise:last-of-type .paper-exercise-bar input').focus();});
   cancel.addEventListener('click', discard);
   close.addEventListener('click', collapse);
+  titleToggle.addEventListener('click',()=>{if(!editing)collapse();});
+  dialog.querySelector('.routine-paper-bar').addEventListener('click',event=>{if(!editing&&!event.target.closest('button,input,summary'))collapse();});
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
     if(saving||closing)return;
@@ -300,6 +306,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     sourceCard=trigger?.closest('.routine-card')||null;
     const from=sourceCard?.getBoundingClientRect();
     original = routine;
+    lastRemoval=null;
     draft = copy(routine);
     opener = trigger;
     editing = Boolean(initialEditing);
@@ -313,6 +320,8 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     reserve(true);
     shell.dataset.paperOpen='true';
     morph(from,to);
+    FormMotion.play(edit,[{opacity:0},{opacity:1}],'extended','standard');
+    FormMotion.play(close.querySelector('svg'),[{transform:'rotate(-90deg)'},{transform:'rotate(0deg)'}],'extended','standard');
   };
 }
 
