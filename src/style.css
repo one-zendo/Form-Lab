@@ -252,3 +252,27 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .paper-table-row:has(.paper-set-details[open]){z-index:4}
 .paper-set-panel{position:absolute;inset-inline:0;top:100%;max-height:min(50dvh,24rem);overflow:auto;padding:var(--inset);background:var(--surface);outline:var(--outline-width) solid var(--outline);text-align:start;display:grid;gap:var(--space-associated)}
 .paper-set-details:not([open])>.paper-set-panel{display:none}
+
+/* Build 166: approved shared routine header and compact editing fields. */
+.routine-card-header{align-items:center;gap:var(--space-related)}
+.routine-card-header>.routine-open{align-self:center;min-height:var(--target)}
+.routine-card-header>.routine-header-controls{display:flex;align-items:center;gap:var(--space-related);flex:none}
+.routine-card-header .routine-header-control{width:var(--target);height:var(--target);min-width:var(--target);padding:0;align-self:center}
+.routine-counts{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-related);color:var(--muted);font:var(--type-caption)}
+.routine-card>small{display:block}
+#routine-paper>form{grid-template-rows:auto auto minmax(0,1fr) auto}
+.routine-paper-bar{min-height:var(--target);align-items:center}
+.routine-paper-bar .paper-mode-slot>button{width:var(--target);height:var(--target);min-height:var(--target)}
+.routine-paper-bar .paper-mode-slot:first-of-type{min-width:64px}
+.routine-paper-bar .paper-mode-slot:has([data-paper-save]){width:64px;justify-items:center}
+.routine-paper-bar .paper-mode-slot:has([data-paper-save])>[data-paper-save]{width:64px;height:var(--target);font:500 .875rem/1.42857143 var(--font-family)}
+#routine-paper .paper-heading input{font:var(--type-card-title);padding:0}
+.paper-muscles{color:var(--muted);min-width:0}
+.routine-paper-content{padding:0;gap:var(--space-section);min-height:0}
+.paper-exercise{padding-top:var(--space-content)}
+#routine-paper .paper-table-row .paper-cell{position:relative;min-height:var(--target)}
+#routine-paper[data-editing=true] .paper-table-row .paper-cell::before{content:"";position:absolute;inset:calc((var(--target) - var(--compact))/2) 0;background:var(--selected);border-radius:8px;pointer-events:none}
+#routine-paper[data-editing=true] .paper-table-row .paper-cell input{position:relative;background:transparent;min-height:var(--target);height:var(--target)}
+.paper-management{display:grid;gap:var(--space-related);margin-top:var(--space-associated)}
+/* Keep the description and add-set affordances in reserved slots across modes. */
+#routine-paper[data-editing=false] .paper-advanced{visibility:hidden}

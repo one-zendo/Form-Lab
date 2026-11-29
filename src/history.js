@@ -13,8 +13,8 @@ const empty=el('routine-empty');
 const routineStatus=el('routine-management-status');
 let managing=false;
 async function manage(routine,action,menuButton){
-  if(managing)return;
-  if(action==='delete'&&!window.confirm('Delete this routine? Workout history will be kept.'))return;
+  if(managing)return false;
+  if(action==='delete'&&!window.confirm('Delete this routine? Workout history will be kept.'))return false;
   managing=true;menuButton.disabled=true;routineStatus.textContent='';
   try{
     const commit=()=>FormRoutineEditor.manageRoutine({storage:localStorage,key,valid,fallback,original:routine,action,newId:action==='duplicate'?crypto.randomUUID():undefined});
@@ -23,8 +23,9 @@ async function manage(routine,action,menuButton){
     const focus=renderRoutines(result.focusId);
     (focus||el('workouts-dashboard')).focus({preventScroll:true});
     routineStatus.textContent=action==='delete'?'Routine deleted.':action==='duplicate'?'Routine duplicated.':'Routine moved.';
-  }catch(error){routineStatus.textContent=error.message||'Could not update routine.';menuButton.disabled=false;menuButton.focus();}
-  finally{managing=false;}
+    return true;
+  }catch(error){routineStatus.textContent=error.message||'Could not update routine.';menuButton.disabled=false;menuButton.focus();return false;}
+  finally{managing=false;if(menuButton.isConnected)menuButton.disabled=false;}
 }
 function closeMenus(except){
   for(const menu of grid.querySelectorAll('.routine-menu:not([hidden])'))if(menu!==except){menu.hidden=true;menu.previousElementSibling.setAttribute('aria-expanded','false');}
@@ -34,22 +35,23 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'){const menu=
 
 const openRoutine=FormRoutineEditor.connect({
   storage:localStorage,key,valid,fallback,
+  onManage(routine,action){return manage(routine,action,grid.querySelector('.routine-open')||el('workouts-dashboard'));},
   onSave(updated,id){
     data=updated;
     return renderRoutines(id);
   }
 });
 
-function showRoutine(routine, trigger){
+function showRoutine(routine, trigger, editing=false){
   const latest=readStoredTraining();
   if(!latest || JSON.stringify(latest.routines)===JSON.stringify(data.routines)){
-    openRoutine(routine,trigger);
+    openRoutine(routine,trigger,editing);
     return;
   }
   data=latest;
   const replacement=renderRoutines(routine.id);
   const current=data.routines.find(item=>item.id===routine.id);
-  if(replacement && current)openRoutine(current,replacement);
+  if(replacement && current)openRoutine(current,replacement,editing);
 }
 
 function renderRoutines(focusId){
@@ -78,33 +80,25 @@ function renderRoutines(focusId){
     const groups=info.groups.join(', ');
     const muscles=node('small',groups+(info.unknown?(groups?' · ':'')+'Unclassified':''));
     muscles.dataset.type='caption';
-    names.append(title,muscles);
-
-    const more=node('button');
-    more.type='button';
-    more.setAttribute('aria-label','Manage routine: '+info.title);
-    more.setAttribute('aria-expanded','false');
+    names.append(title);
     const icon=FormIcons.create;
-    more.append(icon('ellipsis'));
-    const management=node('div');management.className='routine-management';
-    const menu=node('div');menu.className='routine-menu';menu.hidden=true;menu.dataset.surface='card';
-    const position=data.routines.indexOf(routine);
-    for(const [action,label,disabled] of [['duplicate','Duplicate',false],['up','Move up',position===0],['down','Move down',position===data.routines.length-1],['delete','Delete',false]]){
-      const item=node('button',label);item.type='button';item.dataset.surface='button';item.dataset.variant=action==='delete'?'destructive':'secondary';item.dataset.size='compact';item.disabled=disabled;
-      item.addEventListener('click',()=>{closeMenus();manage(routine,action,more);});menu.append(item);
+    const controls=node('div');controls.className='routine-header-controls';
+    for(const [label,symbol,editing] of [['Edit routine: ','pencil',true],['Expand routine: ','chevron-down',false]]){
+      const control=node('button');control.type='button';control.className='routine-header-control';
+      control.setAttribute('aria-label',label+info.title);control.append(icon(symbol));
+      control.addEventListener('click',()=>showRoutine(routine,control,editing));controls.append(control);
     }
-    more.addEventListener('click',()=>{const opening=menu.hidden;closeMenus();menu.hidden=!opening;more.setAttribute('aria-expanded',String(opening));if(opening)menu.querySelector('button:not(:disabled)').focus();});
-    management.append(more,menu);
-    header.append(names,management);
+    header.append(names,controls);
     card.addEventListener('click',event=>{if(!event.target.closest('button,.routine-management'))showRoutine(routine,names);});
 
     const actions=node('div');
     actions.className='routine-actions';
     const counts=node('div');
-    counts.dataset.relatedStack='';
+    counts.className='routine-counts';
     for(const [count,singular,plural] of [[info.exercises,'exercise','exercises'],[info.sets,'set','sets']]){
       const detail=node('small',count+' '+(count===1?singular:plural));
       detail.dataset.type='caption';
+      if(counts.childNodes.length)counts.append(document.createTextNode(' · '));
       counts.append(detail);
     }
     const start=node('button');
@@ -114,7 +108,7 @@ function renderRoutines(focusId){
     start.disabled=true;
     start.append(icon('play'),document.createTextNode('Start'));
     actions.append(counts,start);
-    card.append(header,actions);
+    card.append(header,muscles,actions);
     return card;
   });
   grid.replaceChildren(...cards);

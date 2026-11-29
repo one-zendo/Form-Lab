@@ -530,3 +530,7 @@ Retain the full usable-shell modal, stationary edit geometry, and original routi
 
 ## Build 165 — Emoji-free routine editor names
 Reuse the shared title sanitizer in routine and exercise name fields in view and edit modes. Explicit Save persists sanitized names; opening or cancelling does not write storage. Notes and other fields are unchanged. Emoji-only names require a valid replacement. Browser acceptance pending.
+
+
+## Build 166 — Approved routine card and compact editor
+Collapsed header uses borderless 16 CSS px pencil and down-chevron with 44 px targets and 4 px gap, centered on the 18 px name; muscle summary full width, counts combined. Pencil opens directly in edit mode. Expanded header retains a 64×44 px Pencil/Save slot, 64×36 px monochrome Save capsule, 44 px Collapse/Cancel slot and 18 px name. Header and footer remain fixed, exercise body scrolls, 24 px section gap, 44 px set targets with 36 px visible selected-surface paint and 8 px corners. Routine management moves into editable Routine details with existing confirmation and transaction safeguards; unsaved edits must be explicitly discarded before management. Existing workout Start stays disabled until the engine is implemented. Existing hardware geometry and storage schema unchanged. Browser, deployment and physical acceptance pending.

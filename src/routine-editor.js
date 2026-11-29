@@ -60,7 +60,7 @@ if (typeof module === 'object' && module.exports) {
   return;
 }
 
-function connect({storage, key, fallback, valid, onSave}) {
+function connect({storage, key, fallback, valid, onSave, onManage}) {
   const dialog = document.getElementById('routine-paper');
   const form = dialog.querySelector('form');
   const body = dialog.querySelector('.routine-paper-content');
@@ -138,7 +138,14 @@ function connect({storage, key, fallback, valid, onSave}) {
     const description=element('details');
     description.className='paper-advanced';
     description.append(element('summary','Routine details'),field('Description',draft,'description',{multiline:true}));
-    body.append(description);
+    const management=element('div');management.className='paper-management';
+    for(const [kind,label] of [['duplicate','Duplicate routine'],['up','Move up'],['down','Move down'],['delete','Delete routine']]){
+      management.append(action(label,async()=>{if(saving||closing)return;if(snapshot(draft)!==snapshot(original)&&!window.confirm('Discard unsaved edits before managing this routine?'))return;
+        saving=true;form.inert=true;let success=false;try{success=await onManage(original,kind);}finally{saving=false;form.inert=false;}
+        if(success){dialog.close();}else status.textContent='Routine management was not completed.';
+      },kind==='delete'));
+    }
+    description.append(management);body.append(description);
     for (const [exerciseIndex, exercise] of draft.exercises.entries()) {
       const section=element('section');
       section.className='paper-exercise';
@@ -285,19 +292,19 @@ function connect({storage, key, fallback, valid, onSave}) {
     collapse();
   });
 
-  return function open(routine, trigger) {
+  return function open(routine, trigger, initialEditing=false) {
     if (dialog.open || closing) return;
     sourceCard=trigger?.closest('.routine-card')||null;
     const from=sourceCard?.getBoundingClientRect();
     original = routine;
     draft = copy(routine);
     opener = trigger;
-    editing = false;
+    editing = Boolean(initialEditing);
     status.textContent = '';
     render();
     dialog.showModal();
     body.scrollTop = 0;
-    close.focus({preventScroll:true});
+    (editing?save:close).focus({preventScroll:true});
     const to=dialog.getBoundingClientRect();
     reserve(true);
     shell.dataset.paperOpen='true';
