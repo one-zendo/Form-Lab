@@ -112,10 +112,10 @@ function renderRoutines(focusId){
     const performance=routinePerformance(routine);
     const exerciseHeading=node('h4','Exercises');exerciseHeading.className='routine-preview-heading';exerciseHeading.dataset.type='secondary';
     const exerciseList=node('div');exerciseList.className='routine-preview-exercises';
-    preview.append(performance.panel,exerciseHeading,exerciseList);
+    preview.append(performance.panel,exerciseHeading,exerciseList,FormExerciseCatalog.attribution());
     for(const exercise of routine.exercises){
       const group=node('section');group.className='routine-preview-exercise';group.dataset.surface='mini-card';
-      const title=node('h5',FormMuscles.cleanTitle(exercise.title));title.className='routine-preview-name';title.dataset.type='secondary';group.append(title);
+      const title=node('h5',FormMuscles.cleanTitle(exercise.title));title.className='routine-preview-name';title.dataset.type='secondary';title.prepend(FormExerciseCatalog.thumbnail(exercise));group.append(title);
       const rest=node('span');rest.className='routine-preview-rest';rest.dataset.type='caption';rest.append(icon('timer'));
       const seconds=exercise.rest_seconds;const hasRest=typeof seconds==='number'&&Number.isFinite(seconds)&&seconds>=0;
       rest.append(node('span',hasRest?Math.floor(seconds/60)+':'+String(Math.round(seconds)%60).padStart(2,'0'):'—'));rest.setAttribute('aria-label',hasRest?'Rest '+seconds+' seconds':'Rest not specified');group.append(rest);
