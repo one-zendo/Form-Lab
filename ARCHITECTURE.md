@@ -100,3 +100,6 @@ Light (Studio) is the initial theme for new or unset preferences; explicit saved
 
 ## Build 187 — Final Progress refinement
 Compact native period selector, inline accessible chart selection, weekly workout and active-day counts, comparable strength estimate, top-five muscle groups, latest historical record and duration chart with session detail. Retain existing calibrated layout, shared surfaces, theme tokens and motion. Native select is used instead of a custom anchored menu; muscle expansion lists groups rather than exercise breakdown. Runtime and deployment acceptance pending.
+
+## Build 190 — Progress measurements
+Use shared card inset and spacing, stretch paired grid items to their row height, remove obsolete hero minimum height, and constrain card contents to available width. Narrow content uses the existing 340 CSS px threshold as a container query. Retain shared expansion timing and animate spacing compensation. Hardware/layout profiles unchanged. Expanded cards can increase their paired row height. Browser and physical acceptance pending.

@@ -619,3 +619,6 @@ Default bars use the shared analytics-volume token in Studio and Obsidian. Only 
 
 ## Build 189
 Training period uses the existing paper-mini-menu surface; Progress expansion panels use shared motion clip/content structure to prevent collapsed numeric detail leakage. Browser validation pending.
+
+## Build 190 — Progress measurements
+Use shared card inset and spacing, stretch paired grid items to their row height, remove obsolete hero minimum height, and constrain card contents to available width. Narrow content uses the existing 340 CSS px threshold as a container query. Retain shared expansion timing and animate spacing compensation. Hardware/layout profiles unchanged. Expanded cards can increase their paired row height. Browser and physical acceptance pending.
