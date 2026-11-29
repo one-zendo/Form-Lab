@@ -131,3 +131,6 @@ Build 202: Training card uses shared typography roles and container-width grid; 
 
 ## Build 203 — Training rebuild
 Replace the Training card markup, renderer and local styles; remove hidden legacy controls and chart targets. Keep read-only period analytics, selected metric persistence, shared surface and motion, semantic colors, six percentage comparisons and calibrated shell. Visible calendar controls and aligned bars precede the adaptive metric grid; history uses a Lucide disclosure and accessible chart selection. Runtime and physical acceptance pending.
+
+## Build 208 — Compact Training selector
+Centered borderless period control, 236 CSS px maximum width (three 76px options with 4px gaps), shared compact visible height and accessible target height, caption labels, gray sliding selection using the shared renderer and FORM Motion. Bare date navigation. Remove Training history disclosure and its renderer/styles from this card only; preserve workout history records and supplemental analytics. Browser acceptance pending.

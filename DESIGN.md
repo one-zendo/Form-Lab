@@ -430,3 +430,6 @@ Selected metric identity and actual period change above two full-width, trackles
 
 ## Build 207 — One-tap Training period selection
 Replace header dropdown with full-width Week, Month, Year segmented control above date navigation. Shared SVG button track and sliding selection surface use FORM Motion selection; selected option exposes aria-pressed, resizing recalibrates the indicator, same-period taps retain date offset. Preserve existing period calculations, date navigation, data and Duo hardware. Browser acceptance pending.
+
+## Build 208 — Compact Training selector
+Centered borderless period control, 236 CSS px maximum width (three 76px options with 4px gaps), shared compact visible height and accessible target height, caption labels, gray sliding selection using the shared renderer and FORM Motion. Bare date navigation. Remove Training history disclosure and its renderer/styles from this card only; preserve workout history records and supplemental analytics. Browser acceptance pending.

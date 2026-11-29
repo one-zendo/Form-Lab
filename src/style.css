@@ -374,15 +374,14 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 /* Training: one component, no hidden legacy targets. */
 #performance-card[data-content-stack]{gap:var(--space-related);container-type:inline-size}
 #training-content{display:grid;gap:var(--space-associated);min-width:0}
-.training-periods[data-surface=button]{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:var(--space-related);gap:0;isolation:isolate;--button-fill:var(--selected);--button-stroke:none}
-.training-periods>button[data-variant=selection]{position:relative;z-index:2;min-width:0;min-height:var(--target);padding:0;font:var(--type-secondary);color:var(--muted);--button-fill:transparent;--button-stroke:none}
+.training-periods{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,236px);justify-self:center;gap:var(--space-related);padding:0;isolation:isolate}
+.training-periods>button[data-variant=selection]{position:relative;z-index:2;min-width:0;min-height:var(--target);padding:0;font:var(--type-caption);color:var(--muted);--button-fill:transparent;--button-stroke:none}
 .training-periods>button[data-variant=selection][aria-pressed=true]{color:var(--ink);--button-fill:transparent;--button-stroke:none;font-weight:500}
-.training-period-highlight[data-surface=button]{position:absolute;left:0;top:0;z-index:1;pointer-events:none;--button-fill:var(--surface);--button-stroke:none}
-#performance-card .progress-card-label{align-items:center;min-height:var(--target)}
+.training-period-highlight[data-surface=button]{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+#performance-card .progress-card-label{align-items:center}
 .training-nav{display:grid;grid-template-columns:var(--target) minmax(0,1fr) var(--target);align-items:center;text-align:center;position:relative}
-.training-nav[data-surface=card]{padding:0;--card-fill:var(--selected);--card-stroke:none}
 .training-nav button{display:grid;place-items:center;padding:0}
-.training-nav svg,.training-history-toggle svg{width:var(--icon-card);height:var(--icon-card)}
+.training-nav svg{width:var(--icon-card);height:var(--icon-card)}
 .training-compare{display:grid;gap:var(--space-associated);min-width:0}
 .training-compare-heading,.training-compare-labels{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-associated);min-width:0}
 .training-compare-identity{display:flex;align-items:center;gap:var(--space-related);color:var(--training-accent);min-width:0}
@@ -403,12 +402,3 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .training-tile-values{align-items:baseline;justify-content:space-between;flex-wrap:wrap}
 .training-tile-head span,.training-number,.training-delta{min-width:0;overflow-wrap:anywhere}
 .training-delta{color:var(--muted);margin-inline-start:auto;text-align:end}
-.training-history-toggle{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:0;min-height:var(--target);width:100%}
-.training-history-toggle svg{transition:transform var(--duration-standard) var(--ease-standard)}
-.training-history-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
-.training-history-panel[data-open=false]{margin-top:calc(-1 * var(--space-associated))}
-#performance-chart{width:100%;height:142px;display:block}
-#performance-chart .progress-bar{fill:var(--training-accent);pointer-events:none}
-#performance-chart:has([aria-pressed=true]) [aria-pressed=false] .progress-bar{opacity:.3}
-#performance-chart [role=button]:focus-visible .progress-bar{stroke:var(--ink);stroke-width:1}
-.training-chart-status{color:var(--muted);overflow-wrap:anywhere}
