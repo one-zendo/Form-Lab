@@ -719,3 +719,6 @@ Routine editor and active workout open one nested calibrated modal picker with s
 
 ## Build 219 — Picker stabilization
 Fix modal close/selection lifecycle: invalidate asynchronous loads synchronously, restore opener before selection callback, preserve the editor's new-field focus, cancel explicitly. Preserve filters on catalog arrival, reset filters on new picker sessions, share progress with concurrent catalog consumers, bound custom titles and contain picker overflow. Add concurrent-loader unit regression and browser picker selection/custom coverage. Build 218 CI log unavailable (404) at inspection; existing failures and remaining 19 mappings unresolved. No data migration or calibration changes. Tests added but execution not yet verified.
+
+## Build 219 — regression repair pass
+CI job 141442862064: 51/73 unit tests passed; 0/68 browser test nodes passed (includes parent suites). Correct two confirmed browser harness defects: await actual empty detail status rather than visibility, assert retry is hidden, and normalize whitespace around the exact Training comparison label. Runtime source and mappings unchanged. Routine Editor and stale static assertions remain unresolved; new CI pending.
