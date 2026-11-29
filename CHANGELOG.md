@@ -716,3 +716,6 @@ Library rows open a responsive detail screen inside the same calibrated Workouts
 
 ## Build 218 — Shared exercise picker
 Routine editor and active workout open one nested calibrated modal picker with shared catalog cache, search, equipment/target muscle filters, lazy thumbnails, offline mapped records and explicit custom exercise fallback. Existing provider mappings reuse local IDs; new catalog selections use exercisedb: IDs and active engine carries identity through completion. No migration or change to existing records/hardware. Add identity regression tests; live and browser checks pending. Remaining legacy mapping review and pre-existing regression failures unresolved.
+
+## Build 219 — Picker stabilization
+Fix modal close/selection lifecycle: invalidate asynchronous loads synchronously, restore opener before selection callback, preserve the editor's new-field focus, cancel explicitly. Preserve filters on catalog arrival, reset filters on new picker sessions, share progress with concurrent catalog consumers, bound custom titles and contain picker overflow. Add concurrent-loader unit regression and browser picker selection/custom coverage. Build 218 CI log unavailable (404) at inspection; existing failures and remaining 19 mappings unresolved. No data migration or calibration changes. Tests added but execution not yet verified.
