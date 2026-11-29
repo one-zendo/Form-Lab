@@ -42,3 +42,7 @@ The dialog uses the shared SVG surface and motion runtime. Browser regressions e
 Build 160 adds routine management transactions to routine-editor.js; history.js owns overview interactions and focus restoration. Existing data keys, renderer and FP geometry retained.
 
 Build 161 retains the existing routine-editor transaction and modal, changing only field presentation and synchronized rest inputs. Header and set grid share the same elements across modes.
+
+
+## Build 163 — Digital Paper exercise refinement
+Set numbers occupy an adaptive column with the shared 44 CSS px minimum target; value columns share remaining space equally with the shared 4 px gap. Advanced set fields and removal are contextual overlays in edit mode, not in-flow detail rows. Primary grid geometry is retained across modes. Existing rest synchronization, validation, storage and main-branch workout availability are unchanged. Browser and physical acceptance pending. The workout engine branch is not merged.

@@ -518,3 +518,7 @@ Workouts overview: card body and accessible title button open existing Digital P
 
 ## Build 161
 Digital Paper uses a stationary routine header, muscle summary, exercise title rows and Set/kg/Reps/Rest grid. Pencil and check share the same header slot; cancel and close share a second slot. Editing changes field paint and reveals reserved controls without changing primary grid geometry. Rest is an exercise-level value synchronized across rows. Advanced set fields and notes remain in expandable details; explicit edits to structure may change height. Start is disabled pending the session engine; edit mode replaces it with Add exercise. Existing draft, validation and persistence retained. Browser and physical acceptance pending.
+
+
+## Build 163 — Digital Paper exercise refinement
+Set numbers occupy an adaptive column with the shared 44 CSS px minimum target; value columns share remaining space equally with the shared 4 px gap. Advanced set fields and removal are contextual overlays in edit mode, not in-flow detail rows. Primary grid geometry is retained across modes. Existing rest synchronization, validation, storage and main-branch workout availability are unchanged. Browser and physical acceptance pending. The workout engine branch is not merged.
