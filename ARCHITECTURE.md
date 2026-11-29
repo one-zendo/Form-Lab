@@ -42,3 +42,6 @@ The dialog uses the shared SVG surface and motion runtime. Browser regressions e
 Build 160 adds routine management transactions to routine-editor.js; history.js owns overview interactions and focus restoration. Existing data keys, renderer and FP geometry retained.
 
 Build 161 retains the existing routine-editor transaction and modal, changing only field presentation and synchronized rest inputs. Header and set grid share the same elements across modes.
+
+
+Build 162 candidate: dataset-local activeSession stored atomically with workout history; Workouts hosts session controls and history list. Shared geometry unchanged. Browser acceptance pending.

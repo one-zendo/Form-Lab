@@ -5,7 +5,7 @@ function newer(current,release){return release?.series==='form-diagnostic'&&Numb
 if(typeof module==='object'&&module.exports){module.exports={interval,newer};return;}
 const current=document.querySelector('meta[name="form-build"]')?.content;
 let pending=false,reloading=false;
-function editing(){if(document.getElementById('routine-paper')?.open)return true;const input=document.getElementById('display-name');return document.activeElement===input||!!(input&&document.getElementById('shell')?.dataset.page==='Username'&&input.value!==input.defaultValue);}
+function editing(){if(document.querySelector('[data-session-timer]')||document.getElementById('routine-paper')?.open)return true;const input=document.getElementById('display-name');return document.activeElement===input||!!(input&&document.getElementById('shell')?.dataset.page==='Username'&&input.value!==input.defaultValue);}
 async function check(){
  if(pending||reloading||document.hidden||!current||editing())return;
  pending=true;
