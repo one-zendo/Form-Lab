@@ -122,14 +122,15 @@ function renderRoutines(focusId){
   return replacement;
 }
 renderRoutines();
+el('workout-empty').disabled=false;el('workout-empty').onclick=()=>startSession({id:null});
 const sessionPanel=node('article');sessionPanel.dataset.surface='card';sessionPanel.dataset.contentStack='';grid.before(sessionPanel);
 let busy=false;
 async function sessionAction(action){
  if(busy)return false;busy=true;
  try{
- const run=()=>FormWorkoutSession.commit({storage:localStorage,key,fallback,valid,action});
+ const run=()=>FormWorkoutSession.commit({storage:localStorage,key,fallback:()=>fallback()??{routines:[],workouts:[]},valid,action});
  data=navigator.locks?await navigator.locks.request(key,run):run();
- renderSession();renderRoutines();current=null;renderStreak();return true;
+ renderSession();renderHistory();if(action.type==='log')sessionPanel.querySelector('[data-log="'+action.exercise+'-'+action.set+'"]')?.focus({preventScroll:true});renderRoutines();current=null;renderStreak();return true;
  }catch(e){routineStatus.textContent=e.message;return false;}finally{busy=false;}
 }
 function startSession(routine){
@@ -149,14 +150,17 @@ function renderSession(){
  const field=(label,value,step)=>{const l=node('label',label);const input=node('input');input.type='number';input.step=step;input.value=value??'';l.append(input);row.append(l);return input;};
  const weight=field('kg',t.weight_kg,'any'),reps=field('Reps',t.reps,'1');
  const log=button(t.completed?'Update set '+(j+1):'Complete set '+(j+1),{});
- log.disabled=s.pausedAt!==null;log.onclick=()=>{if(weight.value===''||reps.value===''){routineStatus.textContent='Enter weight and reps.';return;}sessionAction({type:'log',id:s.id,exercise:i,set:j,weight:Number(weight.value),reps:Number(reps.value)});};
+ log.dataset.log=i+'-'+j;log.disabled=s.pausedAt!==null;log.onclick=()=>{if(weight.value===''||reps.value===''){routineStatus.textContent='Enter weight and reps.';return;}sessionAction({type:'log',id:s.id,exercise:i,set:j,weight:Number(weight.value),reps:Number(reps.value)});};
  row.append(log);section.append(row);
- });sessionPanel.append(section);
+ });section.append(button('Add set',{type:'addSet',exercise:i}));sessionPanel.append(section);
  });
+ const addExercise=button('Add exercise',{});addExercise.onclick=()=>{const title=prompt('Exercise name');if(title?.trim())sessionAction({type:'addExercise',id:s.id,title});};sessionPanel.append(addExercise);
  const cancel=button('Cancel workout',{type:'cancel'});cancel.onclick=()=>{if(confirm('Discard this workout?'))sessionAction({type:'cancel',id:s.id});};
  sessionPanel.append(button('Finish workout',{type:'finish'}),cancel);
  updateSessionTimer();
 }
+function renderHistory(){const list=el('workout-history-list');list.replaceChildren();for(const w of [...(data?.workouts||[])].sort((a,b)=>Date.parse(b.start_time)-Date.parse(a.start_time))){const item=node('p',w.title+' · '+dayOf(w));list.append(item);}if(!list.children.length)list.append(node('p','No completed workouts'));}
+el('workout-history-open').onclick=()=>{renderHistory();el('workout-history-list').hidden=!el('workout-history-list').hidden;};
 function updateSessionTimer(){const t=sessionPanel.querySelector('[data-session-timer]'),s=data?.activeSession;if(t&&s)t.textContent='Rest: '+Math.ceil(Math.max(0,s.pausedAt===null?(s.restUntil||0)-Date.now():s.restRemaining||0)/1000)+' s';}
 function node(tag,text){
   const n=document.createElement(tag);
