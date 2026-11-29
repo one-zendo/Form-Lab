@@ -214,3 +214,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 }
 #routine-paper[data-editing=false] [data-paper-control],
 #routine-paper[data-editing=true] [data-paper-edit] { visibility: hidden; }
+
+/* Build 157: FP card surfaces extend into the existing outer margin, preserving inner content axes and the rail reservation. */
+#shell[data-profile=FP]:is([data-env=Native],[data-env=Safari]) #scroll article[data-surface=card]{margin-inline:calc(-1 * var(--space-associated));padding-inline:calc(var(--inset) + var(--space-associated))}
+#shell[data-profile=FP]:is([data-env=Native],[data-env=Safari]) #scroll article[data-surface=card][data-padding=compact]{padding-inline:calc(var(--compact-inset) + var(--space-associated))}

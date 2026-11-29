@@ -503,3 +503,6 @@ Move empty workout action to bottom, remove filled surface, use standalone play 
 - Open a saved routine in a floating full-screen card. The pencil switches the existing fields to edit mode while preserving their geometry. Shared motion settles immediately when reduced motion is enabled.
 - Edit routine details, exercises and sets. Explicit Save updates the selected routine in the active dataset. Cancel discards the draft. Storage errors and concurrent edits keep the draft open.
 - Add data and browser regressions, restore the malformed headline integrity assertion, and include Chromium and WebKit in GitHub Actions. Physical Duo and iOS Safari acceptance remain pending.
+
+## Build 157
+Extend FP Native/Safari scroll-content article card surfaces by 8 CSS px per side, preserving content axes and existing navigation/viewport constraints. Update release metadata and static regression coverage. Browser and physical acceptance pending.
