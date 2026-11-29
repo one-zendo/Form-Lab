@@ -268,3 +268,9 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 
 /* Build 174 — field-level range validation */
 #routine-paper .paper-range input[aria-invalid=true]{outline:1px solid var(--destructive-ink);outline-offset:-1px}
+
+/* Build 175: compact numeric paper controls; retain full touch areas. */
+#routine-paper .paper-table-row:not(.paper-table-head) > .paper-cell,#routine-paper .paper-range .paper-cell{width:100%;max-width:48px;justify-self:center}
+#routine-paper .paper-range{width:100%;max-width:116px;justify-self:center}
+#routine-paper .paper-set-number{position:relative;width:100%;max-width:44px;justify-self:center;isolation:isolate}
+#routine-paper[data-editing=true] .paper-set-number::before{content:"";position:absolute;z-index:-1;inset:calc((var(--target) - var(--compact))/2) 3px;background:var(--selected);border-radius:8px;pointer-events:none}

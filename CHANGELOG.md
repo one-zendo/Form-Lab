@@ -566,3 +566,7 @@ Expanded routine title uses shared Page Headline; collapsed title and muscle cap
 
 ## Build 174
 Preserve imported one-sided rep targets and their copies; validate edited ranges and reversed bounds at the actual fields. Add set copies range or fixed target fallback and clears stale footer feedback. Six isolated predicate checks passed; browser verification pending.
+
+
+## Build 175
+Compact set and weight fields aligned with range fields; preserve touch targets. Normal and warm-up selections propagate from the selected set onward; new sets inherit type. Remove More fields menu without deleting stored distance or duration.
