@@ -144,7 +144,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #routine-grid small,#workouts-review-note{color:var(--muted)}
 .routine-card{display:grid;gap:var(--space-associated);min-width:0;cursor:pointer;overflow-wrap:anywhere}
 .routine-card-header,.routine-actions{display:grid;grid-template-columns:minmax(0,1fr) calc(2 * var(--target) + var(--space-related));column-gap:var(--space-content);align-items:center;min-width:0}
-.routine-open{display:flex;align-items:center;text-align:start;padding:0;min-width:0;min-height:var(--target)}
+.routine-open{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;text-align:start;padding:0;min-width:0;min-height:var(--target);width:100%}.routine-open h3{text-align:start}
 .routine-card h3{margin:0;font:var(--type-card-title);overflow-wrap:anywhere}
 .routine-header-controls{display:flex;gap:var(--space-related);align-items:center}
 .routine-header-control{display:grid;place-items:center;width:var(--target);height:var(--target);padding:0}
@@ -212,3 +212,8 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .routine-paper-content label:not(.paper-cell){display:grid;min-width:0}
 .routine-paper-content label:not(.paper-cell) :is(input,textarea,select){width:100%;min-width:0;min-height:var(--target);border:0;background:transparent;color:var(--ink);box-shadow:inset 0 -1px var(--outline);font:var(--type-secondary)}
 @media(prefers-reduced-motion:reduce){#shell>#scroll,#shell>header,#shell>nav,#routine-paper .routine-paper-content{transition:none}}
+
+/* Build 168: pointer focus is not keyboard focus. */
+#shell[data-routine-input=pointer] :is(.routine-open,.routine-header-control):focus-visible{outline:none}
+#shell[data-routine-input=pointer] #routine-paper :is(button,input,summary):focus-visible{outline:none}
+#shell[data-routine-input=pointer] #routine-paper button:focus-visible>.form-surface>.form-focus{display:none}

@@ -62,3 +62,7 @@ Collapsed header uses borderless 16 CSS px pencil and down-chevron with 44 px ta
 
 ## Build 167 — Compact routine cards and clean Digital Paper
 Replace routine-specific CSS with one component section. Overview uses a 92 px action column (two 44 px targets plus 4 px gap), right chevron, 48 px Start below controls, left metadata and no divider. Expanded paper uses measured shell bounds and safe insets, fixed header/footer and scrolling exercise body. Restrict icon sizing to Lucide SVGs so shared surface SVGs retain dimensions. Save uses 64×36 px capsule inside 64×44 px slot. Numeric fields retain 36 px visible paint inside 44 px targets. Add set is a plain text action; Add exercise uses plus. Hide unused edit-only rows in view and move routine details to the end; lower exercise positions may shift in edit mode. Preserve storage, transactions, 320 ms morph and 7 px blur. Start stays disabled pending session engine. Browser, deployment and device acceptance pending.
+
+
+## Build 168 — Routine alignment and pointer focus
+Remove the related-stack attribute from the routine title button; use row flex, start justification and center alignment within the existing 44 px header. Keep keyboard focus indicators; suppress routine card and paper focus paint after pointer input, including restored focus on collapse. Existing geometry, motion, storage and Start availability unchanged. Browser and device verification pending.

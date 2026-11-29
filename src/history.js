@@ -9,6 +9,9 @@ function readStoredTraining(){
 data=readStoredTraining()||fallback();
 
 const grid=el('routine-grid');
+const routineShell=el('shell');
+document.addEventListener('pointerdown',()=>{routineShell.dataset.routineInput='pointer';},true);
+document.addEventListener('keydown',event=>{if(event.key==='Tab'||event.key.startsWith('Arrow')||event.key==='Enter'||event.key===' ')routineShell.dataset.routineInput='keyboard';},true);
 const empty=el('routine-empty');
 const routineStatus=el('routine-management-status');
 let managing=false;
@@ -67,7 +70,6 @@ function renderRoutines(focusId){
     names.setAttribute('aria-label','Open routine: '+info.title);
     names.addEventListener('click',()=>showRoutine(routine,names));
     if(routine.id===focusId)replacement=names;
-    names.dataset.relatedStack='';
     const title=node('h3',info.title);
     title.dataset.type='card-title';
     const groups=info.groups.join(', ');
