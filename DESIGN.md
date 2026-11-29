@@ -389,3 +389,6 @@ Measured routine-to-paper entry uses shared extended/standard motion, staged bod
 
 ## Build 194 — Motion 02
 Paper exit uses a dedicated shared 300ms role, measured released card bounds, early body fade, measured approximate Start return and background filter restoration. Source card hidden until exit completes; focus restored by existing close handler. Geometry interruption cancels exit. Other Workouts interactions remain static. Syntax checked; browser, CI, deployment and physical acceptance pending.
+
+## Build 195 — Compact routine preview
+Routine cards use compact inset, upper-right 44px chevron, 4px metadata spacing, 8px section spacing and full-width large Start. Inline read-only set chips show stored kg and reps/ranges; Edit routine opens existing Digital Paper. Existing disabled Start behavior retained. Hardware unchanged. Shared WAAPI motion for preview height and opacity. Browser and physical acceptance pending.

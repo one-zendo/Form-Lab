@@ -68,7 +68,7 @@ function renderRoutines(focusId){
     const names=node('button');
     names.type='button';names.className='routine-open';
     names.setAttribute('aria-label','Open routine: '+info.title);names.setAttribute('aria-expanded','false');
-    names.addEventListener('click',()=>showRoutine(routine,names));
+    names.addEventListener('click',()=>toggle());
     if(routine.id===focusId)replacement=names;
     const title=node('h3',info.title);
     title.dataset.type='card-title';
@@ -81,10 +81,10 @@ function renderRoutines(focusId){
     for(const [label,symbol,editing] of [['Expand routine: ','chevron-down',false]]){
       const control=node('button');control.type='button';control.className='routine-header-control';
       control.setAttribute('aria-label',label+info.title);control.append(icon(symbol));
-      control.addEventListener('click',()=>showRoutine(routine,control,editing));controls.append(control);
+      control.addEventListener('click',()=>toggle());controls.append(control);
     }
-    header.append(names);
-    card.addEventListener('click',event=>{if(!event.target.closest('button,.routine-management'))showRoutine(routine,names);});
+    header.append(names,controls);
+    card.addEventListener('click',event=>{if(!event.target.closest('button,.routine-management,.routine-preview'))toggle();});
 
     const actions=node('div');
     actions.className='routine-actions';
@@ -103,7 +103,35 @@ function renderRoutines(focusId){
     start.disabled=true;
     start.append(icon('play'),document.createTextNode('Start'));
     actions.append(counts);
-    card.append(header,muscles,actions,controls,start);
+    const preview=node('div');preview.className='routine-preview';preview.hidden=true;
+    const previewId='routine-preview-'+data.routines.indexOf(routine);preview.id=previewId;
+    const control=controls.firstElementChild;
+    for(const trigger of [names,control]){trigger.setAttribute('aria-controls',previewId);trigger.setAttribute('aria-expanded','false');}
+    for(const exercise of routine.exercises){
+      const group=node('section');group.className='routine-preview-exercise';
+      const label=node('div');label.className='routine-preview-label';
+      label.append(node('strong',FormMuscles.cleanTitle(exercise.title)),node('small',exercise.sets.length+' sets'));
+      const chips=node('div');chips.className='routine-preview-chips';
+      for(const set of exercise.sets){
+        const range=exercise.rep_mode==='range'||(exercise.rep_mode!=='single'&&set.rep_range?.start!=null);
+        const reps=range?(set.rep_range?.start??'—')+'–'+(set.rep_range?.end??'—'):(set.reps??'—');
+        const chip=node('span',(set.type==='warmup'?'W · ':set.type==='failure'?'F · ':set.type==='dropset'?'D · ':'')+(set.weight_kg??'—')+' × '+reps);chips.append(chip);
+      }
+      group.append(label,chips);preview.append(group);
+    }
+    preview.append(node('small','kg × reps'));
+    const editPreview=node('button','Edit routine');editPreview.type='button';editPreview.className='routine-preview-edit';editPreview.addEventListener('click',()=>showRoutine(routine,names,true));preview.append(editPreview);
+    let opened=false;
+    function toggle(){
+      opened=!opened;
+      for(const trigger of [names,control])trigger.setAttribute('aria-expanded',String(opened));
+      control.replaceChildren(icon(opened?'chevron-up':'chevron-down'));
+      control.setAttribute('aria-label',(opened?'Collapse routine: ':'Expand routine: ')+info.title);
+      FormMotion.cancel(preview);
+      if(opened){preview.hidden=false;const height=preview.getBoundingClientRect().height;FormMotion.play(preview,[{height:'0px',opacity:0},{height:height+'px',opacity:1}],'standard','standard');}
+      else{const height=preview.getBoundingClientRect().height;const motion=FormMotion.play(preview,[{height:height+'px',opacity:1},{height:'0px',opacity:0}],'standard','standard');if(motion)motion.finished.then(()=>{if(!opened)preview.hidden=true;},()=>{if(!opened)preview.hidden=true;});else preview.hidden=true;}
+    }
+    card.append(header,muscles,actions,preview,start);
     return card;
   });
   grid.replaceChildren(...cards);
