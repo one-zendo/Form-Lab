@@ -3,8 +3,13 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - 'src/**'
+      - 'index.html'
       - 'tests/reborn-baseline.browser.cjs'
       - '.github/workflows/reborn-baseline.yml'
+permissions:
+  contents: read
+  actions: read
 jobs:
   baseline:
     runs-on: ubuntu-24.04
@@ -15,7 +20,16 @@ jobs:
           node-version: 22
       - run: npm install --no-save --no-package-lock playwright@1.62.1
       - run: npx playwright install --with-deps chromium webkit
+      - name: Download protected Build 219 baseline
+        uses: actions/download-artifact@v4
+        with:
+          name: form-layout-baseline
+          run-id: 46295504214
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: baseline-reference
       - run: node --test tests/reborn-baseline.browser.cjs
+        env:
+          FORM_BASELINE_REFERENCE: baseline-reference
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -502,3 +502,6 @@ Fix modal close/selection lifecycle: invalidate asynchronous loads synchronously
 
 ## Build 220 — shared modal layout
 Preserve the existing safe-area-only Routine Paper policy and headline-reserved Active Workout/picker policy through one Layout.fitModal adapter. No measurement changes. Remove identical duplicate picker grid declaration. Baseline run 46295504214 passed 22/22; candidate browser verification pending.
+
+## Build 221 — measurement verification and refresh protection
+Retain Build 220 layout and measurements. Compare captured rectangles against the protected Build 219 artifact with a 1 CSS px provisional test tolerance, not a change to design tokens. Preserve the two-second update interval; defer reload while the exercise picker is open, in addition to routine and active workout dialogs and unsaved name editing. Browser comparison and physical acceptance pending.

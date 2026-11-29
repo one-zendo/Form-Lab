@@ -185,3 +185,6 @@ The independent baseline harness captures screenshots and numeric bounds across 
 
 ## Build 220 — modal geometry ownership
 Layout.modalBounds owns pure geometry; Layout.fitModal reads shell tokens and applies the existing CSS custom properties for Routine Paper or inline bounds for Active Workout and picker. Consumers retain their existing fit triggers. No storage changes.
+
+## Build 221 — measurement regression gate
+The FORM layout baseline workflow now runs on source and index changes; downloads the pinned Build 219 baseline and compares each captured rectangle within 1 CSS px. Update lifecycle uses a shared modal selector including the exercise picker. Storage and geometry remain unchanged.

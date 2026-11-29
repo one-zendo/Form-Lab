@@ -15,6 +15,7 @@ async function capture(page,stem,selectors){
  for(const selector of selectors){const item=page.locator(selector).first();await item.waitFor({state:'visible',timeout:10000});const bounds=await item.boundingBox();assert.ok(bounds&&bounds.width>0&&bounds.height>0,selector);rects[selector]=bounds;}
  await page.screenshot({path:resolve(out,stem+'.png'),animations:'disabled'});
  await writeFile(resolve(out,stem+'.json'),JSON.stringify(rects,null,2));
+ if(process.env.FORM_BASELINE_REFERENCE){const expected=JSON.parse(await readFile(resolve(root,process.env.FORM_BASELINE_REFERENCE,stem+'.json'),'utf8'));assert.deepEqual(Object.keys(rects),Object.keys(expected));for(const [selector,bounds] of Object.entries(rects))for(const axis of ['x','y','width','height'])assert.ok(Math.abs(bounds[axis]-expected[selector][axis])<=1,stem+' '+selector+' '+axis+': '+bounds[axis]+' vs '+expected[selector][axis]);}
 }
 for(const [engineName,engine] of Object.entries({chromium,webkit}))test(engineName+' FORM baseline',async t=>{
  await mkdir(out,{recursive:true});

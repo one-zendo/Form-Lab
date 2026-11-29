@@ -731,3 +731,6 @@ Reconciled explicit superseded design rules, extracted ten runtime layout config
 
 ## Build 220 — first source reconstruction
 Consolidate three modal fitting calculations with two retained policies, remove duplicate picker grid declaration, synchronize build metadata, add geometry regression coverage. Baseline 22/22 passed; full candidate CI and physical acceptance pending. No data migration.
+
+## Build 221 — baseline comparison and refresh protection
+Add automatic comparison against baseline run 46295504214 and prevent automatic reload during exercise selection. Update build metadata. Build 220 deployment passed, syntax passed, full quality and candidate comparison pending. No data or hardware changes.
