@@ -512,3 +512,6 @@ FP Native and Safari scroll-content article card surfaces span the measured shel
 
 ## Build 159
 Revert both FP card expansion experiments (Builds 157 and 158) at user request. Restore Build 156 stylesheet and active design/architecture rules exactly; remove expansion assertions and retain a guard against reintroduction. Keep release metadata monotonic for update detection. No hardware, user data or workout changes. CI and physical acceptance pending.
+
+## Build 160
+Workouts overview: card body and accessible title button open existing Digital Paper editor; ellipsis opens management actions Duplicate, Move up/down, Delete with confirmation. Management reads current storage, rejects stale routines, uses existing dataset lock where available, and preserves workout history. Start occupies full card content width and remains disabled pending real session engine. Retain original FP layout and adaptive landscape grid. Browser and physical acceptance pending.

@@ -133,7 +133,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 
 
 /* Workouts arrangement only; shared surface, typography and interaction tokens. */
-#routine-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-associated)}#shell:is([data-profile=FL1],[data-profile=FL2],[data-profile=UL]) #routine-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#routine-grid article{margin:0}#routine-empty{grid-column:1/-1}#routine-grid small,#workouts-review-note{color:var(--muted)}.routine-actions{display:flex;align-items:center;justify-content:space-between;gap:var(--space-associated);flex-wrap:wrap}.routine-card h3{margin:0}.routine-card{overflow-wrap:anywhere}
+#routine-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-associated)}#shell:is([data-profile=FL1],[data-profile=FL2],[data-profile=UL]) #routine-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#routine-grid article{margin:0}#routine-empty{grid-column:1/-1}#routine-grid small,#workouts-review-note{color:var(--muted)}.routine-actions{display:flex;flex-direction:column;align-items:stretch;gap:var(--space-associated)}.routine-card h3{margin:0}.routine-card{overflow-wrap:anywhere}
 
 .routine-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-associated)}.routine-card-header>div{min-width:0;flex:1}.routine-card-header button{display:grid;place-items:center;align-self:flex-start}.routine-card-header svg:not(.form-surface),.routine-actions svg:not(.form-surface){width:var(--icon-card);height:var(--icon-card)}.routine-actions{border-top:var(--outline-width) solid var(--outline);padding-top:var(--space-content)}.routine-actions button{display:flex;align-items:center;gap:var(--space-related)}
 
@@ -214,3 +214,6 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 }
 #routine-paper[data-editing=false] [data-paper-control],
 #routine-paper[data-editing=true] [data-paper-edit] { visibility: hidden; }
+
+/* Build 160: Workouts overview; existing card bounds and global surfaces retained. */
+.routine-card{cursor:pointer}.routine-card-header>.routine-open{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:start;padding:0;overflow-wrap:anywhere}.routine-management{position:relative;flex:none!important}.routine-menu{position:absolute;inset-inline-end:0;top:100%;z-index:3;display:grid;gap:var(--space-related);min-width:max-content}.routine-card:has(.routine-menu:not([hidden])){z-index:2}.routine-actions>button{width:100%;justify-content:center}

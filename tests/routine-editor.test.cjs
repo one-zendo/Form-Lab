@@ -55,3 +55,5 @@ test('preserves zero and decimal values and repairs indices after a removal', ()
   assert.deepEqual(sets, [{index: 0, reps: 0}, {index: 1, weight_kg: -12.5}]);
   assert.deepEqual(['', '0', '-12.5'].map(numberValue), [null, 0, -12.5]);
 });
+
+test('routine management duplicates, reorders and deletes only routines, rejects stale state',()=>{const {data,original,key,values,storage}=setup();const manageRoutine=require('../src/routine-editor.js').manageRoutine;const run=(original,action,newId)=>manageRoutine({storage,key,fallback:fresh,valid:d=>Array.isArray(d?.routines),original,action,newId});const duplicate=run(original,'duplicate','unique-copy');assert.equal(duplicate.data.routines[1].id,'unique-copy');assert.deepEqual(duplicate.data.workouts,data.workouts);const copy=duplicate.data.routines[1];const moved=run(copy,'up');assert.equal(moved.data.routines[0].id,'unique-copy');const deleted=run(copy,'delete');assert.deepEqual(deleted.data.routines,data.routines);assert.deepEqual(deleted.data.workouts,data.workouts);assert.throws(()=>run({...original,title:'stale'},'delete'));assert.deepEqual(JSON.parse(values.get(key)),deleted.data);});

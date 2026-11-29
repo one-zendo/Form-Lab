@@ -10,6 +10,28 @@ data=readStoredTraining()||fallback();
 
 const grid=el('routine-grid');
 const empty=el('routine-empty');
+const routineStatus=el('routine-management-status');
+let managing=false;
+async function manage(routine,action,menuButton){
+  if(managing)return;
+  if(action==='delete'&&!window.confirm('Delete this routine? Workout history will be kept.'))return;
+  managing=true;menuButton.disabled=true;routineStatus.textContent='';
+  try{
+    const commit=()=>FormRoutineEditor.manageRoutine({storage:localStorage,key,valid,fallback,original:routine,action,newId:action==='duplicate'?crypto.randomUUID():undefined});
+    const result=navigator.locks?await navigator.locks.request(key,commit):commit();
+    data=result.data;
+    const focus=renderRoutines(result.focusId);
+    (focus||el('workouts-dashboard')).focus({preventScroll:true});
+    routineStatus.textContent=action==='delete'?'Routine deleted.':action==='duplicate'?'Routine duplicated.':'Routine moved.';
+  }catch(error){routineStatus.textContent=error.message||'Could not update routine.';menuButton.disabled=false;menuButton.focus();}
+  finally{managing=false;}
+}
+function closeMenus(except){
+  for(const menu of grid.querySelectorAll('.routine-menu:not([hidden])'))if(menu!==except){menu.hidden=true;menu.previousElementSibling.setAttribute('aria-expanded','false');}
+}
+document.addEventListener('click',event=>{if(!event.target.closest('.routine-management'))closeMenus();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){const menu=grid.querySelector('.routine-menu:not([hidden])');if(menu){const button=menu.previousElementSibling;closeMenus();button.focus();event.preventDefault();}}});
+
 const openRoutine=FormRoutineEditor.connect({
   storage:localStorage,key,valid,fallback,
   onSave(updated,id){
@@ -45,7 +67,11 @@ function renderRoutines(focusId){
 
     const header=node('div');
     header.className='routine-card-header';
-    const names=node('div');
+    const names=node('button');
+    names.type='button';names.className='routine-open';
+    names.setAttribute('aria-label','Open routine: '+info.title);
+    names.addEventListener('click',()=>showRoutine(routine,names));
+    if(routine.id===focusId)replacement=names;
     names.dataset.relatedStack='';
     const title=node('h3',info.title);
     title.dataset.type='card-title';
@@ -56,12 +82,21 @@ function renderRoutines(focusId){
 
     const more=node('button');
     more.type='button';
-    more.setAttribute('aria-label','Open routine: '+info.title);
-    more.addEventListener('click',()=>showRoutine(routine,more));
-    if(routine.id===focusId)replacement=more;
+    more.setAttribute('aria-label','Manage routine: '+info.title);
+    more.setAttribute('aria-expanded','false');
     const icon=FormIcons.create;
     more.append(icon('ellipsis'));
-    header.append(names,more);
+    const management=node('div');management.className='routine-management';
+    const menu=node('div');menu.className='routine-menu';menu.hidden=true;menu.dataset.surface='card';
+    const position=data.routines.indexOf(routine);
+    for(const [action,label,disabled] of [['duplicate','Duplicate',false],['up','Move up',position===0],['down','Move down',position===data.routines.length-1],['delete','Delete',false]]){
+      const item=node('button',label);item.type='button';item.dataset.surface='button';item.dataset.variant=action==='delete'?'destructive':'secondary';item.dataset.size='compact';item.disabled=disabled;
+      item.addEventListener('click',()=>{closeMenus();manage(routine,action,more);});menu.append(item);
+    }
+    more.addEventListener('click',()=>{const opening=menu.hidden;closeMenus();menu.hidden=!opening;more.setAttribute('aria-expanded',String(opening));if(opening)menu.querySelector('button:not(:disabled)').focus();});
+    management.append(more,menu);
+    header.append(names,management);
+    card.addEventListener('click',event=>{if(!event.target.closest('button,.routine-management'))showRoutine(routine,names);});
 
     const actions=node('div');
     actions.className='routine-actions';

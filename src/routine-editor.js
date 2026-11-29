@@ -20,6 +20,31 @@ function saveRoutine({storage, key, fallback, valid, original, draft}) {
   return updated;
 }
 
+function manageRoutine({storage,key,fallback,valid,original,action,newId}) {
+  const raw=storage.getItem(key);
+  const data=raw===null?fallback():JSON.parse(raw);
+  if(!valid(data)) throw Error('Training data is unavailable.');
+  const matches=data.routines.filter(r=>r.id===original.id);
+  if(matches.length!==1 || snapshot(matches[0])!==snapshot(original)) throw Error('Routine changed elsewhere. Reopen Workouts.');
+  const routines=data.routines.slice(), i=routines.indexOf(matches[0]);
+  let focusId=original.id;
+  if(action==='duplicate'){
+    if(typeof newId!=='string'||!newId||routines.some(r=>r.id===newId)||data.workouts?.some(w=>w.id===newId)) throw Error('Could not allocate a routine ID.');
+    routines.splice(i+1,0,{...copy(original),id:newId,title:original.title+' (copy)'});
+    focusId=newId;
+  }else if(action==='delete'){
+    routines.splice(i,1);focusId=routines[Math.min(i,routines.length-1)]?.id;
+  }else if(action==='up'||action==='down'){
+    const j=i+(action==='up'?-1:1);
+    if(j<0||j>=routines.length)return {data,focusId};
+    [routines[i],routines[j]]=[routines[j],routines[i]];
+  }else throw Error('Unknown routine action.');
+  const updated={...data,routines};
+  if(!valid(updated))throw Error('Invalid routine changes.');
+  storage.setItem(key,snapshot(updated));
+  return {data:updated,focusId};
+}
+
 function renumber(items) {
   items.forEach((item, index) => {
     if (item && typeof item === 'object' && !Array.isArray(item)) item.index = index;
@@ -31,7 +56,7 @@ function numberValue(value) {
 }
 
 if (typeof module === 'object' && module.exports) {
-  module.exports = {saveRoutine, renumber, numberValue};
+  module.exports = {saveRoutine, manageRoutine, renumber, numberValue};
   return;
 }
 
@@ -265,5 +290,5 @@ function connect({storage, key, fallback, valid, onSave}) {
   };
 }
 
-root.FormRoutineEditor = {connect};
+root.FormRoutineEditor = {connect, manageRoutine};
 })(globalThis);

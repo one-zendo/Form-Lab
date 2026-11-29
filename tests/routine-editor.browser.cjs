@@ -63,6 +63,12 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
               assert.equal(await shell.getAttribute('data-env'), env);
               const nav = await page.locator('nav').boundingBox();
               const opener = page.getByRole('button', {name: /^Open routine/}).first();
+              const menuButton=page.getByRole('button',{name:/^Manage routine/}).first();
+              await menuButton.click();
+              await page.getByRole('button',{name:'Duplicate',exact:true}).waitFor();
+              assert.equal(await page.getByRole('dialog').count(),0);
+              await page.keyboard.press('Escape');
+              assert.equal(await menuButton.getAttribute('aria-expanded'),'false');
               await opener.click();
               const paper = page.getByRole('dialog');
               const title = paper.getByLabel('Routine name');
