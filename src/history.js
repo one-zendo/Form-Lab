@@ -33,7 +33,7 @@ document.addEventListener('click',event=>{if(!event.target.closest('.routine-man
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){const menu=grid.querySelector('.routine-menu:not([hidden])');if(menu){const button=menu.previousElementSibling;closeMenus();button.focus();event.preventDefault();}}});
 
 const openRoutine=FormRoutineEditor.connect({
-  storage:localStorage,key,valid,fallback,
+  storage:localStorage,key,valid,fallback,onStart:startSession,
   onSave(updated,id){
     data=updated;
     return renderRoutines(id);
