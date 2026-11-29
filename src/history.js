@@ -27,12 +27,6 @@ async function manage(routine,action,menuButton){
   }catch(error){routineStatus.textContent=error.message||'Could not update routine.';menuButton.disabled=false;menuButton.focus();return false;}
   finally{managing=false;if(menuButton.isConnected)menuButton.disabled=false;}
 }
-function closeMenus(except){
-  for(const menu of grid.querySelectorAll('.routine-menu:not([hidden])'))if(menu!==except){menu.hidden=true;menu.previousElementSibling.setAttribute('aria-expanded','false');}
-}
-document.addEventListener('click',event=>{if(!event.target.closest('.routine-management'))closeMenus();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'){const menu=grid.querySelector('.routine-menu:not([hidden])');if(menu){const button=menu.previousElementSibling;closeMenus();button.focus();event.preventDefault();}}});
-
 const openRoutine=FormRoutineEditor.connect({
   storage:localStorage,key,valid,fallback,
   onManage(routine,action){return manage(routine,action,grid.querySelector('.routine-open')||el('workouts-dashboard'));},
@@ -64,7 +58,6 @@ function renderRoutines(focusId){
     const info=FormMuscles.summarize(routine);
     const card=node('article');
     card.dataset.surface='card';
-    card.dataset.contentStack='';
     card.className='routine-card';
 
     const header=node('div');
@@ -83,7 +76,7 @@ function renderRoutines(focusId){
     names.append(title);
     const icon=FormIcons.create;
     const controls=node('div');controls.className='routine-header-controls';
-    for(const [label,symbol,editing] of [['Edit routine: ','pencil',true],['Expand routine: ','chevron-down',false]]){
+    for(const [label,symbol,editing] of [['Edit routine: ','pencil',true],['Expand routine: ','chevron-right',false]]){
       const control=node('button');control.type='button';control.className='routine-header-control';
       control.setAttribute('aria-label',label+info.title);control.append(icon(symbol));
       control.addEventListener('click',()=>showRoutine(routine,control,editing));controls.append(control);
@@ -107,8 +100,9 @@ function renderRoutines(focusId){
     start.dataset.variant='primary';
     start.disabled=true;
     start.append(icon('play'),document.createTextNode('Start'));
-    actions.append(counts,start);
-    card.append(header,muscles,actions);
+    const infoBlock=node('div');infoBlock.className='routine-information';infoBlock.append(muscles,counts);
+    actions.append(infoBlock,start);
+    card.append(header,actions);
     return card;
   });
   grid.replaceChildren(...cards);

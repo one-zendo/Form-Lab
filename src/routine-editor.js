@@ -75,13 +75,14 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   let original, draft, opener, editing = false, saving = false, closing = false, sourceCard = null;
   const shell=document.getElementById('shell');
   const grid=document.getElementById('routine-grid');
+  function fitPaper(){const r=shell.getBoundingClientRect(),s=getComputedStyle(shell),n=k=>parseFloat(s.getPropertyValue(k))||0,m=n('--margin');const l=r.left+n('--safeL')+m,t=r.top+n('--safeT')+m,w=r.width-n('--safeL')-n('--safeR')-2*m,h=r.height-n('--safeT')-n('--safeB')-2*m;for(const [key,value] of Object.entries({left:l,top:t,width:Math.max(1,w),height:Math.max(1,h)}))dialog.style.setProperty('--paper-'+key,value+'px');}
   function cardRects(){return new Map([...grid.querySelectorAll('.routine-card')].map(card=>[card,card.getBoundingClientRect()]));}
   function moveCards(before){for(const [card,old] of before){if(!card.isConnected||card===sourceCard)continue;const next=card.getBoundingClientRect();const x=old.left-next.left,y=old.top-next.top;if(x||y)FormMotion.play(card,[{transform:`translate(${x}px,${y}px)`},{transform:'none'}],'extended','standard');}}
   function reserve(open){if(!sourceCard?.isConnected)return;const before=cardRects();if(open){sourceCard.style.setProperty('--paper-reserved-height',dialog.getBoundingClientRect().height+'px');sourceCard.dataset.paperExpanded='true';}else{delete sourceCard.dataset.paperExpanded;sourceCard.style.removeProperty('--paper-reserved-height');}moveCards(before);}
   function bounds(rect){return {left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',right:'auto',bottom:'auto'};}
   function morph(from,to){if(!from||!to||!from.width||!from.height||!to.width||!to.height)return null;return FormMotion.play(dialog,[bounds(from),bounds(to)],'extended','standard');}
   function collapse(){if(closing||saving||!dialog.open)return;closing=true;const from=dialog.getBoundingClientRect();reserve(false);const target=sourceCard?.isConnected?sourceCard.getBoundingClientRect():null;dialog.dataset.collapsing='true';shell.removeAttribute('data-paper-open');const motion=morph(from,target);const finish=()=>{if(dialog.open)dialog.close();};if(motion)motion.finished.then(finish,finish);else finish();}
-  addEventListener('labgeometry',()=>{if(dialog.open&&!closing&&sourceCard?.isConnected)reserve(true);});
+  addEventListener('labgeometry',()=>{if(dialog.open&&!closing){fitPaper();if(sourceCard?.isConnected)reserve(true);}});
   function element(tag, text) {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -145,7 +146,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
         if(success){dialog.close();}else status.textContent='Routine management was not completed.';
       },kind==='delete'));
     }
-    description.append(management);body.append(description);
+    description.append(management);
     for (const [exerciseIndex, exercise] of draft.exercises.entries()) {
       const section=element('section');
       section.className='paper-exercise';
@@ -188,8 +189,9 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
         advanced.addEventListener('toggle',()=>{if(advanced.open){for(const peer of body.querySelectorAll('.paper-set-details[open]'))if(peer!==advanced)peer.open=false;}});
       }
       const addSet=action('Add set',()=>{exercise.sets.push({index:exercise.sets.length,type:'normal',weight_kg:null,reps:null});render();body.querySelectorAll('[data-add-set]')[exerciseIndex].focus();});
-      addSet.dataset.addSet='';section.append(addSet);body.append(section);
+      addSet.dataset.addSet='';delete addSet.dataset.surface;delete addSet.dataset.size;delete addSet.dataset.variant;addSet.prepend(FormIcons.create('plus'));section.append(addSet);body.append(section);
     }
+    body.append(description);
     applyMode();
   }
 
@@ -212,7 +214,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     edit.disabled = editing;
     close.disabled = editing;
     bottom.disabled=!editing;
-    bottom.replaceChildren(FormIcons.create(editing?'pencil':'play'),document.createTextNode(editing?'Add exercise':'Start'));
+    bottom.replaceChildren(FormIcons.create(editing?'plus':'play'),document.createTextNode(editing?'Add exercise':'Start'));
     for(const details of body.querySelectorAll('details')){if(!editing)details.open=false;details.querySelector('summary').tabIndex=editing?0:-1;}
     for(const toggle of body.querySelectorAll('.paper-set-details summary'))toggle.setAttribute('aria-disabled',String(!editing));
 
@@ -223,13 +225,13 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     editing = false;
     status.textContent = '';
     render();
-    edit.focus();
+    dialog.focus({preventScroll:true});
   }
 
   edit.addEventListener('click', () => {
     editing = true;
     applyMode();
-    heading.querySelector('input').focus({preventScroll: true});
+    dialog.focus({preventScroll: true});
     FormMotion.play(body, [{opacity: 0.75}, {opacity: 1}], 'quick', 'standard');
   });
   bottom.addEventListener('click',()=>{if(!editing)return;draft.exercises.push({index:draft.exercises.length,title:'',notes:'',sets:[]});render();body.querySelector('.paper-exercise:last-of-type .paper-exercise-bar input').focus();});
@@ -289,6 +291,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     opener = refreshedOpener || opener;
     if(sourceCard?.isConnected){delete sourceCard.dataset.paperExpanded;sourceCard.style.removeProperty('--paper-reserved-height');}
     sourceCard=opener?.closest('.routine-card')||null;
+    reserve(true);
     collapse();
   });
 
@@ -302,9 +305,10 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     editing = Boolean(initialEditing);
     status.textContent = '';
     render();
+    fitPaper();
     dialog.showModal();
     body.scrollTop = 0;
-    (editing?save:close).focus({preventScroll:true});
+    dialog.focus({preventScroll:true});
     const to=dialog.getBoundingClientRect();
     reserve(true);
     shell.dataset.paperOpen='true';
