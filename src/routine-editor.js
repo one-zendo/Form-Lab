@@ -149,15 +149,17 @@ function connect({storage, key, fallback, valid, onSave, onStart}) {
       for(const [setIndex,set] of exercise.sets.entries()){
         if(!set||typeof set!=='object'||Array.isArray(set))continue;
         const row=element('div');row.className='paper-table-row';
-        row.append(element('span',String(setIndex+1)),
+        const advanced=element('details');advanced.className='paper-set-details';
+        const toggle=element('summary',String(setIndex+1));toggle.setAttribute('aria-label','Set '+(setIndex+1)+' options');
+        advanced.append(toggle);
+        row.append(advanced,
           field('Weight (kg)',set,'weight_kg',{step:'any',compact:true}),
           field('Reps',set,'reps',{integer:true,compact:true}));
         const rest=field('Rest (seconds)',exercise,'rest_seconds',{integer:true,compact:true});
         const restInput=rest.querySelector('input');rests.push(restInput);
         restInput.addEventListener('input',()=>{for(const peer of rests)if(peer!==restInput)peer.value=restInput.value;});
         row.append(rest);section.append(row);
-        const advanced=element('details');advanced.className='paper-advanced paper-set-details';
-        advanced.append(element('summary','Set '+(setIndex+1)+' details'));
+        
         const fields=element('div');fields.className='routine-paper-set';
         fields.append(field('Type',set,'type',{values:['normal','warmup','dropset','failure']}));
         if(!set.rep_range||typeof set.rep_range!=='object'){
@@ -165,8 +167,9 @@ function connect({storage, key, fallback, valid, onSave, onStart}) {
           appendRange(fields,range,()=>{if(range.start!==null||range.end!==null)set.rep_range=range;else if(originalRange===undefined)delete set.rep_range;else set.rep_range=originalRange;});
         }else appendRange(fields,set.rep_range);
         fields.append(field('Distance (m)',set,'distance_meters',{step:'any'}),field('Time (seconds)',set,'duration_seconds',{integer:true}));
-        advanced.append(fields,action('Remove set',()=>{exercise.sets.splice(setIndex,1);renumber(exercise.sets);render();body.querySelectorAll('[data-add-set]')[exerciseIndex].focus();},true));
-        section.append(advanced);
+        const panel=element('div');panel.className='paper-set-panel';panel.append(fields,action('Remove set',()=>{exercise.sets.splice(setIndex,1);renumber(exercise.sets);render();body.querySelectorAll('[data-add-set]')[exerciseIndex].focus();},true));
+        advanced.append(panel);
+        advanced.addEventListener('toggle',()=>{if(advanced.open){for(const peer of body.querySelectorAll('.paper-set-details[open]'))if(peer!==advanced)peer.open=false;}});
       }
       const addSet=action('Add set',()=>{exercise.sets.push({index:exercise.sets.length,type:'normal',weight_kg:null,reps:null});render();body.querySelectorAll('[data-add-set]')[exerciseIndex].focus();});
       addSet.dataset.addSet='';section.append(addSet);body.append(section);
@@ -195,6 +198,7 @@ function connect({storage, key, fallback, valid, onSave, onStart}) {
     bottom.disabled=!editing&&!onStart;
     bottom.replaceChildren(FormIcons.create(editing?'pencil':'play'),document.createTextNode(editing?'Add exercise':'Start'));
     for(const details of body.querySelectorAll('details')){if(!editing)details.open=false;details.querySelector('summary').tabIndex=editing?0:-1;}
+    for(const toggle of body.querySelectorAll('.paper-set-details summary'))toggle.setAttribute('aria-disabled',String(!editing));
 
   }
 

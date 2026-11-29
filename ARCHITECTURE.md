@@ -45,3 +45,7 @@ Build 161 retains the existing routine-editor transaction and modal, changing on
 
 
 Build 162 candidate: dataset-local activeSession stored atomically with workout history; Workouts hosts session controls and history list. Shared geometry unchanged. Browser acceptance pending.
+
+
+### Digital Paper exercise refinement (Build 162 candidate)
+The Set column uses the shared 44 CSS px minimum target and 0.55 fractional track; the three value tracks share remaining space equally with the shared 4 px gap and minimum target. Set numbers are contextual disclosure controls in edit mode only. Advanced properties and removal occupy an overlay rather than an in-flow details row; the same grid remains in view and edit. Rest synchronization, draft validation, storage and workout Start integration are retained. Browser and physical acceptance pending.
