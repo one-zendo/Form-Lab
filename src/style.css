@@ -339,9 +339,12 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #performance-card{position:relative}
 #performance-card .progress-card-label{padding-inline-end:92px}
 .training-period{position:absolute;inset-inline-end:var(--space-content);top:var(--space-content)}
-.training-period select{font:var(--type-caption);color:var(--ink);background:var(--surface);border:0;min-height:44px;max-width:90px}
+.training-period>button{font:var(--type-caption);color:var(--ink);background:var(--surface);border:0;min-height:44px;max-width:90px}
 .progress-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #progress-dashboard .day-dot{border-radius:50%;background:var(--selected)}
 #progress-dashboard .trained .day-dot{background:var(--analytics-consistency);color:var(--canvas)}
 #progress-records .progress-visual,#progress-time .progress-visual{display:grid;gap:var(--space-associated);font:var(--type-caption)}
 #progress-dashboard .progress-visual[hidden]{display:none}
+
+/* Build 189: shared paper menu surface, anchored period options */
+#period-menu{top:100%;right:0;min-width:132px;max-width:none;max-height:none}#period-menu[hidden]{display:none}#period-menu>button{font:var(--type-caption);color:var(--ink);background:transparent;border:0;text-align:start;min-height:44px;padding-inline:var(--space-associated);white-space:nowrap}#performance-card:has(#period-menu:not([hidden])){z-index:11}#progress-dashboard [data-motion-expand]>[data-motion-clip]{min-height:0;overflow:hidden}

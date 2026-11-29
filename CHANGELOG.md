@@ -616,3 +616,6 @@ Compact native period selector, inline accessible chart selection, weekly workou
 
 ## Build 188 — Training chart color correction
 Default bars use the shared analytics-volume token in Studio and Obsidian. Only nonselected bars dim when a selection exists. Existing focus, selection, motion and geometry retained. Browser acceptance pending.
+
+## Build 189
+Training period uses the existing paper-mini-menu surface; Progress expansion panels use shared motion clip/content structure to prevent collapsed numeric detail leakage. Browser validation pending.
