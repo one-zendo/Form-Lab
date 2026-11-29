@@ -270,7 +270,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     dialog.focus({preventScroll: true});
     
   });
-  bottom.addEventListener('click',()=>{if(!editing||pendingRow)return;draft.exercises.push({index:draft.exercises.length,title:'',notes:'',sets:[]});render();body.querySelector('.paper-exercise:last-of-type .paper-exercise-bar input').focus();});
+  bottom.addEventListener('click',()=>{if(!editing||pendingRow)return;FormExercisePicker.open(selection=>{if(!dialog.open||!editing)return;draft.exercises.push({index:draft.exercises.length,...selection,notes:'',sets:[]});render();body.querySelector('.paper-exercise:last-of-type .paper-exercise-bar input')?.focus();});});
   cancel.addEventListener('click', discard);
   close.addEventListener('click', collapse);
   titleToggle.addEventListener('click',()=>{if(!editing)collapse();});
