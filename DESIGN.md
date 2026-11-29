@@ -412,3 +412,6 @@ Two-column metric selection, shared SVG button paint, semantic theme colors, 8px
 
 ## Build 201 · Compact Training
 Comparison above borderless two-column metric grid; selected shared SVG fill only. 64 CSS px minimum cell height, shared 8px inset and 4px internal gap. Inline comparison bars and values; hide redundant headline. Retain calendar navigation and existing analytics and geometry. Browser acceptance pending.
+
+## Build 202 — Training refinement
+Use shared Card title, Secondary, Large title and Caption roles; 60px minimum adaptive metric cells with shared 8px padding, 4px internal/row gap, 8px column gap and 12px section gap. Three columns when content width reaches 520px; otherwise two. Shared comparison grid aligns labels, 10px bars and values. Retain all six percentage comparisons, semantic icons, calendar controls, real analytics, history disclosure, existing motion and hardware calibration. Remove redundant visible comparison heading and checkmark; retain hidden legacy chart targets for compatibility. Browser and physical acceptance pending.

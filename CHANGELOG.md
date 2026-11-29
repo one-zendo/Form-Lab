@@ -657,3 +657,6 @@ Extract Training card UI, repair icon and selection-track initialization, use sh
 
 ## Build 201
 Compact Training card with comparison above metric grid, shared selection fill and reduced spacing. Browser acceptance pending.
+
+## Build 202 — Training refinement
+Use shared Card title, Secondary, Large title and Caption roles; 60px minimum adaptive metric cells with shared 8px padding, 4px internal/row gap, 8px column gap and 12px section gap. Three columns when content width reaches 520px; otherwise two. Shared comparison grid aligns labels, 10px bars and values. Retain all six percentage comparisons, semantic icons, calendar controls, real analytics, history disclosure, existing motion and hardware calibration. Remove redundant visible comparison heading and checkmark; retain hidden legacy chart targets for compatibility. Browser and physical acceptance pending.
