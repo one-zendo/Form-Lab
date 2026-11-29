@@ -604,3 +604,6 @@ Shared root analytics color tokens with Studio light/dark variants and monochrom
 
 ## Build 184 — Apple-inspired Studio default
 Light (Studio) is the initial theme for new or unset preferences; explicit saved choices remain intact. Studio uses Apple-inspired blue, purple, orange, indigo and cyan analytics tokens with dark appearance variants. Shared primary actions use contrast-adjusted blue; Obsidian retains neutral primary and analytics tokens and its existing workout accent. Geometry, storage schema and motion are unchanged. Browser, deployment and physical acceptance pending.
+
+## Build 185 — Distinct Progress semantic colors
+Studio Light: volume #007AFF, strength #AF52DE, consistency #FF9500, muscle distribution #FF2D55, records #34C759, training time #32ADE6. Studio Dark uses corresponding appearance-adjusted colors. Existing neutral surfaces, typography, Obsidian overrides, analytics and motion remain unchanged. Browser and deployment acceptance pending.
