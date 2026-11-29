@@ -16,7 +16,7 @@ const mappings=Object.freeze({
 "07B38369":Object.freeze({id:"B3Rxp6L",name:"Dumbbell Incline Bench Press",equipment:Object.freeze(["dumbbell"])}),
 "D5D0354D":Object.freeze({id:"dRTfGZT",name:"Machine Lateral Raise",equipment:Object.freeze(["leverage machine"])}),
 "EB43ADD4":Object.freeze({id:"eXFXCY0",name:"Machine Seated Crunch",equipment:Object.freeze(["leverage machine"])}),
-"2B4B7310":Object.freeze({id:"o6LqKKP",name:"barbell romanian deadlift",equipment:Object.freeze(["barbell"])}),
+"2B4B7310":Object.freeze({id:"wQ2c4XD",name:"barbell romanian deadlift",equipment:Object.freeze(["barbell"])}),
 "75A4F6C4":Object.freeze({id:"my33uHU",name:"Machine Leg Extension",equipment:Object.freeze(["leverage machine"])}),
 "E05C2C38":Object.freeze({id:"ykUOVze",name:"Machine Standing Calf Raise",equipment:Object.freeze(["leverage machine"])}),
 "99D5F10E":Object.freeze({id:"NAgVB3t",name:"wheel rollout",equipment:Object.freeze(["ab wheel"])}),
@@ -33,7 +33,7 @@ const visible=typeof IntersectionObserver==='function'?new IntersectionObserver(
 function thumbnail(exercise){
  const host=document.createElement('span');host.className='exercise-media';host.dataset.mediaState='placeholder';host.setAttribute('aria-label','Exercise illustration unavailable');host.append(FormIcons.create('dumbbell'));
  const id=exercise?.exercise_template_id;if(!resolve(id)){host.dataset.mediaState='unmatched';host.title='No verified exercise illustration';return host;}
- let started=false;host.formLoad=async()=>{if(started||!host.isConnected)return;started=true;try{const match=resolve(id);if(!host.isConnected)return;if(!match){host.dataset.mediaState='unmatched';host.title='No exact ExerciseDB match';return;}const img=document.createElement('img');img.alt='';img.loading='eager';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();host.dataset.mediaState='media-error';host.title='Exercise image unavailable';};host.dataset.mediaState='loading';img.hidden=true;host.append(img);img.onload=()=>{if(!host.isConnected)return;img.hidden=false;host.replaceChildren(img);host.dataset.mediaState='loaded';host.setAttribute('aria-label',match.name+' demonstration');};img.src=match.gifUrl;}catch{host.dataset.mediaState='network-error';host.title='ExerciseDB request unavailable';}};
+ let started=false;host.formLoad=async()=>{if(started||!host.isConnected)return;started=true;try{const match=resolve(id);if(!host.isConnected)return;if(!match){host.dataset.mediaState='unmatched';host.title='No exact ExerciseDB match';return;}const img=document.createElement('img');img.alt='';img.loading='eager';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();host.dataset.mediaState='media-error';host.title='Exercise image unavailable';};host.dataset.mediaState='loading';img.hidden=true;host.append(img);img.onload=()=>{if(!host.isConnected)return;img.hidden=false;host.replaceChildren(img);host.dataset.mediaState='loaded';host.setAttribute('aria-label',(exercise.title||match.name)+' demonstration');};img.src=match.gifUrl;}catch{host.dataset.mediaState='network-error';host.title='ExerciseDB request unavailable';}};
  // Animation is optional: honor reduced motion and keep workout logging independent of the provider.
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(()=>{if(host.isConnected){if(visible)visible.observe(host);else host.formLoad();}});
  return host;
