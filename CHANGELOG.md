@@ -666,3 +666,6 @@ Replace the Training card markup, renderer and local styles; remove hidden legac
 
 ## Build 204 — Restore global stylesheet
 Restore the complete pre-rebuild shared stylesheet and retain the new Training component style section. Build 203 accidentally removed global root tokens, reset and shell rules during legacy selector cleanup. No data or hardware changes. Legacy inactive selectors retained to avoid collateral deletion; browser acceptance pending.
+
+## Build 205 — Tappable Training metrics
+Compact period select in card header, date navigation, trackless 8px comparison bars with matching semantic colors, subtle neutral SVG surfaces for every metric, selected semantic tint and outline (neutral Obsidian). Preserve actual period analytics, percentages, icon colors, history disclosure, shared motion and hardware. Browser acceptance pending.
