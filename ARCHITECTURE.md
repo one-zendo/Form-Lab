@@ -128,3 +128,6 @@ Register missing chevron-up in shared icon catalog; previous expansion threw bef
 Build 198: active-engine.js owns immutable session transitions and single dataset writes; active-ui.js owns the active workout dialog. History supplies the existing dataset key and serializes writes using its lock. Active sessions defer automatic refresh.
 
 Build 202: Training card uses shared typography roles and container-width grid; comparison rows share a single grid. Legacy chart targets remain hidden for existing chart rendering. Analytics, storage and hardware unchanged. Runtime verification pending.
+
+## Build 203 — Training rebuild
+Replace the Training card markup, renderer and local styles; remove hidden legacy controls and chart targets. Keep read-only period analytics, selected metric persistence, shared surface and motion, semantic colors, six percentage comparisons and calibrated shell. Visible calendar controls and aligned bars precede the adaptive metric grid; history uses a Lucide disclosure and accessible chart selection. Runtime and physical acceptance pending.

@@ -660,3 +660,6 @@ Compact Training card with comparison above metric grid, shared selection fill a
 
 ## Build 202 — Training refinement
 Use shared Card title, Secondary, Large title and Caption roles; 60px minimum adaptive metric cells with shared 8px padding, 4px internal/row gap, 8px column gap and 12px section gap. Three columns when content width reaches 520px; otherwise two. Shared comparison grid aligns labels, 10px bars and values. Retain all six percentage comparisons, semantic icons, calendar controls, real analytics, history disclosure, existing motion and hardware calibration. Remove redundant visible comparison heading and checkmark; retain hidden legacy chart targets for compatibility. Browser and physical acceptance pending.
+
+## Build 203 — Training rebuild
+Replace the Training card markup, renderer and local styles; remove hidden legacy controls and chart targets. Keep read-only period analytics, selected metric persistence, shared surface and motion, semantic colors, six percentage comparisons and calibrated shell. Visible calendar controls and aligned bars precede the adaptive metric grid; history uses a Lucide disclosure and accessible chart selection. Runtime and physical acceptance pending.
