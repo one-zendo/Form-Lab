@@ -11,7 +11,38 @@ const candidates=Object.freeze({
 '6A6C31A5':['cable pulldown','cable'],
 '878CD1D0':['dumbbell shoulder press','dumbbell'],
 '12017185':['dumbbell fly','dumbbell'],
-'37FCC2BB':['dumbbell curl','dumbbell']
+'37FCC2BB':['dumbbell curl','dumbbell'],
+"D57C2EC7":["barbell hip thrust","barbell"],
+"B5D3A742":["dumbbell bulgarian split squat","dumbbell"],
+"F4B4C6EE":["lever hip abduction","leverage machine"],
+"4E5257DE":["cable close grip pulldown","cable"],
+"0393F233":["cable seated row with v bar","cable"],
+"B123DD01":["lever pullover","leverage machine"],
+"D8281C62":["lever reverse fly","leverage machine"],
+"2DBCA395":["cable behind the back curl","cable"],
+"D5D0354D":["lever lateral raise","leverage machine"],
+"93A552C6":null,
+"EB43ADD4":["lever crunch","leverage machine"],
+"2B4B7310":["barbell romanian deadlift","barbell"],
+"C7973E0E":["lever leg press","leverage machine"],
+"CBA02382":["lever glute kickback","leverage machine"],
+"E05C2C38":["lever standing calf raise","leverage machine"],
+"FBB62888":null,
+"B9380898":["dead hang","body weight"],
+"31B8DA0F":["weighted lying neck flexion","weighted"],
+"5013b059-a457-42fb-bd7f-99b5665c1278":["weighted side lying neck lateral flexion","weighted"],
+"9DCE2D64":["lever pec deck fly","leverage machine"],
+"99D5F10E":["wheel roll out","wheel roller"],
+"3092FADD":["lever triceps extension","leverage machine"],
+"6A8D3193":null,
+"B5EFBF9C":["cable overhead triceps extension","cable"],
+"F8356514":["hanging leg raise","body weight"],
+"22FEDCA4":["lying neck flexion","body weight"],
+"0910BD28":["lying neck extension","body weight"],
+"1006DF48":null,
+"CC35A01F":null,
+"BC10A922":["decline crunch","body weight"],
+"D6A73CF2":["weighted lying neck extension","weighted"]
 });
 const normalize=s=>String(s??'').trim().toLowerCase().replace(/\s+/g,' ');
 function exactMatch(rows,candidate){
@@ -27,7 +58,7 @@ function createCatalog(fetcher){
  function resolve(id){
   const candidate=Object.hasOwn(candidates,id)?candidates[id]:null;if(!candidate)return Promise.resolve(null);
   if(pending.has(id))return pending.get(id);
-  const task=tail.then(async()=>{const response=await fetcher(base+'/exercises/search?q='+encodeURIComponent(candidate[0])+'&limit=10',{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error('ExerciseDB unavailable');const payload=await response.json();return exactMatch(payload.data,candidate);});
+  const task=tail.then(async()=>{const response=await fetcher(base+'/exercises/search?q='+encodeURIComponent(candidate[0])+'&limit=10',{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(10000):undefined});if(!response.ok)throw Error('ExerciseDB unavailable');const payload=await response.json();const rows=Array.isArray(payload)?payload:Array.isArray(payload.data)?payload.data:Array.isArray(payload.exercises)?payload.exercises:null;if(!rows)throw Error('Unexpected ExerciseDB response');return exactMatch(rows,candidate);});
   tail=task.catch(()=>null);pending.set(id,task);task.catch(()=>{pending.delete(id);});return task;
  }
  return {resolve};
@@ -37,8 +68,8 @@ const catalog=createCatalog((...args)=>fetch(...args));
 const visible=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){visible.unobserve(entry.target);entry.target.formLoad();}}):null;
 function thumbnail(exercise){
  const host=document.createElement('span');host.className='exercise-media';host.dataset.mediaState='placeholder';host.setAttribute('aria-label','Exercise illustration unavailable');host.append(FormIcons.create('dumbbell'));
- const id=exercise?.exercise_template_id;if(!Object.hasOwn(candidates,id))return host;
- let started=false;host.formLoad=async()=>{if(started||!host.isConnected)return;started=true;try{const match=await catalog.resolve(id);if(!match||!host.isConnected)return;const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.onload=()=>{if(!host.isConnected)return;host.replaceChildren(img);host.dataset.mediaState='loaded';host.setAttribute('aria-label',match.name+' demonstration');};img.onerror=()=>{host.dataset.mediaState='placeholder';};img.src=match.gifUrl;}catch{host.dataset.mediaState='placeholder';}};
+ const id=exercise?.exercise_template_id;if(!Object.hasOwn(candidates,id)||!candidates[id]){host.dataset.mediaState='unmatched';host.title='No verified exercise illustration';return host;}
+ let started=false;host.formLoad=async()=>{if(started||!host.isConnected)return;started=true;try{const match=await catalog.resolve(id);if(!host.isConnected)return;if(!match){host.dataset.mediaState='unmatched';host.title='No exact ExerciseDB match';return;}const img=document.createElement('img');img.alt='';img.loading='eager';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();host.dataset.mediaState='media-error';host.title='Exercise image unavailable';};host.dataset.mediaState='loading';img.hidden=true;host.append(img);img.onload=()=>{if(!host.isConnected)return;img.hidden=false;host.replaceChildren(img);host.dataset.mediaState='loaded';host.setAttribute('aria-label',match.name+' demonstration');};img.src=match.gifUrl;}catch{host.dataset.mediaState='network-error';host.title='ExerciseDB request unavailable';}};
  // Animation is optional: honor reduced motion and keep workout logging independent of the provider.
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(()=>{if(host.isConnected){if(visible)visible.observe(host);else host.formLoad();}});
  return host;
