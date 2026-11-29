@@ -506,3 +506,6 @@ Move empty workout action to bottom, remove filled surface, use standalone play 
 
 ## Build 157
 Extend FP Native/Safari scroll-content article card surfaces by 8 CSS px per side, preserving content axes and existing navigation/viewport constraints. Update release metadata and static regression coverage. Browser and physical acceptance pending.
+
+## Build 158
+FP Native and Safari scroll-content article card surfaces span the measured shell width, including drawable safe-area and Native rail reservation regions behind the navigation. Equal inline padding compensation preserves the original content axes, including the rail clearance. The shell still clips at the measured viewport; Safari cannot paint outside it. Hardware references, navigation, headline, vertical spacing, shared SVG renderer and other profiles are unchanged. Supersedes Build 157's 8 px extension. Browser and physical acceptance pending.

@@ -40,3 +40,5 @@ Build 156: src/routine-editor.js owns the native modal, inline fields and isolat
 The dialog uses the shared SVG surface and motion runtime. Browser regressions exercise the five hardware profiles in both viewport environments, with separate Chromium and WebKit runs, plus persistence and focus behavior. Simulated browser coverage and physical acceptance are tracked independently.
 
 Build 157: FP-only scroll-content article layout extends card hosts using the shared associated spacing token with matching inline padding compensation. Existing SVG renderer, viewport and rail ownership remain unchanged.
+
+Build 158 supersedes the limited FP extension using existing shell safe inset, rail and margin tokens to expand scroll-content article hosts with equal padding compensation. No viewport detection or hardware changes.

@@ -274,3 +274,6 @@ Presentation uses shared Extended/Entry motion and edit activation uses Quick/St
 
 ## Build 157 · FP card surface extension
 FP Native and Safari scroll-content article cards extend horizontally into the existing 16 CSS px outer margin by the shared associated spacing (8 px) per side. Compensate with equal additional inline padding, preserving content axes, vertical spacing, header and navigation placement. Native rail reservation and Safari drawable exclusion remain intact. Shared SVG renderer measures the expanded card host; no alternate paint or hardware calibration. Other profiles and routine modal are unchanged. Physical acceptance pending.
+
+## Build 158 · Full drawable FP card surfaces
+FP Native and Safari scroll-content article card surfaces span the measured shell width, including drawable safe-area and Native rail reservation regions behind the navigation. Equal inline padding compensation preserves the original content axes, including the rail clearance. The shell still clips at the measured viewport; Safari cannot paint outside it. Hardware references, navigation, headline, vertical spacing, shared SVG renderer and other profiles are unchanged. Supersedes Build 157's 8 px extension. Browser and physical acceptance pending.
