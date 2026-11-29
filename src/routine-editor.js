@@ -93,10 +93,12 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     closing=true;dismissMenu();
     const from=dialog.getBoundingClientRect();
     FormMotion.cancel(dialog);
+    for(const bar of body.querySelectorAll('.paper-exercise-bar')){const input=bar.querySelector('input');if(input){input.style.width=input.getBoundingClientRect().width+'px';input.style.maxWidth='none';}}
     if(sourceCard?.isConnected)sourceCard.dataset.paperReturning='true';
     reserve(false);
     const target=sourceCard?.isConnected?sourceCard.getBoundingClientRect():null;
     dialog.dataset.collapsing='true';shell.removeAttribute('data-paper-open');
+    for(const bar of body.querySelectorAll('.paper-exercise-bar'))FormMotion.play(bar,[{opacity:1},{opacity:0}],'quick','standard');
     FormMotion.play(edit,[{opacity:getComputedStyle(edit).opacity},{opacity:0}],'extended','standard');
     FormMotion.play(close.querySelector('svg'),[{transform:getComputedStyle(close.querySelector('svg')).transform},{transform:'rotate(-90deg)'}],'extended','standard');
     // Commit final geometry before animation so the last frame cannot snap back.

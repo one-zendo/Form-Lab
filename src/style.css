@@ -280,3 +280,6 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 :root, .form-surface>path{transition:background-color var(--duration-standard) var(--ease-standard),color var(--duration-standard) var(--ease-standard),fill var(--duration-standard) var(--ease-standard),stroke var(--duration-standard) var(--ease-standard)}
 
 #routine-grid .routine-card[data-paper-returning=true]{visibility:hidden}
+
+#routine-paper[data-collapsing=true] .paper-exercise-bar{opacity:0;overflow:hidden;white-space:nowrap}
+#routine-paper[data-collapsing=true] .paper-exercise-bar input{white-space:nowrap;text-overflow:clip}

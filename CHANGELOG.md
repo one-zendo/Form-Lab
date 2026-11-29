@@ -586,3 +586,7 @@ Refine routine motion without replacing custom choreography. Syntax checked; bro
 
 ## Build 179
 Fix premature source-card reveal and potential final-frame geometry snap during reverse paper morph. Syntax checked; runtime verification pending.
+
+
+## Build 180
+Stabilize exercise title text during reverse morph. Syntax checked; visual acceptance pending.

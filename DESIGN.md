@@ -341,3 +341,7 @@ Preserve custom card bounds morph, reserved grid slot, FLIP movement, 7px backgr
 
 ### Build 179 — Reverse paper morph
 Keep the returning source card hidden while releasing its reserved height; commit the measured destination bounds before the reverse animation. Reveal the source only when the dialog closes. Content fade uses extended timing. Preserve existing FLIP and blur.
+
+
+### Build 180 — Exercise title exit
+Freeze exercise title input width at the expanded measurement during collapse and fade exercise title bars over Quick 120ms, clipping overflow without reflowing text. Keep the existing reverse card morph and routine header unchanged.
