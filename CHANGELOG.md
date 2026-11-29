@@ -643,3 +643,6 @@ Expanded inline previews expose a bare pencil in the header with the shared 44px
 
 ## Build 197 — Routine expansion icon repair
 Register missing chevron-up in shared icon catalog; previous expansion threw before revealing preview. Verify catalog contains routine icons and scripts parse. No geometry or storage changes. Browser acceptance pending.
+
+## Build 198
+Fresh active workout engine and initial UI integration. Existing dataset keys and geometry retained. Browser and deployment acceptance pending; rest controls and add-exercise initial implementation are not final visual acceptance.

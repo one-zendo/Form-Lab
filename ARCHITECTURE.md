@@ -124,3 +124,5 @@ Expanded inline previews expose a bare pencil in the header with the shared 44px
 
 ## Build 197 — Routine expansion icon repair
 Register missing chevron-up in shared icon catalog; previous expansion threw before revealing preview. Verify catalog contains routine icons and scripts parse. No geometry or storage changes. Browser acceptance pending.
+
+Build 198: active-engine.js owns immutable session transitions and single dataset writes; active-ui.js owns the active workout dialog. History supplies the existing dataset key and serializes writes using its lock. Active sessions defer automatic refresh.
