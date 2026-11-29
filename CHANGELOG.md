@@ -704,3 +704,6 @@ Build 214 diagnostic: use documented after parameter with nextCursor, retain dup
 
 ## Build 214 — Verified static exercise media (partial coverage)
 GitHub job 141435771081 retrieved 1500 catalog records and decoded exact matches for dumbbell fly, dumbbell bench press and cable pulldown in Chromium and WebKit. Ship only these three permanent mappings, no runtime search or catalog downloads. Preserve unmatched placeholders and reduced-motion behavior. Development-only probe now logs names and equipment for further review; no bulk media copies. Full quality job 141435771266 failed on ambiguous Workouts role locators across browser configurations; additional regression remediation pending. No storage or geometry changes.
+
+## Build 215 — Expanded local exercise metadata
+Provider identities and equipment sourced from catalog job 141437214847. 21 conservative equivalents including three previously browser-verified GIFs; remaining ambiguous or absent variants retain placeholders. New mapped images require live decode verification; browser test now checks all static mappings directly without downloading the catalog. Expose immutable list() records with local and provider identities, names and equipment for the future library. No workout record, storage or geometry changes. Broader browser regression failures remain open.
