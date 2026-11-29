@@ -526,3 +526,7 @@ Set numbers occupy an adaptive column with the shared 44 CSS px minimum target; 
 
 ## Build 164 — Coordinated routine paper motion
 Retain the full usable-shell modal, stationary edit geometry, and original routine grid. View close uses the shared chevron-down icon; edit cancellation retains X. Morph actual source-card bounds to modal bounds and back via Extended/Standard motion. Reserve the measured modal height in the source grid slot during expansion; animate displaced cards to their new positions and restore the slot on collapse. Blur the underlying header, scroll region and navigation by 7 CSS px, not the paper. Reduced motion settles immediately. Save/cancel persistence and unavailable workout-start behavior are retained. Browser and physical acceptance pending.
+
+
+## Build 165 — Emoji-free routine editor names
+Reuse the shared title sanitizer in routine and exercise name fields in view and edit modes. Explicit Save persists sanitized names; opening or cancelling does not write storage. Notes and other fields are unchanged. Emoji-only names require a valid replacement. Browser acceptance pending.

@@ -117,7 +117,7 @@ function connect({storage, key, fallback, valid, onSave}) {
       input.dataset.numerals = 'tabular';
     }
     input.required = Boolean(required);
-    input.value = object[key] ?? '';
+    input.value = key==='title' ? FormMuscles.cleanTitle(object[key]) : (object[key] ?? '');
     input.addEventListener('input', () => {
       object[key] = input.type === 'number' ? numberValue(input.value) : input.value;
       if (required) validateTitle(input);
@@ -128,7 +128,7 @@ function connect({storage, key, fallback, valid, onSave}) {
   }
 
   function validateTitle(input) {
-    input.setCustomValidity(input.value.trim() ? '' : 'Enter a name.');
+    input.setCustomValidity(FormMuscles.cleanTitle(input.value) ? '' : 'Enter a name.');
   }
 
   function render() {
@@ -248,6 +248,8 @@ function connect({storage, key, fallback, valid, onSave}) {
     if (!editing || saving) return;
     for (const input of dialog.querySelectorAll('input[required]')) validateTitle(input);
     if (!form.reportValidity()) return;
+    draft.title=FormMuscles.cleanTitle(draft.title);
+    for(const exercise of draft.exercises)exercise.title=FormMuscles.cleanTitle(exercise.title);
     for (const exercise of draft.exercises) {
       if (exercise.sets.some(set => {
         const range = set?.rep_range;
