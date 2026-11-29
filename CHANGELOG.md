@@ -640,3 +640,6 @@ Routine cards use compact inset, upper-right 44px chevron, 4px metadata spacing,
 
 ## Build 196 — Explicit routine editing
 Expanded inline previews expose a bare pencil in the header with the shared 44px target; collapsed cards hide it. Pencil opens Digital Paper directly in edit mode. Save rebuilds the expanded preview and restores pencil focus; direct-edit cancel closes without saving. Expanded IDs are transient UI state, and scroll position is restored on close. No hardware or storage schema changes. Syntax checked; browser and physical acceptance pending.
+
+## Build 197 — Routine expansion icon repair
+Register missing chevron-up in shared icon catalog; previous expansion threw before revealing preview. Verify catalog contains routine icons and scripts parse. No geometry or storage changes. Browser acceptance pending.
