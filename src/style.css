@@ -293,3 +293,8 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .progress-extra-detail small{font:var(--type-caption);overflow-wrap:anywhere}
 .progress-card summary{min-height:var(--target);cursor:pointer}
 .progress-summary-value{overflow-wrap:anywhere}
+
+.progress-visual svg{display:block;width:100%;height:auto;max-height:100px}
+.progress-card details[open] .progress-extra-detail{animation:progress-detail-enter var(--duration-standard) var(--ease-standard) both}
+@keyframes progress-detail-enter{from{opacity:0;transform:translateY(var(--motion-reveal))}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.progress-card details[open] .progress-extra-detail{animation:none}}

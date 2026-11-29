@@ -10,6 +10,9 @@ jobs:
           node-version: 22
       - run: for f in src/*.js tests/*.cjs; do node --check "$f" || exit 1; done
       - run: node --test tests/*.test.cjs
-      - run: npm install --no-save --no-package-lock playwright@1.62.1
-      - run: npx playwright install --with-deps chromium webkit
-      - run: node --test tests/routine-editor.browser.cjs
+      - if: ${{ !cancelled() }}
+        run: npm install --no-save --no-package-lock playwright@1.62.1
+      - if: ${{ !cancelled() }}
+        run: npx playwright install --with-deps chromium webkit
+      - if: ${{ !cancelled() }}
+        run: node --test tests/routine-editor.browser.cjs tests/progress.browser.cjs

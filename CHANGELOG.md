@@ -593,3 +593,5 @@ Stabilize exercise title text during reverse morph. Syntax checked; visual accep
 
 ## Build 181 — Progress redesign candidate
 Six cards and interactive rounded bars; retained Reps and Time selectors, period aggregation, shared surfaces and theme tokens. Added analytics regression tests. Browser, CI and physical acceptance pending. Isolated branch only; no deployment. Existing baseline static tests contain stale Build 161 expectations and are not weakened here.
+
+Build 181 follow-up: strength trend and muscle distribution SVG marks, reduced-motion detail reveal, storage refresh, and dedicated two-engine ten-profile Progress regression. Corrected selected stale static expectations; remaining failures require review. Browser workflow runs even if static tests fail, without suppressing job failure.

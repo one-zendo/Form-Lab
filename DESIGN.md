@@ -348,3 +348,5 @@ Freeze exercise title input width at the expanded measurement during collapse an
 
 ## Build 181 — Progress redesign
 Six shared card surfaces: Training volume (retain Volume, Reps and Time selectors), Strength, Consistency, Muscle distribution, Personal records and Training time. Retain 1W/1M/1Y bucket semantics and existing geometry profiles. Volume chart uses rounded SVG marks with no tracks, keyboard and tap selection, and existing motion and theme tokens. Additional card details use existing typography and disclosure. Values come from active training history only; no illustrative figures. Candidate visual and physical acceptance pending.
+
+Build 181 candidate detail visualization: strength shows a single comparable exercise series, muscle distribution shows proportionate working-set segments and accessible labels. Detail entry uses shared Standard motion and respects reduced motion. No new hardware or surface tokens.
