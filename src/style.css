@@ -158,11 +158,11 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #routine-paper[open]{inset:auto;left:var(--paper-left);top:var(--paper-top);width:var(--paper-width);height:var(--paper-height)}
 #routine-paper:focus{outline:none}
 #routine-paper::backdrop{background:transparent}
-#shell>#scroll,#shell>header,#shell>nav{transition:filter var(--duration-extended) var(--ease-standard)}
+
 #shell[data-paper-open]>:is(#scroll,header,nav){filter:blur(7px)}
 #routine-grid .routine-card[data-paper-expanded=true]{min-height:var(--paper-reserved-height);visibility:hidden}
-#routine-paper[data-collapsing=true]{pointer-events:none}
-#routine-paper[data-collapsing=true] .routine-paper-content{opacity:0;transition:opacity var(--duration-extended) var(--ease-standard)}
+
+
 #routine-paper>form{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:var(--space-associated);height:100%;min-height:0;min-width:0;overflow:hidden}
 .routine-paper-bar{display:grid;grid-template-columns:minmax(0,1fr) var(--target) var(--target);gap:var(--space-related);align-items:center;min-height:var(--target)}
 .paper-heading,.paper-heading h2{min-width:0;margin:0}.paper-heading [data-paper-title-toggle]{display:flex;align-items:center;justify-content:flex-start;text-align:start;width:100%;min-width:0;min-height:var(--target);padding:0;font:var(--type-page-headline);text-transform:none;letter-spacing:-.04375rem;overflow-wrap:anywhere}.paper-heading [hidden]{display:none!important}#routine-paper[data-editing=true] .paper-heading{padding-inline-end:20px}
@@ -178,7 +178,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .routine-paper-footer [role=status]:empty{display:none}
 .routine-paper-footer [data-paper-bottom]{width:100%;height:var(--standard)}
 #routine-paper[data-editing=true] [data-paper-bottom]{--button-fill:var(--surface);--button-stroke:var(--outline);color:var(--ink)}
-.paper-exercise{position:relative;isolation:isolate;display:grid;gap:var(--space-related);padding:var(--space-associated);min-width:0;flex:none}.paper-exercise::before{content:"";position:absolute;inset:0;border:var(--outline-width) solid transparent;border-radius:var(--button-radius);pointer-events:none;transition:border-color var(--duration-standard) var(--ease-standard)}#routine-paper[data-editing=true] .paper-exercise::before{border-color:var(--outline)}
+.paper-exercise{position:relative;isolation:isolate;display:grid;gap:var(--space-related);padding:var(--space-associated);min-width:0;flex:none}.paper-exercise::before{content:"";position:absolute;inset:0;border:var(--outline-width) solid transparent;border-radius:var(--button-radius);pointer-events:none;}#routine-paper[data-editing=true] .paper-exercise::before{border-color:var(--outline)}
 .paper-exercise-bar{display:grid;grid-template-columns:minmax(0,1fr) var(--target);gap:var(--space-related);align-items:center}
 .paper-table-row{position:relative;display:grid;grid-template-columns:minmax(var(--target),.55fr) repeat(2,minmax(0,1fr)) var(--target);align-items:center;gap:var(--space-related);text-align:center;font:var(--type-secondary)}
 .paper-table-head{color:var(--muted);font:var(--type-caption)}
@@ -208,7 +208,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #shell[data-routine-input=pointer] #routine-paper button:focus-visible>.form-surface>.form-focus{display:none}
 
 /* Build 169 shared header and direct draft deletion. */
-.paper-remove{display:grid;place-items:center;width:var(--target);height:var(--target);padding:0;color:var(--destructive-ink);transition:opacity var(--duration-standard) var(--ease-standard)}.paper-remove svg[data-lucide]{width:var(--icon-card);height:var(--icon-card)}.paper-feedback{display:flex;align-items:center;justify-content:space-between;gap:var(--space-related)}.paper-feedback:has([role=status]:empty):has([data-paper-undo][hidden]){display:none}.paper-feedback [data-paper-undo]{font:var(--type-caption);color:var(--focus-color);padding:0}.paper-feedback [hidden]{display:none}.paper-notes{margin-block-start:var(--space-associated)}#routine-paper[data-editing=false] .paper-remove{opacity:0}#routine-paper[data-collapsing=true] .paper-heading{pointer-events:none}#shell[data-routine-input=pointer] #routine-paper [data-paper-title-toggle]:focus-visible{outline:none}@media(prefers-reduced-motion:reduce){.paper-remove,.paper-exercise::before{transition:none}}
+.paper-remove{display:grid;place-items:center;width:var(--target);height:var(--target);padding:0;color:var(--destructive-ink);}.paper-remove svg[data-lucide]{width:var(--icon-card);height:var(--icon-card)}.paper-feedback{display:flex;align-items:center;justify-content:space-between;gap:var(--space-related)}.paper-feedback:has([role=status]:empty):has([data-paper-undo][hidden]){display:none}.paper-feedback [data-paper-undo]{font:var(--type-caption);color:var(--focus-color);padding:0}.paper-feedback [hidden]{display:none}.paper-notes{margin-block-start:var(--space-associated)}#routine-paper[data-editing=false] .paper-remove{opacity:0}#shell[data-routine-input=pointer] #routine-paper [data-paper-title-toggle]:focus-visible{outline:none}@media(prefers-reduced-motion:reduce){.paper-remove,.paper-exercise::before{transition:none}}
 
 /* Build 171 — Progressive navigation backdrop, independent of the glass capsule. */
 :root{--nav-backdrop-depth:112px;--nav-backdrop-blur:8px}
@@ -276,13 +276,13 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 
 /* FORM Motion: stable paper controls and coordinated palette paint. */
 #routine-paper .paper-inline-note{overflow:hidden}
-#routine-paper .paper-cell::before,#routine-paper .paper-set-number::before{transition:background-color var(--duration-standard) var(--ease-standard),opacity var(--duration-standard) var(--ease-standard)}
+
 :root, .form-surface>path{transition:background-color var(--duration-standard) var(--ease-standard),color var(--duration-standard) var(--ease-standard),fill var(--duration-standard) var(--ease-standard),stroke var(--duration-standard) var(--ease-standard)}
 
-#routine-grid .routine-card[data-paper-returning=true]{visibility:hidden}
 
-#routine-paper[data-collapsing=true] .paper-exercise-bar{opacity:0;overflow:hidden;white-space:nowrap}
-#routine-paper[data-collapsing=true] .paper-exercise-bar input{white-space:nowrap;text-overflow:clip}
+
+
+
 
 /* Build 181 — Progress data marks; shared card geometry remains unchanged. */
 .progress-bar{fill:var(--analytics-volume);pointer-events:none}
@@ -353,3 +353,6 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #progress-dashboard .progress-card{min-width:0;box-sizing:border-box}#progress-dashboard .progress-card-label{min-width:0}#progress-dashboard .progress-card-label span{min-width:0}#progress-dashboard .progress-visual{min-width:0}#progress-dashboard :is(#progress-strength,#streak-card,#progress-records,#progress-time){justify-content:flex-start}#progress-dashboard :is(#progress-strength,#streak-card,#progress-records,#progress-time) .progress-card-label{min-height:var(--icon-card)}
 
 .routine-header-controls{justify-content:flex-end;padding-inline-end:max(0px,calc((100% - (2 * var(--target) + var(--space-related)) - var(--space-content) - var(--target))/2))}
+
+/* Build 192: static Workouts reset; shared motion elsewhere is unchanged. */
+:is(#routine-grid,#routine-paper),:is(#routine-grid,#routine-paper) *,:is(#routine-grid,#routine-paper) *::before,:is(#routine-grid,#routine-paper) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

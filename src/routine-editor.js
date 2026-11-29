@@ -83,29 +83,10 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   const shell=document.getElementById('shell');
   const grid=document.getElementById('routine-grid');
   function fitPaper(){const r=shell.getBoundingClientRect(),s=getComputedStyle(shell),n=k=>parseFloat(s.getPropertyValue(k))||0,m=n('--margin');const l=r.left+n('--safeL')+m,t=r.top+n('--safeT')+m,w=r.width-n('--safeL')-n('--safeR')-2*m,h=r.height-n('--safeT')-n('--safeB')-2*m;for(const [key,value] of Object.entries({left:l,top:t,width:Math.max(1,w),height:Math.max(1,h)}))dialog.style.setProperty('--paper-'+key,value+'px');}
-  function cardRects(){return new Map([...grid.querySelectorAll('.routine-card')].map(card=>[card,card.getBoundingClientRect()]));}
-  function moveCards(before){for(const [card,old] of before){if(!card.isConnected||card===sourceCard)continue;const next=card.getBoundingClientRect();const x=old.left-next.left,y=old.top-next.top;if(x||y)FormMotion.play(card,[{transform:`translate(${x}px,${y}px)`},{transform:'none'}],'extended','standard');}}
-  function reserve(open){if(!sourceCard?.isConnected)return;const before=cardRects();if(open){sourceCard.style.setProperty('--paper-reserved-height',dialog.getBoundingClientRect().height+'px');sourceCard.dataset.paperExpanded='true';}else{delete sourceCard.dataset.paperExpanded;sourceCard.style.removeProperty('--paper-reserved-height');}moveCards(before);}
-  function bounds(rect){return {left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',right:'auto',bottom:'auto'};}
-  function morph(from,to){if(!from||!to||!from.width||!from.height||!to.width||!to.height)return null;return FormMotion.play(dialog,[bounds(from),bounds(to)],'extended','standard');}
+  function reserve(open){if(!sourceCard?.isConnected)return;if(open){sourceCard.style.setProperty('--paper-reserved-height',dialog.getBoundingClientRect().height+'px');sourceCard.dataset.paperExpanded='true';}else{delete sourceCard.dataset.paperExpanded;sourceCard.style.removeProperty('--paper-reserved-height');}}
   function collapse(){
     if(closing||saving||!dialog.open)return;
-    closing=true;dismissMenu();
-    const from=dialog.getBoundingClientRect();
-    FormMotion.cancel(dialog);
-    for(const bar of body.querySelectorAll('.paper-exercise-bar')){const input=bar.querySelector('input');if(input){input.style.width=input.getBoundingClientRect().width+'px';input.style.maxWidth='none';}}
-    if(sourceCard?.isConnected)sourceCard.dataset.paperReturning='true';
-    reserve(false);
-    const target=sourceCard?.isConnected?sourceCard.getBoundingClientRect():null;
-    dialog.dataset.collapsing='true';shell.removeAttribute('data-paper-open');
-    for(const bar of body.querySelectorAll('.paper-exercise-bar'))FormMotion.play(bar,[{opacity:1},{opacity:0}],'quick','standard');
-    FormMotion.play(edit,[{opacity:getComputedStyle(edit).opacity},{opacity:0}],'extended','standard');
-    FormMotion.play(close.querySelector('svg'),[{transform:getComputedStyle(close.querySelector('svg')).transform},{transform:'rotate(-90deg)'}],'extended','standard');
-    // Commit final geometry before animation so the last frame cannot snap back.
-    if(target?.width&&target?.height)for(const key of ['left','top','width','height'])dialog.style.setProperty('--paper-'+key,target[key]+'px');
-    const motion=morph(from,target);
-    const finish=()=>{if(sourceCard?.isConnected)delete sourceCard.dataset.paperReturning;if(dialog.open)dialog.close();};
-    if(motion)motion.finished.then(finish,finish);else finish();
+    closing=true;dismissMenu();reserve(false);shell.removeAttribute('data-paper-open');dialog.close();
   }
   addEventListener('labgeometry',()=>{if(dialog.open&&!closing){fitPaper();if(sourceCard?.isConnected)reserve(true);}});
   function element(tag, text) {
@@ -125,9 +106,9 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     return button;
   }
 
-  function dismissMenu(restore=false){if(!popup)return;const {panel,anchor}=popup;popup=null;panel.inert=true;panel.style.pointerEvents='none';anchor.setAttribute('aria-expanded','false');const exit=restore?FormMotion.play(panel,[{opacity:getComputedStyle(panel).opacity},{opacity:0}],'quick','standard'):null;if(exit)exit.finished.then(()=>panel.remove(),()=>panel.remove());else panel.remove();if(restore&&anchor.isConnected)anchor.focus({preventScroll:true});}
+  function dismissMenu(restore=false){if(!popup)return;const {panel,anchor}=popup;popup=null;panel.inert=true;panel.style.pointerEvents='none';anchor.setAttribute('aria-expanded','false');panel.remove();if(restore&&anchor.isConnected)anchor.focus({preventScroll:true});}
   function miniButton(label,icon,handler){const b=element('button');b.type='button';b.className='paper-mini-trigger';b.append(element('span',label));if(icon)b.append(FormIcons.create(icon));b.addEventListener('click',handler);return b;}
-  function showMenu(anchor,width,build){if(!editing||saving||closing||pendingRow)return;if(popup?.anchor===anchor){dismissMenu(true);return;}dismissMenu();const panel=element('div');panel.className='paper-mini-menu';panel.style.width=width+'px';panel.setAttribute('role','group');panel.setAttribute('aria-label',anchor.getAttribute('aria-label')||anchor.textContent);popup={panel,anchor};anchor.setAttribute('aria-expanded','true');build(panel);dialog.append(panel);const d=dialog.getBoundingClientRect(),a=anchor.getBoundingClientRect(),p=panel.getBoundingClientRect(),inset=8;const x=Math.max(inset,Math.min(a.left-d.left,d.width-p.width-inset));const below=a.bottom-d.top+4,above=a.top-d.top-p.height-4;const y=below+p.height<=d.height-inset?below:above>=inset?above:Math.max(inset,Math.min(below,d.height-p.height-inset));panel.style.left=x+'px';panel.style.top=y+'px';FormMotion.play(panel,[{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],'standard','entry');panel.querySelector('button,select,[tabindex]')?.focus({preventScroll:true});}
+  function showMenu(anchor,width,build){if(!editing||saving||closing||pendingRow)return;if(popup?.anchor===anchor){dismissMenu(true);return;}dismissMenu();const panel=element('div');panel.className='paper-mini-menu';panel.style.width=width+'px';panel.setAttribute('role','group');panel.setAttribute('aria-label',anchor.getAttribute('aria-label')||anchor.textContent);popup={panel,anchor};anchor.setAttribute('aria-expanded','true');build(panel);dialog.append(panel);const d=dialog.getBoundingClientRect(),a=anchor.getBoundingClientRect(),p=panel.getBoundingClientRect(),inset=8;const x=Math.max(inset,Math.min(a.left-d.left,d.width-p.width-inset));const below=a.bottom-d.top+4,above=a.top-d.top-p.height-4;const y=below+p.height<=d.height-inset?below:above>=inset?above:Math.max(inset,Math.min(below,d.height-p.height-inset));panel.style.left=x+'px';panel.style.top=y+'px';panel.querySelector('button,select,[tabindex]')?.focus({preventScroll:true});}
   function choose(panel,label,selected,handler,symbol,color){const b=element('button');b.type='button';b.className='paper-mini-option';if(symbol){const mark=element('span',symbol);mark.className='paper-type-mark';mark.dataset.setType=color;b.append(mark);}b.append(element('span',label));if(selected)b.append(FormIcons.create('check'));b.addEventListener('click',()=>{dismissMenu();handler();});panel.append(b);}
   dialog.addEventListener('pointerdown',e=>{if(popup&&!popup.panel.contains(e.target)&&!popup.anchor.contains(e.target))dismissMenu();},true);
   dialog.addEventListener('keydown',e=>{if(e.key==='Escape'&&popup){e.preventDefault();e.stopPropagation();dismissMenu(true);}},true);
@@ -137,10 +118,10 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   function formatRest(value){return value==null?'Rest':value===0?'Off':Math.floor(value/60)+':'+String(value%60).padStart(2,'0');}
   function rangeMode(exercise){return exercise.rep_mode==='range'||(exercise.rep_mode!=='single'&&exercise.sets.some(s=>s?.rep_range?.start!=null||s?.rep_range?.end!=null));}
   function weightField(set,unit){const wrap=field('Weight ('+unit+')',set,'weight_kg',{step:'any',compact:true});if(unit==='lb'){const input=wrap.querySelector('input');input.value=set.weight_kg==null?'':String(Number((set.weight_kg/0.45359237).toFixed(4)));input.addEventListener('input',()=>{set.weight_kg=input.value===''?null:Number(input.value)*0.45359237;});}return wrap;}
-  function rowMotion(row,adding,finish){const height=row.getBoundingClientRect().height;const gap=parseFloat(getComputedStyle(row.parentElement).rowGap)||0;const closed={height:'0px',opacity:0,marginBlockStart:-gap+'px'},opened={height:height+'px',opacity:1,marginBlockStart:'0px'};const a=FormMotion.play(row,adding?[closed,opened]:[opened,closed],'standard','standard');if(a){row.style.overflow='hidden';a.finished.then(()=>{row.style.overflow='';finish?.();},()=>{row.style.overflow='';finish?.();});}else finish?.();}
+
   function removeControl(label,icon,handler){const b=element('button');b.type='button';b.dataset.paperControl='';b.className='paper-remove';b.setAttribute('aria-label',label);b.append(FormIcons.create(icon));b.addEventListener('click',handler);return b;}
   function removeItem(items,index,label){if(!editing||saving||closing||pendingRow)return;const [item]=items.splice(index,1);renumber(items);lastRemoval={items,index,item};status.textContent=label+' removed.';render();undo.focus({preventScroll:true});}
-  undo.addEventListener('click',()=>{if(!editing||!lastRemoval||pendingRow)return;const {items,index,item}=lastRemoval;items.splice(index,0,item);renumber(items);lastRemoval=null;status.textContent='Removal undone.';render();const restored=body.querySelectorAll('.paper-set-rows')[draft.exercises.findIndex(e=>e.sets===items)];if(restored?.children[index])rowMotion(restored.children[index],true);dialog.focus({preventScroll:true});});
+  undo.addEventListener('click',()=>{if(!editing||!lastRemoval||pendingRow)return;const {items,index,item}=lastRemoval;items.splice(index,0,item);renumber(items);lastRemoval=null;status.textContent='Removal undone.';render();const restored=body.querySelectorAll('.paper-set-rows')[draft.exercises.findIndex(e=>e.sets===items)];dialog.focus({preventScroll:true});});
   function field(label, object, key, {step, integer, required, multiline, values, compact} = {}) {
     const wrapper = element('label');
     const caption = element('span', label);
@@ -197,7 +178,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
       bar.append(name,removeControl('Remove exercise: '+FormMuscles.cleanTitle(exercise.title),'trash-2',()=>removeItem(draft.exercises,exerciseIndex,'Exercise')));section.append(bar);
       const settings=element('div');settings.className='paper-exercise-settings';
       const rest=miniButton(formatRest(exercise.rest_seconds),null,()=>timerMenu(rest,exercise));rest.prepend(FormIcons.create('timer'));rest.setAttribute('aria-label','Rest timer');rest.setAttribute('aria-haspopup','dialog');rest.disabled=!editing;
-      const note=miniButton(exercise.notes?'Note':'Add note',null,()=>{if(openNotes.has(exercise))openNotes.delete(exercise);else openNotes.add(exercise);const open=openNotes.has(exercise);note.setAttribute('aria-expanded',String(open));FormMotion.cancel(notes);if(open){notes.hidden=false;notes.inert=false;const height=notes.getBoundingClientRect().height;FormMotion.play(notes,[{height:'0px',opacity:0},{height:height+'px',opacity:1}],'standard','standard');}else{notes.inert=true;const height=notes.getBoundingClientRect().height;const a=FormMotion.play(notes,[{height:height+'px',opacity:1},{height:'0px',opacity:0}],'standard','standard');const finish=()=>{if(!openNotes.has(exercise))notes.hidden=true;};if(a)a.finished.then(finish,finish);else finish();}});note.prepend(FormIcons.create('notebook-pen'));note.setAttribute('aria-expanded',String(openNotes.has(exercise)));settings.append(rest,note);section.append(settings);
+      const note=miniButton(exercise.notes?'Note':'Add note',null,()=>{if(openNotes.has(exercise))openNotes.delete(exercise);else openNotes.add(exercise);const open=openNotes.has(exercise);note.setAttribute('aria-expanded',String(open));notes.hidden=!open;notes.inert=!open;});note.prepend(FormIcons.create('notebook-pen'));note.setAttribute('aria-expanded',String(openNotes.has(exercise)));settings.append(rest,note);section.append(settings);
       const notes=field('Exercise note',exercise,'notes',{multiline:true});notes.className='paper-inline-note';notes.hidden=!openNotes.has(exercise);section.append(notes);
       const unit=exercise.weight_unit==='lb'?'lb':'kg',range=rangeMode(exercise);
       const labels=element('div');labels.className='paper-table-row paper-table-head';
@@ -214,9 +195,9 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
         row.append(toggle,weightField(set,unit));
         if(range){const rangeFields=element('div');rangeFields.className='paper-range';const values=set.rep_range&&typeof set.rep_range==='object'?set.rep_range:{start:set.reps??null,end:set.reps??null};for(const [label,key] of [['Minimum reps','start'],['Maximum reps','end']]){const wrap=field(label,values,key,{integer:true,compact:true});wrap.addEventListener('input',()=>{set.rep_range=values;editedRanges.add(set);validateRangeRow(row,set);status.textContent='';});if(key==='end')rangeFields.append(element('span','–'));rangeFields.append(wrap);}row.append(rangeFields);}else row.append(field('Reps',set,'reps',{integer:true,compact:true}));
         if(range)validateRangeRow(row,set);
-        row.append(removeControl('Remove set '+(setIndex+1),'x',()=>{if(pendingRow||!editing)return;pendingRow=true;row.inert=true;rowMotion(row,false,()=>{pendingRow=false;if(editing&&!closing)removeItem(exercise.sets,setIndex,'Set');});}));rows.append(row);
+        row.append(removeControl('Remove set '+(setIndex+1),'x',()=>{if(pendingRow||!editing)return;removeItem(exercise.sets,setIndex,'Set');}));rows.append(row);
       }
-      const addSet=action('Add set',()=>{if(pendingRow)return;const prev=exercise.sets.at(-1);const next={index:exercise.sets.length,type:prev?.type??'normal',weight_kg:prev?.weight_kg??null,reps:prev?.reps??null};if(range){next.rep_range=prev?.rep_range?copy(prev.rep_range):{start:prev?.reps??null,end:prev?.reps??null};if(prev&&editedRanges.has(prev))editedRanges.add(next);}exercise.sets.push(next);status.textContent='';render();const target=body.querySelectorAll('.paper-exercise')[exerciseIndex];const row=target.querySelector('.paper-set-rows').lastElementChild;if(row)rowMotion(row,true);target.querySelector('[data-add-set]').focus({preventScroll:true});});
+      const addSet=action('Add set',()=>{if(pendingRow)return;const prev=exercise.sets.at(-1);const next={index:exercise.sets.length,type:prev?.type??'normal',weight_kg:prev?.weight_kg??null,reps:prev?.reps??null};if(range){next.rep_range=prev?.rep_range?copy(prev.rep_range):{start:prev?.reps??null,end:prev?.reps??null};if(prev&&editedRanges.has(prev))editedRanges.add(next);}exercise.sets.push(next);status.textContent='';render();const target=body.querySelectorAll('.paper-exercise')[exerciseIndex];target.querySelector('[data-add-set]').focus({preventScroll:true});});
       addSet.dataset.addSet='';delete addSet.dataset.surface;delete addSet.dataset.size;delete addSet.dataset.variant;addSet.prepend(FormIcons.create('plus'));section.append(addSet);body.append(section);
     }
     body.append(description);
@@ -269,12 +250,12 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   });
   dialog.addEventListener('close', () => {
     dismissMenu();openNotes.clear();
-    FormMotion.cancel(dialog);
-    FormMotion.cancel(body);
+
+
     reserve(false);
     shell.removeAttribute('data-paper-open');
-    delete dialog.dataset.collapsing;
-    if(sourceCard?.isConnected)delete sourceCard.dataset.paperReturning;
+
+
     sourceCard=null;closing=false;
     editing = false;
     opener?.focus({preventScroll: true});
@@ -326,7 +307,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   return function open(routine, trigger, initialEditing=false) {
     if (dialog.open || closing) return;
     sourceCard=trigger?.closest('.routine-card')||null;
-    const from=sourceCard?.getBoundingClientRect();
+
     original = routine;
     openNotes.clear();pendingRow=false;
     lastRemoval=null;
@@ -339,12 +320,12 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     dialog.showModal();
     body.scrollTop = 0;
     dialog.focus({preventScroll:true});
-    const to=dialog.getBoundingClientRect();
+
     reserve(true);
     shell.dataset.paperOpen='true';
-    morph(from,to);
-    FormMotion.play(edit,[{opacity:0},{opacity:1}],'extended','standard');
-    FormMotion.play(close.querySelector('svg'),[{transform:'rotate(-90deg)'},{transform:'rotate(0deg)'}],'extended','standard');
+
+
+
   };
 }
 

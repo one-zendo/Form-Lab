@@ -106,3 +106,6 @@ Use shared card inset and spacing, stretch paired grid items to their row height
 
 ## Build 191 — Compact Workouts
 Use compact shared inset, related spacing, full inner-height Start surface with radius derived from card radius minus compact inset, and bottom chevron centered where available without overlapping Start. Preserve 44 px targets, stored titles and Digital Paper motion. Page headlines retain natural capitalization. Existing disabled Start remains disabled; no workout engine changes. Browser and physical acceptance pending.
+
+## Build 192 — Static Workouts reset
+Remove routine editor morph, sibling movement, note disclosure, row and menu animations. Preserve immediate modal geometry, reserve/release, focus, save and draft behavior. Scope static CSS to routine grid and paper; shared navigation and Progress motion remain. JavaScript syntax checked; browser, CI and physical acceptance pending.
