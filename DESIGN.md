@@ -15,6 +15,24 @@ This section governs the engineering rebuild; it does not approve a visual redes
 Capture baseline screenshots and numerical bounds for headline, navigation, content, representative cards, editor and active-workout surfaces in all ten Duo configurations in Chromium and WebKit. Record approved values separately from observed defects. Compare candidate against approved requirements and baseline with documented tolerances; do not invent missing calibration. Exercise real storage-compatible fixtures for routine edit, workout completion/recovery, picker cancellation/selection, history and analytics. Retain relevant existing assertions; replace obsolete assumptions with equally meaningful current behavior checks. Report unexecuted checks and physical device acceptance separately. Commit atomically to main only after candidate verification; verify deployment separately.
 
 
+## Current layout ledger — Build 220 baseline
+
+Source extraction at 5c5038b0ac146e6a2c177d9283c705f29e643d2a; these are existing runtime configuration values, not measured browser rectangles. The hardware reference table below remains authoritative for physical dimensions.
+
+| Profile | Native margin / top / rail | Safari margin / top / rail |
+| --- | --- | --- |
+| FP | 16 / 8 / yes | 16 / 5 / no |
+| FL1 | 8 / 76 / yes | 8 / 26 / yes |
+| FL2 | 8 / 8 / yes | 8 / 5 / yes |
+| UP | 8 / 8 / no | 8 / 5 / no |
+| UL | 8 / 8 / no | 8 / 5 / no |
+
+Layout values above are CSS logical pixels. All profiles have a configured 12px gap; unknown fallback is margin 8px, top 16px, no rail. Do not confuse configured gap with every local card gap. The shell uses measured viewport dimensions; safe-area variables remain browser environment values. Routine Paper uses margin plus safe-area edges; Active Workout and picker additionally reserve max(top,safeT). This distinction is intentional for baseline preservation, not new approval of unverified native safe areas.
+
+Current precedence: Build 191 natural headline casing supersedes Build 150 uppercase; Build 170 labeled navigation supersedes icon-only presentation while keeping accessible labels; Build 196 inline preview pencil entry supersedes prior paper entry; Build 198 enabled workout Start supersedes disabled placeholder; Build 208 removes Training history disclosure but retains history data; Build 206 comparison bars are 18px, superseding 8/10px earlier bars; Build 210 unified routine card and Build 209 routine chart govern their own layouts; Builds 216–219 govern live catalog, detail and picker rather than the earlier static-only experiment. These reconciliations do not delete unrelated earlier requirements.
+
+Measurement capture is implemented in tests/reborn-baseline.browser.cjs and the dedicated FORM baseline workflow. Actual screenshots and rectangles remain pending until workflow completion. No runtime replacement is authorized by the mere existence of the capture harness.
+
 ## 00 · Duo hardware and orientation standard
 
 The following reference dimensions are in points (width × height), distinct from component CSS logical pixels. Native denotes the full-display reference, not a verified native implementation.

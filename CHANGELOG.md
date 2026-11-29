@@ -725,3 +725,6 @@ CI job 141442862064: 51/73 unit tests passed; 0/68 browser test nodes passed (in
 
 ## FORM Reborn — documentation preparation
 Added protected design and architecture rebuild contracts. Existing measurements and historical requirements retained pending reconciliation; no runtime, data, calibration, build number or test changes. Baseline measurements and implementation verification remain pending.
+
+## FORM Reborn — measurement ledger and capture harness
+Reconciled explicit superseded design rules, extracted ten runtime layout configurations, and added isolated browser capture workflow. No runtime changes or new build number. Browser measurements and acceptance pending.

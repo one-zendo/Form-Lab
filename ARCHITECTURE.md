@@ -179,3 +179,6 @@ Routine editor and active workout open one nested calibrated modal picker with s
 
 ## Build 219 — Picker stabilization
 Fix modal close/selection lifecycle: invalidate asynchronous loads synchronously, restore opener before selection callback, preserve the editor's new-field focus, cancel explicitly. Preserve filters on catalog arrival, reset filters on new picker sessions, share progress with concurrent catalog consumers, bound custom titles and contain picker overflow. Add concurrent-loader unit regression and browser picker selection/custom coverage. Build 218 CI log unavailable (404) at inspection; existing failures and remaining 19 mappings unresolved. No data migration or calibration changes. Tests added but execution not yet verified.
+
+## Baseline instrumentation
+The independent baseline harness captures screenshots and numeric bounds across both engines and all ten configurations using isolated fixture storage. Its dedicated workflow uploads captures even on test failure. The runtime is untouched until captures are inspected; subsequent source consolidation must preserve the ledger and validated measurements.
