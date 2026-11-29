@@ -701,3 +701,6 @@ Standalone ExerciseDB diagnostic page exercise-test.html: known GIF, detail requ
 Build 214 preparation: standalone paginated metadata probe, strict local matching, rate-aware sequential requests, cursor integrity checks and two-engine GIF decode for actual matched records. Runtime unchanged until verified. No data or calibration changes.
 
 Build 214 diagnostic: use documented after parameter with nextCursor, retain duplicate/incomplete detection, cache-bust standalone script. Live validation pending.
+
+## Build 214 — Verified static exercise media (partial coverage)
+GitHub job 141435771081 retrieved 1500 catalog records and decoded exact matches for dumbbell fly, dumbbell bench press and cable pulldown in Chromium and WebKit. Ship only these three permanent mappings, no runtime search or catalog downloads. Preserve unmatched placeholders and reduced-motion behavior. Development-only probe now logs names and equipment for further review; no bulk media copies. Full quality job 141435771266 failed on ambiguous Workouts role locators across browser configurations; additional regression remediation pending. No storage or geometry changes.
