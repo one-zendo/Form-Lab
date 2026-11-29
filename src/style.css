@@ -289,7 +289,6 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 #performance-chart [aria-pressed=true] .progress-bar,#performance-chart [role=button]:focus-visible .progress-bar{fill:var(--analytics-volume)}
 #performance-chart [role=button]{cursor:pointer}
 #progress-bar-value,.progress-summary-detail,.progress-extra-detail{color:var(--muted)}
-#progress-bar-value{min-height:1.42857143em}
 .progress-extra-detail small{font:var(--type-caption);overflow-wrap:anywhere}
 .progress-summary-value{overflow-wrap:anywhere}
 
@@ -331,8 +330,17 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 
 /* Build 186 — Training volume presentation, shared geometry retained. */
 #performance-total-label{color:var(--muted);font:var(--type-caption)}
-#performance-card .volume-grid{stroke:var(--line);stroke-opacity:.55;stroke-dasharray:3 4;pointer-events:none}
-#performance-card .volume-axis{fill:var(--muted);font-size:9px;pointer-events:none}
 :root:not([data-theme=obsidian]) #progress-dashboard #performance-change.positive{color:#248a3d}
 :root[data-appearance=dark]:not([data-theme=obsidian]) #progress-dashboard #performance-change.positive{color:#30d158}
 :root:not([data-theme=obsidian]) #progress-dashboard #performance-change.negative{color:var(--destructive-ink)}
+
+/* Build 187 — compact analytics controls and semantic marks. */
+#performance-card{position:relative}
+#performance-card .progress-card-label{padding-inline-end:92px}
+.training-period{position:absolute;inset-inline-end:var(--space-content);top:var(--space-content)}
+.training-period select{font:var(--type-caption);color:var(--ink);background:var(--surface);border:0;min-height:44px;max-width:90px}
+.progress-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#progress-dashboard .day-dot{border-radius:50%;background:var(--selected)}
+#progress-dashboard .trained .day-dot{background:var(--analytics-consistency);color:var(--canvas)}
+#progress-records .progress-visual,#progress-time .progress-visual{display:grid;gap:var(--space-associated);font:var(--type-caption)}
+#progress-dashboard .progress-visual[hidden]{display:none}

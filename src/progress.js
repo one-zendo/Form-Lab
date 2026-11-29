@@ -9,7 +9,7 @@ function summarize(workouts,start,end,catalog={}){
  const session=new Map();
  for(const e of w.exercises){const id=e.exercise_template_id||e.title;for(const s of e.sets){if(inside&&s?.type!=='warmup'&&s&&(valid(s.reps)&&s.reps>0||valid(s.duration_seconds)&&s.duration_seconds>0||valid(s.distance_meters)&&s.distance_meters>0)){const group=Object.hasOwn(catalog,e.exercise_template_id)?catalog[e.exercise_template_id]:'Unclassified';muscles.set(group,(muscles.get(group)||0)+1);}
  const n=estimate(s);if(n!==null&&(!session.has(id)||session.get(id).value<n))session.set(id,{name:e.title,value:n});}}
- for(const [id,item] of session){const previous=best.get(id);if(inside){if(!series.has(id))series.set(id,[]);series.get(id).push({...item,time:t});if(previous!==undefined&&item.value>previous)records.push({...item,time:t});}best.set(id,Math.max(previous??0,item.value));}
+ for(const [id,item] of session){const previous=best.get(id);if(inside){if(!series.has(id))series.set(id,[]);series.get(id).push({...item,time:t});if(previous!==undefined&&item.value>previous)records.push({...item,time:t,previous});}best.set(id,Math.max(previous??0,item.value));}
  }
  const strength=[...series.values()].sort((a,b)=>b.length-a.length||b.at(-1).time-a.at(-1).time)[0]||[];
  return {count,hours,average:count?hours*60/count:0,muscles:[...muscles].sort((a,b)=>b[1]-a[1]),records,strength};

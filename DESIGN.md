@@ -365,3 +365,6 @@ Studio Light: volume #007AFF, strength #AF52DE, consistency #FF9500, muscle dist
 
 ## Build 186 — Training volume card
 Add a metric-aware total label, data-derived chart scale and subtle gridlines, rounded marks and semantic comparison colors in Studio. Retain real history, keyboard selection, existing FORM Motion, selectors, shared surfaces and Duo calibration. No new detail destination or decorative chevron. Browser and deployment acceptance pending.
+
+## Build 187 — Final Progress refinement
+Compact native period selector, inline accessible chart selection, weekly workout and active-day counts, comparable strength estimate, top-five muscle groups, latest historical record and duration chart with session detail. Retain existing calibrated layout, shared surfaces, theme tokens and motion. Native select is used instead of a custom anchored menu; muscle expansion lists groups rather than exercise breakdown. Runtime and deployment acceptance pending.
