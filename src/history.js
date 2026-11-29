@@ -102,9 +102,8 @@ function renderRoutines(focusId){
     start.dataset.variant='primary';
     start.disabled=true;
     start.append(icon('play'),document.createTextNode('Start'));
-    const infoBlock=node('div');infoBlock.className='routine-information';infoBlock.append(muscles,counts);
-    actions.append(infoBlock,start);
-    card.append(header,actions);
+    actions.append(counts,start);
+    card.append(header,muscles,actions);
     return card;
   });
   grid.replaceChildren(...cards);

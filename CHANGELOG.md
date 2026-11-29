@@ -554,3 +554,7 @@ Replace full-width horizontal navigation with centered 240×58 CSS px capsule, 4
 
 ## Build 171 — Progressive navigation backdrop
 Add a shell-owned, noninteractive decorative backdrop below the existing dock and headline, above scrolling content. A 112 CSS px region plus corresponding safe inset fades toward bottom in horizontal layouts and toward right in rail layouts. Three masked backdrop-filter layers use 2/4/8 px blur and adaptive canvas fade; unsupported filter/mask falls back to a canvas gradient. Reduced transparency or increased contrast hides the decorative backdrop. Existing 24 px glass blur, capsule geometry, navigation positions, interaction, scroll clearance, hardware and storage are unchanged. This is a web approximation of the approved screenshot reference; actual composited blur, Safari behavior and device acceptance remain unverified. Browser, CI and deployment verification pending.
+
+
+## Build 172 — Full-width collapsed routine summary
+Collapsed routine card now has three rows: existing title/chevron header, full-width muscle summary, and counts/Start footer. Preserve Caption 14/20, muted foreground, 24 px card radius, 17 px inset, 44 px header controls, existing 8 px stack gap, 12 px column gap, 92×48 px Start button and natural adaptive height. Remove obsolete routine-information wrapper and CSS. Expanded editor, transitions, draft persistence, navigation, hardware calibration and disabled Start remain unchanged. Browser, CI, deployment and physical acceptance pending.

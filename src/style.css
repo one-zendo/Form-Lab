@@ -149,8 +149,9 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .routine-header-controls{display:flex;gap:var(--space-related);align-items:center;justify-content:flex-end}
 .routine-header-control{display:grid;place-items:center;width:var(--target);height:var(--target);padding:0}
 .routine-header-control>svg,.routine-actions button>svg[data-lucide]{width:var(--icon-card);height:var(--icon-card);flex:none}
-.routine-information{display:grid;gap:var(--space-related);min-width:0}
-.routine-information small,.routine-counts,.routine-muscles{font:var(--type-caption);color:var(--muted)}
+.routine-card>.routine-muscles{display:block;min-width:0;width:100%;overflow-wrap:anywhere}
+.routine-counts{min-width:0}
+.routine-counts,.routine-muscles{font:var(--type-caption);color:var(--muted)}
 .routine-actions>button{width:100%;height:var(--standard);min-width:0;padding:0;gap:var(--space-related);white-space:nowrap}
 #routine-paper{position:fixed;margin:0;border:0;box-sizing:border-box;max-width:none;max-height:none;min-width:0;min-height:0;background:transparent;color:var(--ink);overflow:hidden}
 #routine-paper:not([open]){display:none}
