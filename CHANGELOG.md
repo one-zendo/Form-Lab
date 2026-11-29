@@ -699,3 +699,5 @@ Job 141433393249 confirmed HTTP 200 with empty data for q searches, and official
 Standalone ExerciseDB diagnostic page exercise-test.html: known GIF, detail request, search parameter comparisons, catalog list and raw responses. No runtime build increment or user-data access. Browser acceptance pending.
 
 Build 214 preparation: standalone paginated metadata probe, strict local matching, rate-aware sequential requests, cursor integrity checks and two-engine GIF decode for actual matched records. Runtime unchanged until verified. No data or calibration changes.
+
+Build 214 diagnostic: use documented after parameter with nextCursor, retain duplicate/incomplete detection, cache-bust standalone script. Live validation pending.

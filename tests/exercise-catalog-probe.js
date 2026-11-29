@@ -56,14 +56,14 @@ function exactMatch(rows,candidate){
 async function retrieveCatalog(fetcher,{pause=ms=>new Promise(r=>setTimeout(r,ms)),maxPages=160}={}){
  const rows=new Map(),seen=new Set();let cursor=null,total=null;
  for(let page=0;page<maxPages;page++){
-  const url=new URL(base+'/exercises');url.searchParams.set('limit','100');if(cursor)url.searchParams.set('cursor',cursor);
+  const url=new URL(base+'/exercises');url.searchParams.set('limit','100');if(cursor)url.searchParams.set('after',cursor);
   if(page)await pause(1100);
   let response=await fetcher(url.href,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined});
   if(response.status===429){const retry=Number(response.headers?.get('Retry-After'));if(!Number.isFinite(retry)||retry>60)throw Error('ExerciseDB rate limit; retry later');await pause(Math.max(5,retry)*1000);response=await fetcher(url.href,{mode:'cors',credentials:'omit'});}
   if(!response.ok)throw Error('ExerciseDB HTTP '+response.status);
   const p=await response.json();if(p.success!==true||!Array.isArray(p.data)||typeof p.meta?.hasNextPage!=='boolean')throw Error('Unexpected catalog response');
   if(Number.isInteger(p.meta.total)){if(total!==null&&total!==p.meta.total)throw Error('Catalog changed during retrieval');total=p.meta.total;}
-  for(const row of p.data){if(typeof row.exerciseId!=='string')throw Error('Invalid exercise ID');if(rows.has(row.exerciseId))throw Error('Duplicate catalog exercise ID');rows.set(row.exerciseId,row);}
+  for(const row of p.data){if(typeof row.exerciseId!=='string')throw Error('Invalid exercise ID');if(rows.has(row.exerciseId))throw Error('Repeated exercise ID '+row.exerciseId+' on page '+(page+1)+' after '+cursor);rows.set(row.exerciseId,row);}
   if(!p.meta.hasNextPage){if(total!==null&&rows.size!==total)throw Error('Incomplete catalog: '+rows.size+'/'+total);return [...rows.values()];}
   const next=p.meta.nextCursor;if(typeof next!=='string'||!next||seen.has(next))throw Error('Catalog pagination cursor invalid or repeated');seen.add(next);cursor=next;
  }
