@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const roles=Object.freeze({instant:'--motion-instant',quick:'--duration-quick',standard:'--duration-standard',extended:'--duration-extended'});
+const roles=Object.freeze({instant:'--motion-instant',quick:'--duration-quick',standard:'--duration-standard',extended:'--duration-extended',paperExit:'--duration-paper-exit'});
 const easings=Object.freeze({standard:'--ease-standard',entry:'--ease-entry',linear:'--ease-linear'});
 function milliseconds(value){const m=String(value).trim().match(/^(\d+(?:\.\d+)?)(ms|s)$/);return m?Number(m[1])*(m[2]==='s'?1000:1):0;}
 if(typeof module==='object'&&module.exports){module.exports={milliseconds,roles,easings};return;}

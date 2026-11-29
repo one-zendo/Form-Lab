@@ -386,3 +386,6 @@ Remove routine editor morph, sibling movement, note disclosure, row and menu ani
 
 ## Build 193 — Motion 01
 Measured routine-to-paper entry uses shared extended/standard motion, staged body opacity and measured Start transform. Collapse, editing, menus and rows remain static. Entry cancels on collapse, edit or geometry change; reduced motion uses immediate state. Start transform is an approximation during changing parent bounds, pending browser acceptance. Existing Start remains disabled. Syntax checked; CI, deployment and physical acceptance pending.
+
+## Build 194 — Motion 02
+Paper exit uses a dedicated shared 300ms role, measured released card bounds, early body fade, measured approximate Start return and background filter restoration. Source card hidden until exit completes; focus restored by existing close handler. Geometry interruption cancels exit. Other Workouts interactions remain static. Syntax checked; browser, CI, deployment and physical acceptance pending.

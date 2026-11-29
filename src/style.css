@@ -359,3 +359,8 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 
 /* Build 193: entry uses explicit shared WAAPI motion; other Workouts transitions remain static. */
 #routine-paper{overflow:hidden}
+
+/* Build 194: dedicated paper exit role; no other Workouts transitions enabled. */
+:root{--duration-paper-exit:300ms}
+@media(prefers-reduced-motion:reduce){:root{--duration-paper-exit:var(--motion-instant)}}
+#routine-grid .routine-card[data-paper-returning=true]{visibility:hidden}

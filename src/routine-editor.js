@@ -98,9 +98,28 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   }
   function collapse(){
     if(closing||saving||!dialog.open)return;
-    closing=true;stopEntry();dismissMenu();reserve(false);shell.removeAttribute('data-paper-open');dialog.close();
+    closing=true;dismissMenu();
+    const from=dialog.getBoundingClientRect(),startFrom=bottom.getBoundingClientRect(),opacity=getComputedStyle(body).opacity;
+    stopEntry();reserve(false);
+    const target=sourceCard?.isConnected?sourceCard.getBoundingClientRect():null;
+    const startTo=sourceCard?.querySelector('.routine-start')?.getBoundingClientRect();
+    const finish=()=>{stopEntry();for(const el of shell.querySelectorAll(':scope > :is(#scroll,header,nav)'))FormMotion.cancel(el);if(sourceCard)delete sourceCard.dataset.paperReturning;if(dialog.open)dialog.close();};
+    if(!target?.width||!target.height||!FormMotion.duration('paperExit')){shell.removeAttribute('data-paper-open');finish();return;}
+    sourceCard.dataset.paperReturning='true';
+    const background=[...shell.querySelectorAll(':scope > :is(#scroll,header,nav)')];
+    const filters=background.map(el=>getComputedStyle(el).filter);
+    shell.removeAttribute('data-paper-open');
+    background.forEach((el,i)=>FormMotion.play(el,[{filter:filters[i]},{filter:'blur(0px)'}],'paperExit','standard'));
+    const bounds=r=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+    FormMotion.play(body,[{opacity,offset:0},{opacity:0,offset:.3},{opacity:0,offset:1}],'paperExit','standard');
+    if(startTo?.width&&startFrom.width){
+      const x=startTo.left-startFrom.left-(target.left-from.left),y=startTo.top-startFrom.top-(target.top-from.top);
+      FormMotion.play(bottom,[{transformOrigin:'top left',transform:'none'},{transformOrigin:'top left',transform:'translate('+x+'px,'+y+'px) scale('+startTo.width/startFrom.width+','+startTo.height/startFrom.height+')'}],'paperExit','standard');
+    }
+    const motion=FormMotion.play(dialog,[bounds(from),bounds(target)],'paperExit','standard');
+    if(motion)motion.finished.then(finish,finish);else finish();
   }
-  addEventListener('labgeometry',()=>{if(dialog.open&&!closing){stopEntry();fitPaper();if(sourceCard?.isConnected)reserve(true);}});
+  addEventListener('labgeometry',()=>{if(dialog.open&&closing){FormMotion.cancel(dialog);return;}if(dialog.open&&!closing){stopEntry();fitPaper();if(sourceCard?.isConnected)reserve(true);}});
   function element(tag, text) {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
