@@ -663,3 +663,6 @@ Use shared Card title, Secondary, Large title and Caption roles; 60px minimum ad
 
 ## Build 203 — Training rebuild
 Replace the Training card markup, renderer and local styles; remove hidden legacy controls and chart targets. Keep read-only period analytics, selected metric persistence, shared surface and motion, semantic colors, six percentage comparisons and calibrated shell. Visible calendar controls and aligned bars precede the adaptive metric grid; history uses a Lucide disclosure and accessible chart selection. Runtime and physical acceptance pending.
+
+## Build 204 — Restore global stylesheet
+Restore the complete pre-rebuild shared stylesheet and retain the new Training component style section. Build 203 accidentally removed global root tokens, reset and shell rules during legacy selector cleanup. No data or hardware changes. Legacy inactive selectors retained to avoid collateral deletion; browser acceptance pending.
