@@ -362,3 +362,6 @@ Light (Studio) is the initial theme for new or unset preferences; explicit saved
 
 ## Build 185 — Distinct Progress semantic colors
 Studio Light: volume #007AFF, strength #AF52DE, consistency #FF9500, muscle distribution #FF2D55, records #34C759, training time #32ADE6. Studio Dark uses corresponding appearance-adjusted colors. Existing neutral surfaces, typography, Obsidian overrides, analytics and motion remain unchanged. Browser and deployment acceptance pending.
+
+## Build 186 — Training volume card
+Add a metric-aware total label, data-derived chart scale and subtle gridlines, rounded marks and semantic comparison colors in Studio. Retain real history, keyboard selection, existing FORM Motion, selectors, shared surfaces and Duo calibration. No new detail destination or decorative chevron. Browser and deployment acceptance pending.

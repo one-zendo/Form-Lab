@@ -328,3 +328,11 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .progress-muscle-row span{overflow-wrap:anywhere}
 #progress-dashboard .progress-muscle-row+.progress-muscle-row{margin-top:var(--space-associated)}
 @media(max-width:340px){#progress-dashboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "strength" "consistency" "muscles" "records" "time"}}
+
+/* Build 186 — Training volume presentation, shared geometry retained. */
+#performance-total-label{color:var(--muted);font:var(--type-caption)}
+#performance-card .volume-grid{stroke:var(--line);stroke-opacity:.55;stroke-dasharray:3 4;pointer-events:none}
+#performance-card .volume-axis{fill:var(--muted);font-size:9px;pointer-events:none}
+:root:not([data-theme=obsidian]) #progress-dashboard #performance-change.positive{color:#248a3d}
+:root[data-appearance=dark]:not([data-theme=obsidian]) #progress-dashboard #performance-change.positive{color:#30d158}
+:root:not([data-theme=obsidian]) #progress-dashboard #performance-change.negative{color:var(--destructive-ink)}
