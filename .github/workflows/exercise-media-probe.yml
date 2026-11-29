@@ -5,6 +5,8 @@ on:
     paths:
       - src/exercise-catalog.js
       - tests/exercise-media-live.cjs
+      - tests/exercise-catalog-probe.js
+      - exercise-test.html
       - .github/workflows/exercise-media-probe.yml
 jobs:
   probe:

@@ -697,3 +697,5 @@ Diagnostic only: capture actual provider response envelopes and independently de
 Job 141433393249 confirmed HTTP 200 with empty data for q searches, and official example GIF decoded at 180x180 in Chromium and WebKit. Change search parameter to search, consistent with AscendAPI search conventions. Retain exact match and CDN validation. Add URL regression and require exact squat/shoulder-press GIF decoding in both engines. Corrected search and actual exercise mappings pending live verification; no external IDs guessed or persisted. No storage or geometry changes.
 
 Standalone ExerciseDB diagnostic page exercise-test.html: known GIF, detail request, search parameter comparisons, catalog list and raw responses. No runtime build increment or user-data access. Browser acceptance pending.
+
+Build 214 preparation: standalone paginated metadata probe, strict local matching, rate-aware sequential requests, cursor integrity checks and two-engine GIF decode for actual matched records. Runtime unchanged until verified. No data or calibration changes.
