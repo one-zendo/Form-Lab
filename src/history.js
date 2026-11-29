@@ -60,7 +60,7 @@ function renderRoutines(focusId){
   const cards=data.routines.map(routine=>{
     const info=FormMuscles.summarize(routine);
     const card=node('article');
-    card.dataset.surface='card';
+    card.dataset.surface='card';card.dataset.padding='compact';
     card.className='routine-card';
 
     const header=node('div');
@@ -78,12 +78,12 @@ function renderRoutines(focusId){
     names.append(title);
     const icon=FormIcons.create;
     const controls=node('div');controls.className='routine-header-controls';
-    for(const [label,symbol,editing] of [['Expand routine: ','chevron-right',false]]){
+    for(const [label,symbol,editing] of [['Expand routine: ','chevron-down',false]]){
       const control=node('button');control.type='button';control.className='routine-header-control';
       control.setAttribute('aria-label',label+info.title);control.append(icon(symbol));
       control.addEventListener('click',()=>showRoutine(routine,control,editing));controls.append(control);
     }
-    header.append(names,controls);
+    header.append(names);
     card.addEventListener('click',event=>{if(!event.target.closest('button,.routine-management'))showRoutine(routine,names);});
 
     const actions=node('div');
@@ -98,12 +98,12 @@ function renderRoutines(focusId){
     }
     const start=node('button');
     start.type='button';
-    start.dataset.surface='button';
+    start.className='routine-start';start.dataset.surface='button';
     start.dataset.variant='primary';
     start.disabled=true;
     start.append(icon('play'),document.createTextNode('Start'));
-    actions.append(counts,start);
-    card.append(header,muscles,actions);
+    actions.append(counts);
+    card.append(header,muscles,actions,controls,start);
     return card;
   });
   grid.replaceChildren(...cards);

@@ -47,7 +47,7 @@ if(!el.isConnected)return;
 const {width:w,height:hostHeight}=el.getBoundingClientRect();
 if(!(w>0&&hostHeight>0))return;
 const h=visibleHeight(el.dataset.surface,el.dataset.size,hostHeight,t);
-const custom=parseFloat(getComputedStyle(el).getPropertyValue("--surface-outline"));const path=surfacePath(el.dataset.surface,w,h,Number.isFinite(custom)&&custom>=0?{...t,outline:custom}:t);
+const style=getComputedStyle(el),custom=parseFloat(style.getPropertyValue("--surface-outline"));const radius=style.getPropertyValue("--surface-button-radius").trim();let button=t.button;if(radius){const probe=document.createElement("span");probe.style.cssText="position:absolute;visibility:hidden;pointer-events:none;width:"+radius;el.append(probe);const measured=parseFloat(getComputedStyle(probe).width);probe.remove();if(Number.isFinite(measured)&&measured>0)button=measured;}const path=surfacePath(el.dataset.surface,w,h,{...t,button,outline:Number.isFinite(custom)&&custom>=0?custom:t.outline});
 if(!path){el.querySelector(':scope > .form-surface')?.remove();cache.delete(el);return;}
 let svg=el.querySelector(':scope > .form-surface');
 const key=[w,h,path].join(':');

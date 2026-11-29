@@ -622,3 +622,6 @@ Training period uses the existing paper-mini-menu surface; Progress expansion pa
 
 ## Build 190 — Progress measurements
 Use shared card inset and spacing, stretch paired grid items to their row height, remove obsolete hero minimum height, and constrain card contents to available width. Narrow content uses the existing 340 CSS px threshold as a container query. Retain shared expansion timing and animate spacing compensation. Hardware/layout profiles unchanged. Expanded cards can increase their paired row height. Browser and physical acceptance pending.
+
+## Build 191 — Compact Workouts
+Use compact shared inset, related spacing, full inner-height Start surface with radius derived from card radius minus compact inset, and bottom chevron centered where available without overlapping Start. Preserve 44 px targets, stored titles and Digital Paper motion. Page headlines retain natural capitalization. Existing disabled Start remains disabled; no workout engine changes. Browser and physical acceptance pending.
