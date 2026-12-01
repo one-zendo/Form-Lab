@@ -296,7 +296,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .progress-visual svg{display:block;width:100%;height:auto;max-height:100px}
 
 /* Build 182 — FORM monochrome Progress; no changes to hardware or surface geometry. */
-#progress-dashboard{grid-template-areas:"hero hero" "strength consistency" "muscles muscles" "records time"}
+#progress-dashboard{grid-template-areas:"today today" "hero hero" "strength consistency" "muscles muscles" "records time"}
 #performance-card{grid-area:hero;min-height:0}
 #streak-card{grid-area:consistency}
 #progress-strength{grid-area:strength}
@@ -526,3 +526,17 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 .about-value{color:var(--muted);text-align:right;font:var(--type-secondary);overflow-wrap:anywhere;min-width:0}
 .about-text p{margin:0}
 .about-text a{color:var(--focus-color)}
+
+/* Build 230 — Today overview (home) */
+#today-card{grid-area:today}
+#today-card .today-day{font:var(--type-caption);color:var(--muted)}
+#today-card .today-title{margin:0;overflow-wrap:anywhere}
+#today-card .today-meta{color:var(--muted);margin-top:calc(-1 * var(--space-associated))}
+#today-card [data-surface=button]{width:100%;display:flex;align-items:center;justify-content:center;gap:var(--space-associated)}
+#today-card [data-surface=button] svg:not(.form-surface){width:var(--icon-card);height:var(--icon-card);flex:none}
+#today-card .today-start{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-last{display:flex;align-items:center;justify-content:space-between;gap:var(--space-content);width:100%;min-height:var(--target);padding:var(--space-associated) 0 0;border:0;border-top:var(--outline-width) solid var(--line);background:none;color:inherit;text-align:left}
+.today-last>span{display:grid;gap:var(--space-related);min-width:0}
+.today-last>span>[data-type=caption]{color:var(--muted)}
+.today-last>span>[data-type=secondary]{overflow-wrap:anywhere}
+.today-last>svg{width:var(--icon-card);height:var(--icon-card);flex:none;color:var(--muted)}

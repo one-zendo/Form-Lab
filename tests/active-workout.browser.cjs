@@ -78,6 +78,33 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
         });
       }
 
+      await t.test('Today card starts, resumes and opens history', async () => {
+        const page = await browser.newPage({viewport: {width: 382, height: 678}, reducedMotion: 'reduce'});
+        const errors = [];
+        page.on('pageerror', e => errors.push(e.message));
+        try {
+          await offline(page);
+          await seed(page, {entries});
+          await page.goto(server.origin);
+          const card = page.locator('#today-card');
+          const start = card.getByRole('button', {name: /^Start /});
+          await start.click();
+          const paper = page.locator('#active-paper');
+          await paper.waitFor({state: 'visible'});
+          await paper.getByRole('button', {name: 'Minimize workout'}).click();
+          await card.getByRole('button', {name: 'Resume workout'}).click();
+          await paper.waitFor({state: 'visible'});
+          page.once('dialog', d => d.accept());
+          await paper.getByRole('button', {name: 'Discard workout'}).click();
+          await paper.waitFor({state: 'hidden'});
+          await card.getByRole('button', {name: /^Open workout history/}).click();
+          assert.equal(await page.locator('#headline').textContent(), 'History');
+          assert.deepEqual(errors, []);
+        } finally {
+          await page.close();
+        }
+      });
+
       await t.test('reload recovers the session; edits, removal and discard', async () => {
         const page = await browser.newPage({viewport: {width: 669, height: 869}, reducedMotion: 'reduce'});
         const errors = [];

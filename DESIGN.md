@@ -521,3 +521,6 @@ Profile gains a separate settings group row. Data page: Secondary back button, o
 
 ## Build 229 — Settings
 Profile groups: Username; Training (Units, Rest timer with trailing values); Data & backup; Theme, Diagnostics, About. Choice pages reuse the Theme row-and-checkmark pattern. Toggle rows use the new shared switch (51×31 CSS px track inside the 56 px settings row, records green when on, white 27 px knob, Standard motion; focus ring uses shared focus tokens) — provisional pending approval. About uses label/value settings rows and a Privacy card.
+
+## Build 230 — Today card
+First Progress card, spanning both columns in every profile. Progress card label row (Card title "Today" with Caption weekday trailing), Card title routine name, Caption muted meta, full-width standard Primary action with 16 px Lucide icon, and a Last workout row (Caption label, Secondary value, chevron-right) separated by the shared line. Existing Progress cards, order and compositions unchanged below it.

@@ -224,3 +224,6 @@ sw.js is the only network cache owner; the update lifecycle (update.js) register
 
 ## Build 229 — preferences
 FormPrefs (src/preferences.js) is the only reader/writer of preferences apart from app.js username save (which spreads the existing object). Consumers call FormPrefs.unitFor(exercise)/toUnit/fromUnit/w/vol; history.js re-renders on formprefs. src/settings.js renders the Units, Rest timer and About pages via window.formGo.
+
+## Build 230 — Today
+src/today.js: pure suggest/latest/relativeDay (Node-tested) and FormToday.mount; history.js renders it with Progress (renderStreak) and supplies start/resume/history/create callbacks.
