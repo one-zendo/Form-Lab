@@ -73,6 +73,36 @@
     return updated;
   }
 
+  // Validate a corrected workout: identity/routine link unchanged, sane times, non-negative values, at least one set.
+  function validCorrection(original, draft) {
+    const start = Date.parse(draft.start_time), end = Date.parse(draft.end_time);
+    if (draft.id !== original.id || draft.routine_id !== original.routine_id) return 'Workout identity cannot change.';
+    if (typeof draft.title !== 'string' || !draft.title.trim()) return 'Enter a workout name.';
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end < start || end - start > 24 * 3600000) return 'Enter a start time and a duration under 24 hours.';
+    const sets = draft.exercises.flatMap(e => e.sets);
+    if (!sets.length) return 'A workout needs at least one set. Delete the workout instead.';
+    for (const x of sets) for (const k of ['weight_kg', 'reps', 'duration_seconds', 'distance_meters'])
+      if (x[k] != null && !(Number.isFinite(x[k]) && x[k] >= 0)) return 'Enter non-negative numbers.';
+    return '';
+  }
+
+  // Storage transaction: replace one unchanged recorded workout with its corrected version.
+  function updateWorkout({storage, key, fallback, valid, original, draft}) {
+    const problem = validCorrection(original, draft);
+    if (problem) throw Error(problem);
+    const raw = storage.getItem(key), data = raw === null ? fallback() : JSON.parse(raw);
+    if (!valid(data)) throw Error('Training data is unavailable.');
+    const matches = data.workouts.filter(w => w.id === original.id);
+    if (matches.length !== 1 || JSON.stringify(matches[0]) !== JSON.stringify(original))
+      throw Error('This workout changed elsewhere. Reopen History.');
+    const clean = {...draft, title: draft.title.trim().slice(0, 120), updated_at: new Date().toISOString(),
+      exercises: draft.exercises.filter(e => e.sets.length).map((e, index) => ({...e, index, sets: e.sets.map((x, i) => ({...x, index: i}))}))};
+    const updated = {...data, workouts: data.workouts.map(w => w === matches[0] ? clean : w)};
+    if (!valid(updated)) throw Error('Could not save these corrections.');
+    storage.setItem(key, JSON.stringify(updated));
+    return updated;
+  }
+
   // Storage transaction: save a recorded workout as a new routine (planned values copied, completion data dropped).
   function saveAsRoutine({storage, key, fallback, valid, original, newId, now = Date.now()}) {
     const raw = storage.getItem(key), data = raw === null ? fallback() : JSON.parse(raw);
@@ -108,7 +138,7 @@
   }
   const kg = v => Math.round(v).toLocaleString('en-US') + ' kg';
 
-  const api = {estimate, summarize, groupByMonth, deleteWorkout, saveAsRoutine, duration, kg};
+  const api = {estimate, summarize, groupByMonth, deleteWorkout, updateWorkout, validCorrection, saveAsRoutine, duration, kg};
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
 
   // ---------- History page UI ----------
@@ -128,7 +158,104 @@
     let busy = false;
     const typeLabel = {warmup: 'W', failure: 'F', dropset: 'D', drop: 'D', amrap: 'A'};
 
+    const editing = new Map();
+    const pad = n => String(n).padStart(2, '0');
+    const localInput = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+    function input(label, value, onInput, mode = 'decimal', type = 'text') {
+      const wrap = node('label', undefined, 'history-field');
+      wrap.dataset.surface = 'input';
+      const field = node('input');
+      field.type = type;
+      if (type === 'text') { field.inputMode = mode; field.autocomplete = 'off'; field.dataset.numerals = 'tabular'; }
+      field.value = value ?? '';
+      field.setAttribute('aria-label', label);
+      field.addEventListener('input', () => onInput(field.value));
+      wrap.append(field);
+      return wrap;
+    }
+    const numberOrNull = (v, integer) => {
+      const raw = String(v).trim().replace(',', '.');
+      if (raw === '') return null;
+      const n = Number(raw);
+      return integer && !Number.isSafeInteger(n) ? NaN : n;
+    };
+
+    function editor(w) {
+      const draft = editing.get(w.id);
+      const box = node('div', undefined, 'history-detail history-edit');
+      box.dataset.relatedStack = '';
+      const meta = node('div', undefined, 'history-edit-meta');
+      const minutes = Math.round((Date.parse(draft.end_time) - Date.parse(draft.start_time)) / 60000);
+      meta.append(
+        input('Workout name', draft.title, v => { draft.title = v; }, 'text'),
+        input('Start time', localInput(Date.parse(draft.start_time)), v => {
+          const t = new Date(v).getTime(), length = Date.parse(draft.end_time) - Date.parse(draft.start_time);
+          if (Number.isFinite(t)) { draft.start_time = new Date(t).toISOString(); draft.end_time = new Date(t + length).toISOString(); }
+        }, 'text', 'datetime-local'),
+        input('Duration in minutes', String(minutes), v => {
+          const m = numberOrNull(v, true);
+          draft.end_time = Number.isSafeInteger(m) && m >= 0 ? new Date(Date.parse(draft.start_time) + m * 60000).toISOString() : 'invalid';
+        }, 'numeric'));
+      for (const [k, label] of [[0, 'Name'], [1, 'Start'], [2, 'Minutes']]) {
+        const field = meta.children[k], wrap = node('div', undefined, 'history-edit-field');
+        const caption = node('small', label);
+        caption.dataset.type = 'caption';
+        meta.replaceChild(wrap, field);
+        wrap.append(caption, field);
+      }
+      box.append(meta);
+      draft.exercises.forEach((e, ei) => {
+        if (!e.sets.length) return;
+        const unit = FormPrefs.unitFor(e);
+        const section = node('section', undefined, 'history-exercise');
+        const name = node('h4', FormMuscles.cleanTitle(e.title), 'history-exercise-name');
+        name.dataset.type = 'secondary';
+        section.append(name);
+        const timed = e.sets.some(x => num(x.duration_seconds) && !num(x.reps));
+        e.sets.forEach((x, i) => {
+          const row = node('div', undefined, 'history-set history-set-edit');
+          const label = node('span', typeLabel[x.type] || String(i + 1), 'history-set-label');
+          if (typeLabel[x.type]) label.dataset.setType = x.type === 'drop' ? 'dropset' : x.type;
+          const weight = input(e.title + ' set ' + (i + 1) + ' weight (' + unit + ')', num(x.weight_kg) ? FormPrefs.toUnit(x.weight_kg, unit) : '', v => {
+            const n = numberOrNull(v); x.weight_kg = n === null ? null : Number.isNaN(n) ? NaN : FormPrefs.fromUnit(n, unit);
+          });
+          const metricKey = timed ? 'duration_seconds' : 'reps';
+          const reps = input(e.title + ' set ' + (i + 1) + (timed ? ' seconds' : ' reps'), x[metricKey] ?? '', v => { x[metricKey] = numberOrNull(v, true); }, 'numeric');
+          const remove = node('button', undefined, 'history-remove-set');
+          remove.type = 'button';
+          remove.setAttribute('aria-label', 'Remove set ' + (i + 1) + ' of ' + e.title);
+          remove.append(FormIcons.create('x'));
+          remove.onclick = () => { e.sets.splice(i, 1); render(w.id); };
+          row.append(label, weight, reps, remove);
+          section.append(row);
+        });
+        const units = node('small', unit + ' · ' + (timed ? 'seconds' : 'reps'), 'history-edit-units');
+        section.insertBefore(units, section.children[1]);
+        box.append(section);
+      });
+      const actions = node('div', undefined, 'history-actions');
+      const cancel = node('button', 'Cancel');
+      cancel.type = 'button';
+      cancel.dataset.surface = 'button';
+      cancel.dataset.variant = 'secondary';
+      cancel.dataset.size = 'compact';
+      cancel.onclick = () => { editing.delete(w.id); status.textContent = ''; render(w.id); };
+      const save = node('button', 'Save changes');
+      save.type = 'button';
+      save.dataset.surface = 'button';
+      save.dataset.variant = 'primary';
+      save.dataset.size = 'compact';
+      save.onclick = () => run(save, async () => {
+        await transact(ctx => updateWorkout({...ctx, original: w, draft}));
+        editing.delete(w.id);
+      }, 'Workout updated. Progress and records recalculated.');
+      actions.append(cancel, save);
+      box.append(actions);
+      return box;
+    }
+
     function detail(w) {
+      if (editing.has(w.id)) return editor(w);
       const box = node('div', undefined, 'history-detail');
       box.dataset.relatedStack = '';
       for (const e of w.exercises) {
@@ -179,7 +306,14 @@
       again.dataset.size = 'compact';
       again.setAttribute('aria-label', 'Repeat ' + (FormMuscles.cleanTitle(w.title) || 'workout'));
       again.onclick = () => onRepeat?.(w);
-      actions.append(again, save, del);
+      const fix = node('button', 'Edit');
+      fix.type = 'button';
+      fix.dataset.surface = 'button';
+      fix.dataset.variant = 'secondary';
+      fix.dataset.size = 'compact';
+      fix.setAttribute('aria-label', 'Edit ' + (FormMuscles.cleanTitle(w.title) || 'workout'));
+      fix.onclick = () => { editing.set(w.id, JSON.parse(JSON.stringify(w))); status.textContent = ''; render(w.id); };
+      actions.append(again, fix, save, del);
       box.append(actions);
       return box;
     }

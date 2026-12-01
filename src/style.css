@@ -550,3 +550,16 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 .active-menu button:focus-visible{outline:var(--focus-width) solid var(--focus-color);outline-offset:-2px}
 .active-menu button[data-destructive=true]{color:var(--destructive-ink)}
 .active-menu button:disabled{opacity:var(--disabled-opacity)}
+
+/* Build 232 — history corrections */
+.history-edit-meta{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-associated)}
+@container (min-width:420px){.history-edit-meta{grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1fr)}}
+.history-list{container-type:inline-size}
+.history-edit-field{display:grid;gap:var(--space-related);min-width:0}
+.history-edit-field small,.history-edit-units{color:var(--muted)}
+.history-field{min-height:var(--target);display:grid;align-items:center;min-width:0}
+.history-field input{width:100%;min-width:0;border:0;background:transparent;font:var(--type-secondary);padding:0 var(--space-content);color:inherit}
+.history-set-edit{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) var(--target);min-height:var(--target)}
+.history-set-edit .history-field input{text-align:center;padding:0}
+.history-remove-set{width:var(--target);height:var(--target);display:grid;place-items:center;background:none;border:0;color:var(--destructive-ink)}
+.history-remove-set svg{width:var(--icon-card);height:var(--icon-card)}

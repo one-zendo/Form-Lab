@@ -527,3 +527,6 @@ First Progress card, spanning both columns in every profile. Progress card label
 
 ## Build 231 — Active workout menus
 Exercise bar trailing control is an ellipsis (muted, 44 px) opening an anchored menu; set numbers open a set-type menu. Menu: surface fill, shared outline, 20 px radius, 44 px rows in Secondary type, destructive rows in destructive ink, disabled rows at disabled opacity. Timed exercises label the value column Time (s); distance exercises Distance (m).
+
+## Build 232 — History corrections
+Edit mode inside the expanded history card: Caption-labelled shared inputs (name, start, minutes; three columns from 420 px container width), set rows with two shared inputs and a 44 px destructive remove target, compact Secondary Cancel and Primary Save changes.

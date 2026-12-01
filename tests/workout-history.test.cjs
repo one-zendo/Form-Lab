@@ -61,3 +61,19 @@ test('duration and weight formatting', () => {
   assert.equal(H.duration(5 * 60000), '5 min');
   assert.equal(H.kg(20880.4), '20,880 kg');
 });
+
+test('corrections replace one unchanged workout, validate values and keep identity',()=>{
+ const data=fresh(),storage=memory(data),original=data.workouts[0];
+ const draft=JSON.parse(JSON.stringify(original));draft.title='Corrected';draft.exercises[0].sets[0].weight_kg=200;draft.exercises[1].sets=[];
+ const updated=H.updateWorkout({storage,key:'k',valid,fallback:()=>null,original,draft});
+ const w=updated.workouts.find(x=>x.id===original.id);
+ assert.equal(w.title,'Corrected');assert.equal(w.exercises[0].sets[0].weight_kg,200);assert.equal(w.exercises.length,original.exercises.length-1);
+ assert.deepEqual(w.exercises.map(e=>e.index),w.exercises.map((_,i)=>i));assert.deepEqual(updated.routines,data.routines);
+ assert.equal(updated.workouts.length,data.workouts.length);
+ assert.throws(()=>H.updateWorkout({storage,key:'k',valid,fallback:()=>null,original,draft}),/changed elsewhere/);
+ const bad=(f)=>{const d=JSON.parse(JSON.stringify(w));f(d);return H.validCorrection(w,d);};
+ assert.match(bad(d=>d.title='  '),/name/);assert.match(bad(d=>d.end_time='invalid'),/duration/);
+ assert.match(bad(d=>d.exercises[0].sets[0].reps=-1),/non-negative/);assert.match(bad(d=>d.exercises[0].sets[0].weight_kg=NaN),/non-negative/);
+ assert.match(bad(d=>d.id='x'),/identity/);assert.match(bad(d=>d.exercises.forEach(e=>e.sets=[])),/Delete the workout/);
+ assert.equal(bad(()=>{}),'');
+});

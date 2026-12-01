@@ -52,6 +52,43 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
         });
       }
 
+      await t.test('corrections update records and Progress', async () => {
+        const page = await browser.newPage({viewport: {width: 382, height: 678}, reducedMotion: 'reduce'});
+        const errors = [];
+        page.on('pageerror', e => errors.push(e.message));
+        try {
+          await openHistory(page, server.origin, 0);
+          const newest = [...initial.workouts].sort((a, b) => Date.parse(b.start_time) - Date.parse(a.start_time))[0];
+          const first = page.locator('.history-card').first();
+          await first.locator('.history-toggle').click();
+          await first.getByRole('button', {name: /^Edit /}).click();
+          await first.getByLabel('Workout name').fill('Corrected session');
+          await first.getByLabel('Duration in minutes').fill('45');
+          const ex = newest.exercises[0];
+          await first.getByLabel(ex.title + ' set 1 weight (kg)').fill('999');
+          await first.getByRole('button', {name: 'Remove set 2 of ' + ex.title}).click();
+          await first.getByRole('button', {name: 'Save changes'}).click();
+          await page.getByText('Workout updated. Progress and records recalculated.').waitFor();
+          const w = (await readData(page)).workouts.find(x => x.id === newest.id);
+          assert.equal(w.title, 'Corrected session');
+          assert.equal(w.exercises[0].sets[0].weight_kg, 999);
+          assert.equal(w.exercises[0].sets.length, ex.sets.length - 1);
+          assert.equal(Date.parse(w.end_time) - Date.parse(w.start_time), 45 * 60000);
+          assert.equal(w.start_time, newest.start_time);
+          await page.getByRole('heading', {name: 'Corrected session'}).waitFor();
+          assert.equal(await first.locator('.history-toggle').getAttribute('aria-expanded'), 'true');
+          await first.getByRole('button', {name: /^Edit /}).click();
+          await first.getByLabel('Duration in minutes').fill('-5');
+          await first.getByRole('button', {name: 'Save changes'}).click();
+          await page.getByText(/duration under 24 hours/).waitFor();
+          await first.getByRole('button', {name: 'Cancel'}).click();
+          assert.equal((await readData(page)).workouts.find(x => x.id === newest.id).title, 'Corrected session');
+          assert.deepEqual(errors, []);
+        } finally {
+          await page.close();
+        }
+      });
+
       await t.test('delete and save as routine', async () => {
         const page = await browser.newPage({viewport: {width: 382, height: 678}, reducedMotion: 'reduce'});
         const errors = [];
