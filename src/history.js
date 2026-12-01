@@ -25,7 +25,7 @@ async function manage(routine,action,menuButton){
     data=result.data;
     const focus=renderRoutines(result.focusId);
     (focus||el('workouts-dashboard')).focus({preventScroll:true});
-    routineStatus.textContent=action==='delete'?'Routine deleted.':action==='duplicate'?'Routine duplicated.':'Routine moved.';
+    routineStatus.textContent=action==='delete'?'Routine deleted.':action==='duplicate'?'Routine duplicated.':action==='archive'?'Routine archived. Find it under Archived routines.':action==='unarchive'?'Routine restored.':'Routine moved.';
     return true;
   }catch(error){routineStatus.textContent=error.message||'Could not update routine.';menuButton.disabled=false;menuButton.focus();return false;}
   finally{managing=false;if(menuButton.isConnected)menuButton.disabled=false;}
@@ -53,13 +53,14 @@ function showRoutine(routine, trigger, editing=false){
 }
 
 function routinePerformance(routine){return FormRoutinePerformance.mount({routine,getWorkouts:()=>data?.workouts||[],valueFor});}
+let showArchived=false;
 function renderRoutines(focusId){
   let replacement;
   if(!data?.routines.length){
     grid.replaceChildren(empty);
     return;
   }
-  const cards=data.routines.map(routine=>{
+  const active=data.routines.filter(r=>!r.archived),archived=data.routines.filter(r=>r.archived);const cards=[...active,...(showArchived?archived:[])].map(routine=>{
     const info=FormMuscles.summarize(routine);
     const card=node('article');
     card.dataset.surface='card';card.dataset.padding='compact';
@@ -122,7 +123,7 @@ function renderRoutines(focusId){
       for(const label of ['Set',FormPrefs.unitFor(exercise),'Reps']){const cell=node('span',label);cell.className='routine-preview-column';cell.dataset.type='micro';group.append(cell);}
       exercise.sets.forEach((set,index)=>{
         const range=exercise.rep_mode==='range'||(exercise.rep_mode!=='single'&&set.rep_range?.start!=null);
-        const reps=range?(set.rep_range?.start??'—')+'–'+(set.rep_range?.end??'—'):(set.reps??'—');
+        const lo=set.rep_range?.start,hi=set.rep_range?.end;const reps=range?(lo!=null&&hi!=null?lo+'–'+hi:lo!=null?lo+'+':hi!=null?'≤'+hi:'—'):(set.reps??'—');
         const types={warmup:'W',failure:'F',dropset:'D',drop:'D',amrap:'A'};
         const setLabel=types[set.type]||String(index+1);
         for(const [i,v] of [setLabel,set.weight_kg==null?'—':String(FormPrefs.toUnit(set.weight_kg,FormPrefs.unitFor(exercise))),String(reps)].entries()){const cell=node('span',v);cell.className='routine-preview-value';cell.dataset.type='caption';cell.dataset.numerals='tabular';if(i===0){cell.classList.add('routine-preview-set');cell.setAttribute('aria-label','Set '+(index+1)+(types[set.type]?', '+set.type:''));}group.append(cell);}
@@ -147,9 +148,11 @@ function renderRoutines(focusId){
       if(opened){preview.hidden=false;performance.paint(true,'extended');const height=preview.getBoundingClientRect().height;FormMotion.play(preview,[{height:'0px',opacity:0},{height:height+'px',opacity:1}],'extended','standard');}
       else{const height=preview.getBoundingClientRect().height;const motion=FormMotion.play(preview,[{height:height+'px',opacity:1},{height:'0px',opacity:0}],'paperExit','standard');if(motion)motion.finished.then(()=>{if(!opened)preview.hidden=true;},()=>{if(!opened)preview.hidden=true;});else preview.hidden=true;}
     }
-    card.append(header,muscles,actions,start,preview);
+    if(routine.archived){const tag=node('small','Archived');tag.dataset.type='caption';tag.className='routine-archived-tag';counts.prepend(tag,document.createTextNode(' · '));}card.append(header,muscles,actions,start,preview);
     return card;
   });
+  if(archived.length){const toggle=node('button');toggle.type='button';toggle.className='routine-archive-toggle';toggle.setAttribute('aria-expanded',String(showArchived));toggle.append(node('span',(showArchived?'Hide':'Show')+' archived routines ('+archived.length+')'),FormIcons.create(showArchived?'chevron-up':'chevron-down'));toggle.onclick=()=>{showArchived=!showArchived;renderRoutines();grid.querySelector('.routine-archive-toggle')?.focus({preventScroll:true});};cards.splice(active.length,0,toggle);}
+  for(const c of cards.slice(active.length+1))c.dataset.archived='true';
   grid.replaceChildren(...cards);
   return replacement;
 }

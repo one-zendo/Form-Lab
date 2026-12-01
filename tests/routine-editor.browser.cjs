@@ -151,6 +151,42 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
         }
       });
 
+      await t.test('archives and restores a routine without touching history', async () => {
+        const page = await browser.newPage({viewport: {width: 382, height: 678}, reducedMotion: 'reduce'});
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        page.on('dialog', d => d.accept());
+        try {
+          await openWorkouts(page, server.origin, 0);
+          const card = page.locator('.routine-card').first();
+          await card.getByRole('button', {name: /^Open routine/}).click();
+          await card.getByRole('button', {name: /^Edit routine:/}).click();
+          const paper = page.locator('#routine-paper');
+          await paper.getByText('Routine details').click();
+          await paper.getByRole('button', {name: 'Archive routine'}).click();
+          await paper.waitFor({state: 'hidden'});
+          let data = await readData(page);
+          assert.equal(data.routines[0].archived, true);
+          assert.deepEqual(data.workouts, initial.workouts);
+          assert.equal(await page.locator('.routine-card').count(), initial.routines.length - 1);
+          await page.getByRole('button', {name: /Show archived routines \(1\)/}).click();
+          const archived = page.locator('.routine-card[data-archived=true]');
+          assert.equal(await archived.count(), 1);
+          const archivedOpen = archived.getByRole('button', {name: /^Open routine/});
+          if (await archivedOpen.getAttribute('aria-expanded') !== 'true') await archivedOpen.click();
+          await archived.getByRole('button', {name: /^Edit routine:/}).click();
+          await paper.getByText('Routine details').click();
+          await paper.getByRole('button', {name: 'Restore from archive'}).click();
+          await paper.waitFor({state: 'hidden'});
+          data = await readData(page);
+          assert.equal('archived' in data.routines[0], false);
+          assert.deepEqual(data.routines, initial.routines);
+          assert.deepEqual(errors, []);
+        } finally {
+          await page.close();
+        }
+      });
+
       await t.test('creates a routine only on save, using your exercises offline', async () => {
         const page = await browser.newPage({viewport: {width: 382, height: 678}, reducedMotion: 'reduce'});
         const errors = [];

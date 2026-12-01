@@ -6,7 +6,7 @@
   // Routine suggestion from actual data: a routine whose title names today's weekday ("Friday Legs"),
   // otherwise the routine performed least recently (never-performed first, in saved order).
   function suggest(data, now = new Date()) {
-    const routines = data?.routines || [];
+    const routines = (data?.routines || []).filter(r => !r.archived);
     if (!routines.length) return null;
     const last = new Map();
     for (const w of data.workouts || []) {

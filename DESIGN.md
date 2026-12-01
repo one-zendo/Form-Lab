@@ -535,3 +535,6 @@ Edit mode inside the expanded history card: Caption-labelled shared inputs (name
 Edit-mode exercise settings row gains a third mini trigger (ellipsis + More) after Rest and Note, opening the existing 192 px mini menu. Hidden in view mode.
 
 Layout ledger: the protected measurement reference is now the Build 232 capture (Today card adds a full-width first Progress card; all other approved rectangles unchanged).
+
+## Build 234 — Archived routines
+A centred muted Secondary disclosure row (44 px) after the active routine cards; archived cards render below it at 72% opacity with a semibold Caption "Archived" tag before the counts.

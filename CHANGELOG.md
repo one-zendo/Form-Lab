@@ -786,3 +786,6 @@ Complete-capture gate run 46587705421 against the Build 219 reference: in all te
 
 ## Build 233 — routine exercise order and replacement
 Digital Paper edit mode adds a More mini-menu per exercise (Move up, Move down, Replace exercise via the shared picker) using the existing anchored menu; changes stay in the draft until Save. Replacement keeps the planned sets. Verification: Chromium Digital Paper 14/14.
+
+## Build 234 — routine archive
+Routine details management adds Archive routine / Restore from archive (manageRoutine archive|unarchive sets or removes an optional `archived: true` on the routine; history untouched; existing validator accepts it; no migration). Archived routines are hidden from the routine grid behind a "Show archived routines (n)" control, shown with an Archived tag at reduced emphasis when expanded, and excluded from the Today suggestion. Fixed pre-existing preview text for open-ended rep ranges ("8——" → "8+"). Scheduling remains title-based (a weekday in the routine name); no explicit schedule field exists in the specification. Verification: Chromium Digital Paper 15/15.

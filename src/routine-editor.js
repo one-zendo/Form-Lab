@@ -41,6 +41,8 @@ function manageRoutine({storage,key,fallback,valid,original,action,newId}) {
     if(typeof newId!=='string'||!newId||routines.some(r=>r.id===newId)||data.workouts?.some(w=>w.id===newId)) throw Error('Could not allocate a routine ID.');
     routines.splice(i+1,0,{...copy(original),id:newId,title:original.title+' (copy)'});
     focusId=newId;
+  }else if(action==='archive'||action==='unarchive'){
+    const next={...routines[i]};if(action==='archive')next.archived=true;else delete next.archived;routines[i]=next;
   }else if(action==='delete'){
     routines.splice(i,1);focusId=routines[Math.min(i,routines.length-1)]?.id;
   }else if(action==='up'||action==='down'){
@@ -204,7 +206,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     description.className='paper-advanced';
     description.append(element('summary','Routine details'),field('Description',draft,'description',{multiline:true}));
     const management=element('div');management.className='paper-management';
-    for(const [kind,label] of [['duplicate','Duplicate routine'],['up','Move up'],['down','Move down'],['delete','Delete routine']]){
+    for(const [kind,label] of [['duplicate','Duplicate routine'],['up','Move up'],['down','Move down'],original.archived?['unarchive','Restore from archive']:['archive','Archive routine'],['delete','Delete routine']]){
       management.append(action(label,async()=>{if(saving||closing)return;if(snapshot(draft)!==snapshot(original)&&!window.confirm('Discard unsaved edits before managing this routine?'))return;
         saving=true;form.inert=true;let success=false;try{success=await onManage(original,kind);}finally{saving=false;form.inert=false;}
         if(success){dialog.close();}else status.textContent='Routine management was not completed.';

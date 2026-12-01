@@ -1,5 +1,5 @@
 # FORM Lab
-Diagnostic Build 233. [Live site](https://one-zendo.github.io/Form-Lab/). Read DESIGN.md (design authority), AGENTS.md and ARCHITECTURE.md before editing. Physical device acceptance pending.
+Diagnostic Build 234. [Live site](https://one-zendo.github.io/Form-Lab/). Read DESIGN.md (design authority), AGENTS.md and ARCHITECTURE.md before editing. Physical device acceptance pending.
 
 ## What works (Build 228)
 - **Progress** — training metrics by week/month/year, consistency, strength (e1RM), muscle distribution, records and training time, all computed from recorded workouts.
