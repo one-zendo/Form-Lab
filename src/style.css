@@ -122,7 +122,7 @@ nav[data-glass-clip=true][data-drag=true] #nav-indicator>.form-surface>path{fill
 #shell>nav[data-surface=capsule]{min-height:var(--nav-cross);align-items:stretch}
 #shell>nav[data-surface=capsule]{--surface-outline:var(--nav-outline)}
 #shell>nav [data-surface]{--surface-outline:var(--outline-width)}
-#shell>nav button[data-nav]{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:var(--target);gap:2px;color:var(--muted);overflow:visible}#shell>nav button[data-nav][aria-current=page]{color:var(--ink)}#shell>nav button[data-nav] .nav-label{font:var(--type-micro);line-height:14px;white-space:nowrap}#shell[data-rail=true]>nav button[data-nav] .nav-label{max-width:100%;font-size:11px;overflow:hidden;text-overflow:ellipsis}
+#shell>nav button[data-nav]{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:var(--target);gap:2px;color:var(--muted);overflow:visible}#shell>nav button[data-nav][aria-current=page]{color:var(--ink)}#shell>nav button[data-nav] .nav-label{font:var(--type-micro);line-height:14px;white-space:nowrap}#shell[data-rail=true]>nav button[data-nav] .nav-label{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #shell>nav[data-glass-clip=true]>.form-surface>path{stroke-width:var(--nav-outline)}
 #shell>nav[data-glass-clip=true]::before{background:linear-gradient(180deg,var(--nav-inner-light),var(--nav-inner-fade) 26%),linear-gradient(160deg,var(--glass-nav-light),transparent 55%),var(--glass-nav-tint)}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#shell>nav[data-glass-clip=true]>.form-surface>path{stroke-width:var(--outline-width);stroke:var(--outline)}}
@@ -249,7 +249,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .paper-wheels::before{content:'';position:absolute;left:0;right:0;top:40px;height:40px;background:var(--selected);border-radius:14px;pointer-events:none}
 .paper-wheel-wrap{position:relative;display:flex;align-items:center;gap:4px;font:var(--type-caption)}
 .paper-wheel{width:54px;height:120px;overflow:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:40px 0;mask-image:linear-gradient(transparent,black 35%,black 65%,transparent);-webkit-mask-image:linear-gradient(transparent,black 35%,black 65%,transparent);text-align:center;overscroll-behavior:contain}
-.paper-wheel>div{height:40px;line-height:40px;scroll-snap-align:center;font-size:26px;font-weight:500;font-variant-numeric:tabular-nums;opacity:.35;cursor:pointer}.paper-wheel>div[data-selected=true]{opacity:1}
+.paper-wheel>div{height:40px;font:var(--type-page-headline);font-weight:500;line-height:40px;scroll-snap-align:center;font-variant-numeric:tabular-nums;opacity:.35;cursor:pointer}.paper-wheel>div[data-selected=true]{opacity:1}
 .paper-timer-actions{display:flex;gap:8px}.paper-timer-actions>button{flex:1;border-radius:24px;background:var(--selected);color:var(--ink)}.paper-timer-actions>button:last-child{flex:1.5;background:var(--ink);color:var(--surface)}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.paper-mini-menu{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
 
