@@ -1,3 +1,5 @@
+// Clock is fixed at the protected reference capture time (run 46295504214) so date-dependent analytics content
+// cannot change card heights between capture and comparison.
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {createServer}=require('node:http');
@@ -22,7 +24,7 @@ for(const [engineName,engine] of Object.entries({chromium,webkit}))test(engineNa
  const server=createServer(async(req,res)=>{try{const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname),file=path===root?resolve(root,'index.html'):path;if(!file.startsWith(root+sep))throw Error('outside root');res.setHeader('Content-Type',mime[extname(file)]||'application/octet-stream');res.end(await readFile(file));}catch{res.writeHead(404).end();}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{browser=await engine.launch();for(const [id,ref] of Object.entries(refs))for(const [env,[width,height]] of [['Native',ref.full],['Safari',ref.safari]])await t.test(id+' '+env,async()=>{
- const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});await page.clock.setFixedTime(new Date(process.env.FORM_BASELINE_TIME||'2026-11-29T18:31:20Z'));const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const stem=engineName+'-'+id+'-'+env;
  try{
  await page.addInitScript(({key,fixture,angle})=>{Object.defineProperty(screen,'orientation',{value:Object.assign(new EventTarget(),{angle}),configurable:true});localStorage.setItem('form.training.mode.v1','personal');localStorage.setItem(key,JSON.stringify(fixture));},{key,fixture,angle:id==='FL1'?90:id==='FL2'?270:0});

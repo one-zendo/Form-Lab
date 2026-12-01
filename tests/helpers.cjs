@@ -25,7 +25,7 @@ async function startServer() {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   return {
     origin: 'http://127.0.0.1:' + server.address().port,
-    close: () => new Promise(r => server.close(r))
+    close: () => new Promise(r => { server.close(r); server.closeAllConnections(); })
   };
 }
 

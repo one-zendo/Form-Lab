@@ -29,7 +29,7 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
         const urls = [...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e => e.src || e.href);
         return (await Promise.all(urls.map(u => cache.match(u)))).every(Boolean);
       });
-      await context.setOffline(true);
+      await server.close();
       await page.reload();
       assert.equal(await page.locator('#headline').textContent(), 'Progress');
       await page.locator('nav').getByRole('button', {name: 'Workouts', exact: true}).click();
@@ -41,7 +41,7 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
     } finally {
       await context.close();
       await browser.close();
-      await server.close();
+      await server.close().catch(() => {});
     }
   });
 }
