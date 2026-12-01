@@ -6,7 +6,7 @@
     String(name).replace(/(^|[\s(\/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
   const friendly = (message) =>
     /fetch|network|load failed|timed? ?out|abort/i.test(message || "")
-      ? "Catalog unavailable offline · your exercises and custom entries still work"
+      ? "Catalog unavailable right now · your exercises and custom entries still work"
       : message;
   let localSource = () => [];
   const shell = document.getElementById("shell"),
