@@ -11,7 +11,7 @@ Reconstruct only where simplification is beneficial. Retain proven modules and p
 
 Use measured baseline comparisons and behavior tests across all ten configurations in both browser engines. Keep historical build notes until their still-active requirements have been reconciled into a current specification; do not delete them merely to shorten documentation. No performance improvement, absence of conflicts or test success is claimed until measured. This documentation pass does not change the runtime build number.
 
-## Current module ownership (Build 227) — start here
+## Current module ownership (Build 235) — start here
 | Responsibility | Owner |
 | --- | --- |
 | Hardware detection, layout profiles, modal bounds | src/hardware.js, src/layout.js |
@@ -22,6 +22,8 @@ Use measured baseline comparisons and behavior tests across all ten configuratio
 | Session transitions (pure) / active workout UI + summary | src/active-engine.js / src/active-ui.js |
 | Workout summaries, history page, delete/save-as-routine | src/workout-history.js |
 | Backup/restore/undo + Profile Data page | src/data-backup.js |
+| Preferences (units, rest, alerts, wake lock) / Profile settings pages | src/preferences.js / src/settings.js |
+| Today overview on Progress | src/today.js |
 | Progress analytics (pure) / Training card / routine chart | src/progress.js / src/training-card.js / src/routine-performance.js |
 | Exercise catalog mappings, library, picker | src/exercise-catalog.js, src/exercise-library.js, src/exercise-picker.js |
 | Release polling + service worker registration / offline cache | src/update.js / sw.js |
