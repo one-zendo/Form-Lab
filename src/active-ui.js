@@ -41,6 +41,41 @@
       b.onclick = fn;
       return b;
     };
+    // Small anchored action menu (shared by exercise and set options). Escape or outside press closes it.
+    let openMenu = null;
+    function closeMenu(restore) {
+      if (!openMenu) return;
+      const {el, anchor} = openMenu;
+      openMenu = null;
+      el.remove();
+      anchor.setAttribute('aria-expanded', 'false');
+      if (restore) anchor.focus({preventScroll: true});
+    }
+    function menu(anchor, label, items) {
+      closeMenu();
+      const el = node('div', undefined, 'active-menu');
+      el.setAttribute('role', 'menu');
+      el.setAttribute('aria-label', label);
+      for (const [text, fn, destructive, disabled] of items) {
+        const b = node('button', text);
+        b.type = 'button';
+        b.setAttribute('role', 'menuitem');
+        if (destructive) b.dataset.destructive = 'true';
+        b.disabled = Boolean(disabled);
+        b.onclick = () => { closeMenu(false); fn(); };
+        el.append(b);
+      }
+      const box = anchor.getBoundingClientRect(), host = dialog.getBoundingClientRect();
+      dialog.append(el);
+      const width = el.offsetWidth, height = el.offsetHeight;
+      const left = Math.min(Math.max(8, box.left - host.left), host.width - width - 8);
+      const below = box.bottom - host.top + 4, top = below + height > host.height - 8 ? box.top - host.top - height - 4 : below;
+      el.style.left = left + 'px';
+      el.style.top = Math.max(8, top) + 'px';
+      anchor.setAttribute('aria-expanded', 'true');
+      openMenu = {el, anchor};
+      el.querySelector('button:not(:disabled)')?.focus({preventScroll: true});
+    }
     const dialog = node('dialog');
     dialog.id = 'active-paper';
     dialog.setAttribute('aria-label', 'Active workout');
@@ -112,6 +147,17 @@
     dialog.addEventListener('close', () => holdScreen(false));
     document.addEventListener('visibilitychange', () => { if (!document.hidden && dialog.open) holdScreen(true); });
 
+    function repeat(workout) {
+      const s = getData()?.formSession;
+      if (s) {
+        if (confirm('“' + FormMuscles.cleanTitle(s.title) + '” is still in progress. Resume it instead?')) { minimized = false; render(); }
+        return;
+      }
+      collapsed.clear();
+      minimized = false;
+      return act({type: 'start', fromWorkout: workout.id, id: crypto.randomUUID()});
+    }
+
     function minimize() {
       minimized = true;
       if (dialog.open) dialog.close();
@@ -153,7 +199,13 @@
         if (audio.state === 'suspended') audio.resume();
       } catch {}
     }
-    dialog.addEventListener('pointerdown', unlockAudio);
+    dialog.addEventListener('pointerdown', e => {
+      unlockAudio();
+      if (openMenu && !openMenu.el.contains(e.target) && e.target !== openMenu.anchor) closeMenu(false);
+    });
+    dialog.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && openMenu) { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+    });
 
     function tick() {
       const s = getData()?.formSession;
@@ -221,14 +273,23 @@
         name.dataset.type = 'card-title';
         name.classList.add('exercise-media-heading');
         name.prepend(FormExerciseCatalog.thumbnail(e));
-        const remove = button('', () => {
-          if (confirm('Remove ' + FormMuscles.cleanTitle(e.title) + ' from this workout?')) send('removeExercise', {exercise: i});
-        });
-        remove.className = 'active-remove';
+        const remove = button('', () => menu(remove, 'Options for ' + e.title, [
+          ['Move up', () => send('moveExercise', {exercise: i, to: i - 1}), false, i === 0],
+          ['Move down', () => send('moveExercise', {exercise: i, to: i + 1}), false, i === s.exercises.length - 1],
+          ['Replace exercise', () => FormExercisePicker.open(selection => {
+            if (dialog.open && getData()?.formSession?.id === s.id) send('replaceExercise', {exercise: i, ...selection});
+          }), false, e.sets.some(x => x.completed)],
+          ['Remove exercise', () => {
+            if (confirm('Remove ' + FormMuscles.cleanTitle(e.title) + ' from this workout?')) send('removeExercise', {exercise: i});
+          }, true]
+        ]));
+        remove.className = 'active-options';
         remove.disabled = paused;
-        remove.setAttribute('aria-label', 'Remove exercise: ' + e.title);
-        remove.dataset.activeFocus = i + '-remove';
-        remove.append(FormIcons.create('trash-2'));
+        remove.setAttribute('aria-label', 'Exercise options: ' + e.title);
+        remove.setAttribute('aria-haspopup', 'menu');
+        remove.setAttribute('aria-expanded', 'false');
+        remove.dataset.activeFocus = i + '-options';
+        remove.append(FormIcons.create('ellipsis'));
         const toggle = button('', () => { collapsed.has(i) ? collapsed.delete(i) : collapsed.add(i); render(); });
         toggle.dataset.activeFocus = i + '-toggle';
         toggle.setAttribute('aria-expanded', String(!collapsed.has(i)));
@@ -246,31 +307,41 @@
         if (!collapsed.has(i)) {
           const table = node('div', undefined, 'active-table');
           const unit = FormPrefs.unitFor(e), show = kg => FormPrefs.toUnit(kg, unit);
-          for (const x of ['Set', 'Previous', unit, 'Reps', '']) table.append(node('small', x));
           const previous = previousFor(data.workouts, e);
+          const pool = [...e.sets, ...(previous?.sets || [])];
+          const mode = pool.some(x => num(x?.duration_seconds) && !num(x?.reps)) ? 'duration'
+            : pool.some(x => num(x?.distance_meters) && !num(x?.reps)) ? 'distance' : 'reps';
+          const metric = {reps: ['Reps', 'reps'], duration: ['Time (s)', 'duration_seconds'], distance: ['Distance (m)', 'distance_meters']}[mode];
+          for (const x of ['Set', 'Previous', unit, metric[0], '']) table.append(node('small', x));
           for (const [j, t] of e.sets.entries()) {
             const prev = previous?.sets[j];
             const hint = suggestion(t, prev);
-            const setButton = button(typeLabel[t.type] || String(j + 1), () => {
-              if (confirm('Remove set ' + (j + 1) + '?')) send('removeSet', {exercise: i, set: j});
-            });
+            const setButton = button(typeLabel[t.type] || String(j + 1), () => menu(setButton, 'Set ' + (j + 1) + ' options', [
+              ...[['normal', 'Normal set'], ['warmup', 'Warm-up'], ['dropset', 'Drop set'], ['failure', 'Failure']]
+                .map(([type, label]) => [label + ((t.type || 'normal') === type || (type === 'dropset' && t.type === 'drop') ? ' ✓' : ''), () => send('setType', {exercise: i, set: j, setType: type})]),
+              ['Remove set', () => send('removeSet', {exercise: i, set: j}), true]
+            ]));
+            setButton.setAttribute('aria-haspopup', 'menu');
+            setButton.setAttribute('aria-expanded', 'false');
             setButton.className = 'active-set';
             if (typeLabel[t.type]) setButton.dataset.setType = t.type === 'drop' ? 'dropset' : t.type;
             setButton.disabled = paused;
             setButton.dataset.activeFocus = i + '-' + j + '-set';
-            setButton.setAttribute('aria-label', 'Set ' + (j + 1) + (typeLabel[t.type] ? ', ' + t.type : '') + '. Remove set');
-            table.append(setButton, node('small', prev ? (num(prev.weight_kg) ? show(prev.weight_kg) : '—') + ' × ' + (prev.reps ?? '—') : '—'));
+            setButton.setAttribute('aria-label', 'Set ' + (j + 1) + (typeLabel[t.type] ? ', ' + t.type : '') + ' options');
+            const prevMetric = prev ? (num(prev[metric[1]]) ? prev[metric[1]] + (mode === 'duration' ? ' s' : mode === 'distance' ? ' m' : '') : '—') : null;
+            table.append(setButton, node('small', prev ? (num(prev.weight_kg) ? show(prev.weight_kg) : '—') + ' × ' + prevMetric : '—'));
             const fields = [];
             for (const [label, val, place] of [
               ['Weight', num(t.weight_kg) ? show(t.weight_kg) : null, num(prev?.weight_kg) ? String(show(prev.weight_kg)) : ''],
-              ['Reps', t.reps, num(prev?.reps) ? String(prev.reps) :
+              mode === 'reps' ? ['Reps', t.reps, num(prev?.reps) ? String(prev.reps) :
                 t.rep_range && num(t.rep_range.start) ? t.rep_range.start + (num(t.rep_range.end) && t.rep_range.end !== t.rep_range.start ? '–' + t.rep_range.end : '') : '']
+                : [mode === 'duration' ? 'Seconds' : 'Meters', t[metric[1]], num(prev?.[metric[1]]) ? String(prev[metric[1]]) : '']
             ]) {
               const wrap = node('label', undefined, 'active-field');
               wrap.dataset.surface = 'input';
               const input = node('input');
               input.type = 'text';
-              input.inputMode = label === 'Reps' ? 'numeric' : 'decimal';
+              input.inputMode = label === 'Reps' || label === 'Seconds' ? 'numeric' : 'decimal';
               input.autocomplete = 'off';
               input.value = val ?? '';
               input.placeholder = place;
@@ -289,9 +360,17 @@
               return integer ? (Number.isSafeInteger(n) ? n : NaN) : n;
             };
             const values = fill => {
-              const entered = parse(fields[0]), reps = parse(fields[1], true);
+              const entered = parse(fields[0]);
               const weight = entered === null || Number.isNaN(entered) ? entered : FormPrefs.fromUnit(entered, unit);
-              return {exercise: i, set: j, weight: weight === null && fill ? hint.weight : weight, reps: reps === null && fill ? hint.reps : reps};
+              const base = {exercise: i, set: j, weight: weight === null && fill ? hint.weight : weight};
+              if (mode === 'reps') {
+                const reps = parse(fields[1], true);
+                return {...base, reps: reps === null && fill ? hint.reps : reps};
+              }
+              const key = mode === 'duration' ? 'duration' : 'distance', field = metric[1];
+              let v = parse(fields[1], mode === 'duration');
+              if (v === null && fill) v = num(t[field]) ? t[field] : num(prev?.[field]) ? prev[field] : null;
+              return {...base, reps: num(t.reps) ? t.reps : null, [key]: v};
             };
             for (const input of fields) input.addEventListener('change', () => act({type: 'edit', id: s.id, ...values(false)}, false));
             const check = button('', () => { unlockAudio(); send('complete', values(!t.completed)); });
@@ -413,7 +492,7 @@
     addEventListener('labgeometry', fit);
     setInterval(tick, 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
-    return {start, render, minimize};
+    return {start, repeat, render, minimize};
   }
   root.FormActiveUI = {connect, ...pure};
 })(globalThis);

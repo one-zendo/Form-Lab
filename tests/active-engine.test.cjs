@@ -30,3 +30,23 @@ test('added sets follow the previous working set, never duplicating warmup type'
  let d=transition(w,{type:'start',routineId:'r',id:'s'},0);d=transition(d,{type:'addSet',id:'s',exercise:0},1);
  assert.deepEqual(d.formSession.exercises[0].sets[1],{index:1,type:'normal',weight_kg:20,reps:10,rep_range:{start:8,end:12},completed:false});
 });
+
+test('set type, move, replace, timed sets and repeat from history',()=>{
+ const hist={routines:[],workouts:[{id:'w1',routine_id:'r9',title:'Grip',start_time:'2026-11-01T10:00:00Z',end_time:'2026-11-01T11:00:00Z',exercises:[{index:0,title:'Dead Hang',exercise_template_id:'DH',sets:[{index:0,type:'normal',weight_kg:null,reps:null,duration_seconds:45}]},{index:1,title:'Curl',sets:[{index:0,type:'normal',weight_kg:10,reps:12}]}]}]};
+ let d=transition(hist,{type:'start',fromWorkout:'w1',id:'s'},0);
+ assert.equal(d.formSession.routine_id,'r9');assert.equal(d.formSession.title,'Grip');assert.equal(d.formSession.exercises[0].sets[0].duration_seconds,45);assert.equal(d.formSession.exercises[0].sets[0].completed,false);
+ assert.throws(()=>transition(hist,{type:'start',fromWorkout:'gone',id:'x'},0),/no longer exists/);
+ d=transition(d,{type:'complete',id:'s',exercise:0,set:0,weight:null,reps:null,duration:50},1);
+ assert.equal(d.formSession.exercises[0].sets[0].duration_seconds,50);
+ assert.throws(()=>transition(d,{type:'complete',id:'s',exercise:1,set:0,weight:10,reps:null},2),/valid/);
+ assert.throws(()=>transition(d,{type:'replaceExercise',id:'s',exercise:0,title:'Other'},2),/Undo completed/);
+ d=transition(d,{type:'replaceExercise',id:'s',exercise:1,title:'Hammer Curl',exercise_template_id:'HC'},2);
+ assert.deepEqual([d.formSession.exercises[1].title,d.formSession.exercises[1].exercise_template_id,d.formSession.exercises[1].sets[0].weight_kg],['Hammer Curl','HC',null]);
+ d=transition(d,{type:'setType',id:'s',exercise:1,set:0,setType:'failure'},3);assert.equal(d.formSession.exercises[1].sets[0].type,'failure');
+ assert.throws(()=>transition(d,{type:'setType',id:'s',exercise:1,set:0,setType:'mystery'},3),/Unknown set type/);
+ d=transition(d,{type:'moveExercise',id:'s',exercise:1,to:0},4);assert.deepEqual(d.formSession.exercises.map(e=>[e.index,e.title]),[[0,'Hammer Curl'],[1,'Dead Hang']]);
+ assert.throws(()=>transition(d,{type:'moveExercise',id:'s',exercise:0,to:5},4),/Cannot move/);
+ d=transition(d,{type:'finish',id:'s'},3600000);
+ const saved=d.workouts.at(-1);assert.equal(saved.exercises.length,1);assert.equal(saved.exercises[0].sets[0].duration_seconds,50);assert.equal(saved.routine_id,'r9');
+ assert.deepEqual(d.workouts[0],hist.workouts[0]);
+});

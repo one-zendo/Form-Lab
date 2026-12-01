@@ -112,7 +112,7 @@
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
 
   // ---------- History page UI ----------
-  function mount({host, getData, transact, onChanged}) {
+  function mount({host, getData, transact, onChanged, onRepeat}) {
     const node = (tag, text, cls) => {
       const n = document.createElement(tag);
       if (text !== undefined) n.textContent = text;
@@ -172,7 +172,14 @@
         if (!confirm('Delete this workout from history? This cannot be undone.')) return;
         run(del, () => transact(ctx => deleteWorkout({...ctx, original: w})), 'Workout deleted.');
       };
-      actions.append(save, del);
+      const again = node('button', 'Repeat');
+      again.type = 'button';
+      again.dataset.surface = 'button';
+      again.dataset.variant = 'primary';
+      again.dataset.size = 'compact';
+      again.setAttribute('aria-label', 'Repeat ' + (FormMuscles.cleanTitle(w.title) || 'workout'));
+      again.onclick = () => onRepeat?.(w);
+      actions.append(again, save, del);
       box.append(actions);
       return box;
     }

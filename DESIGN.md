@@ -524,3 +524,6 @@ Profile groups: Username; Training (Units, Rest timer with trailing values); Dat
 
 ## Build 230 — Today card
 First Progress card, spanning both columns in every profile. Progress card label row (Card title "Today" with Caption weekday trailing), Card title routine name, Caption muted meta, full-width standard Primary action with 16 px Lucide icon, and a Last workout row (Caption label, Secondary value, chevron-right) separated by the shared line. Existing Progress cards, order and compositions unchanged below it.
+
+## Build 231 — Active workout menus
+Exercise bar trailing control is an ellipsis (muted, 44 px) opening an anchored menu; set numbers open a set-type menu. Menu: surface fill, shared outline, 20 px radius, 44 px rows in Secondary type, destructive rows in destructive ink, disabled rows at disabled opacity. Timed exercises label the value column Time (s); distance exercises Distance (m).

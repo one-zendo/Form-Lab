@@ -10,11 +10,15 @@
     const s = d.formSession;
     if (a.type === 'start') {
       if (s) throw Error('Resume existing workout');
-      const r = a.routineId == null ? {title: 'Empty workout', exercises: []} : d.routines.find(r => r.id === a.routineId);
+      // Repeat: a recorded workout supplies exercises and performed values; completion data is not copied.
+      const source = a.fromWorkout != null ? d.workouts.find(w => w.id === a.fromWorkout) : null;
+      if (a.fromWorkout != null && !source) throw Error('This workout no longer exists');
+      const r = source ? {title: source.title, exercises: source.exercises.map(({sets, ...e}) => ({...e, sets: sets.map(t => ({...t}))}))}
+        : a.routineId == null ? {title: 'Empty workout', exercises: []} : d.routines.find(r => r.id === a.routineId);
       if (!r || !a.id || d.workouts.some(w => w.id === a.id)) throw Error('Invalid workout');
       d.formSession = {
         id: a.id,
-        routine_id: a.routineId ?? null,
+        routine_id: source ? source.routine_id ?? null : a.routineId ?? null,
         title: r.title,
         start_time: new Date(now).toISOString(),
         pausedAt: null,
@@ -64,12 +68,17 @@
           s.restUntil = 0;
           break;
         }
+        const duration = a.duration ?? null, distance = a.distance ?? null;
         if ((a.weight !== null && (!Number.isFinite(a.weight) || a.weight < 0)) ||
             (a.reps !== null && (!Number.isSafeInteger(a.reps) || a.reps < 0)) ||
-            (a.type === 'complete' && a.reps === null))
+            (duration !== null && (!Number.isSafeInteger(duration) || duration < 0)) ||
+            (distance !== null && (!Number.isFinite(distance) || distance < 0)) ||
+            (a.type === 'complete' && a.reps === null && duration === null && distance === null))
           throw Error('Enter valid weight and reps');
         t.weight_kg = a.weight;
         t.reps = a.reps;
+        if ('duration' in a) t.duration_seconds = duration;
+        if ('distance' in a) t.distance_meters = distance;
         if (a.type === 'complete') {
           t.completed = true;
           const rest = Math.max(0, Number(e.rest_seconds) || 0);
@@ -98,6 +107,35 @@
         editable();
         e.sets.splice(a.set, 1);
         renumber(e.sets);
+        break;
+      case 'setType':
+        if (!t) throw Error('Set unavailable');
+        editable();
+        if (!['normal', 'warmup', 'dropset', 'failure'].includes(a.setType)) throw Error('Unknown set type');
+        t.type = a.setType;
+        break;
+      case 'moveExercise': {
+        if (!e) throw Error('Exercise unavailable');
+        editable();
+        const to = a.to;
+        if (!Number.isSafeInteger(to) || to < 0 || to >= s.exercises.length) throw Error('Cannot move exercise');
+        s.exercises.splice(to, 0, ...s.exercises.splice(a.exercise, 1));
+        renumber(s.exercises);
+        break;
+      }
+      case 'replaceExercise':
+        if (!e) throw Error('Exercise unavailable');
+        editable();
+        if (e.sets.some(x => x.completed)) throw Error('Undo completed sets before replacing this exercise');
+        if (!a.title?.trim()) throw Error('Enter exercise name');
+        if (a.exercise_template_id !== undefined && (typeof a.exercise_template_id !== 'string' ||
+            !/^(?:exercisedb:[A-Za-z0-9_-]+|[A-Za-z0-9_-]+)$/.test(a.exercise_template_id)))
+          throw Error('Invalid exercise identity');
+        e.title = a.title.trim().slice(0, 120);
+        if (a.exercise_template_id) e.exercise_template_id = a.exercise_template_id;
+        else delete e.exercise_template_id;
+        // Planned load belonged to the previous exercise; keep set structure, clear values.
+        for (const x of e.sets) if (!x.completed) { x.weight_kg = null; x.reps = null; }
         break;
       case 'removeExercise':
         if (!e) throw Error('Exercise unavailable');

@@ -105,6 +105,48 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
         }
       });
 
+      await t.test('exercise menus, set types, timed sets and repeat from history', async () => {
+        const page = await browser.newPage({viewport: {width: 382, height: 678}, reducedMotion: 'reduce'});
+        const errors = [];
+        page.on('pageerror', e => errors.push(e.message));
+        page.on('dialog', d => d.accept());
+        try {
+          await offline(page);
+          await seed(page, {entries: {...entries, [key]: JSON.stringify(fresh())}});
+          await page.goto(server.origin);
+          await page.locator('nav').getByRole('button', {name: 'Workouts', exact: true}).click();
+          await page.locator('#history-open').click();
+          const card = page.locator('.history-card', {hasText: 'Monday Recovery'}).filter({hasText: 'Nov 16'}).first();
+          await card.locator('.history-toggle').click();
+          await card.getByRole('button', {name: /^Repeat/}).click();
+          const paper = page.locator('#active-paper');
+          await paper.waitFor({state: 'visible'});
+          const hang = paper.locator('article', {hasText: 'Dead Hang'});
+          assert.equal(await hang.getByText('Time (s)').count(), 1);
+          await hang.locator('.active-check').first().click();
+          await hang.locator('.active-check[aria-pressed=true]').first().waitFor();
+          let s = (await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key)).formSession;
+          const i = s.exercises.findIndex(e => e.title === 'Dead Hang');
+          assert.equal(s.exercises[i].sets[0].duration_seconds, 20);
+          const first = paper.locator('.active-options').first();
+          await first.click();
+          await page.getByRole('menuitem', {name: 'Move down'}).click();
+          await paper.locator('.active-set').first().click();
+          await page.getByRole('menuitem', {name: /^Failure/}).click();
+          await paper.locator('.active-set[data-set-type=failure]').first().waitFor();
+          await paper.locator('.active-set').first().click();
+          await page.keyboard.press('Escape');
+          assert.equal(await page.getByRole('menu').count(), 0);
+          assert.equal(await paper.isVisible(), true, 'Escape closes the menu, not the workout');
+          s = (await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key)).formSession;
+          assert.equal(s.exercises[0].sets[0].type, 'failure');
+          assert.equal(s.title, 'Monday Recovery 😴');
+          assert.deepEqual(errors, []);
+        } finally {
+          await page.close();
+        }
+      });
+
       await t.test('reload recovers the session; edits, removal and discard', async () => {
         const page = await browser.newPage({viewport: {width: 669, height: 869}, reducedMotion: 'reduce'});
         const errors = [];
@@ -136,6 +178,7 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
           assert.equal(await paper.getByLabel('Zercher test lift set 1 Weight').inputValue(), '42.5');
           assert.equal(await paper.locator('.active-check[aria-pressed=true]').count(), 1);
           await paper.getByRole('button', {name: /^Set 2/}).click();
+          await page.getByRole('menuitem', {name: 'Remove set'}).click();
           await paper.getByLabel('Zercher test lift set 2 Weight').waitFor({state: 'detached'});
           await paper.getByRole('button', {name: 'Extend rest by 15 seconds'}).click();
           await paper.getByRole('button', {name: 'Pause workout'}).click();

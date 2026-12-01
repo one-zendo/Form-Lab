@@ -540,3 +540,13 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 .today-last>span>[data-type=caption]{color:var(--muted)}
 .today-last>span>[data-type=secondary]{overflow-wrap:anywhere}
 .today-last>svg{width:var(--icon-card);height:var(--icon-card);flex:none;color:var(--muted)}
+
+/* Build 231 — active workout menus */
+.active-exercise-bar>.active-options{color:var(--muted)}
+.active-options svg:not(.form-surface){width:var(--icon-card);height:var(--icon-card)}
+.active-menu{position:absolute;z-index:20;min-width:184px;max-width:calc(100% - 16px);display:grid;padding:var(--space-related);background:var(--surface);color:var(--ink);border:var(--outline-width) solid var(--outline);border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.active-menu button{min-height:var(--target);padding:0 var(--space-content);text-align:left;font:var(--type-secondary);border-radius:14px;background:none;border:0;color:inherit}
+.active-menu button:not(:disabled):active{background:var(--selected)}
+.active-menu button:focus-visible{outline:var(--focus-width) solid var(--focus-color);outline-offset:-2px}
+.active-menu button[data-destructive=true]{color:var(--destructive-ink)}
+.active-menu button:disabled{opacity:var(--disabled-opacity)}
