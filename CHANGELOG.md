@@ -780,3 +780,9 @@ Active workout: exercise options menu (Move up, Move down, Replace exercise — 
 
 ## Build 232 — workout history corrections
 History detail adds Edit (name, start time, duration in minutes, every set's weight in the display unit and reps or seconds, set removal) and Repeat. updateWorkout replaces exactly one unchanged workout (stale check), keeps id and routine link, renumbers, drops empty exercises, stamps updated_at, and rejects empty names, negative/invalid numbers, durations over 24 h or under 0, and workouts left without sets (delete instead). Progress, records and the Today card recalculate from the corrected record. Verification: unit 85/85; Chromium history 13/13 (adds edit → save → invalid duration rejected → cancel).
+
+## Layout reference re-pinned (Build 232)
+Complete-capture gate run 46587705421 against the Build 219 reference: in all ten configurations and both engines the only differences were Progress #performance-card y and #streak-card y (the intentional Today card above them); headline, navigation, scroll region, Workouts grid/Start, routine preview/pencil, Digital Paper and Active Workout matched within 1 CSS px. The workflow now downloads the Build 232 artifact from that run as the protected reference (same fixed clock, 2026-11-29T18:31:20Z). Quality 46587705412 green.
+
+## Build 233 — routine exercise order and replacement
+Digital Paper edit mode adds a More mini-menu per exercise (Move up, Move down, Replace exercise via the shared picker) using the existing anchored menu; changes stay in the draft until Save. Replacement keeps the planned sets. Verification: Chromium Digital Paper 14/14.

@@ -118,6 +118,39 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
         }
       });
 
+      await t.test('reorders and replaces exercises in the draft', async () => {
+        const page = await browser.newPage({viewport: {width: 382, height: 678}, reducedMotion: 'reduce'});
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        try {
+          await openWorkouts(page, server.origin, 0);
+          const second = initial.routines[1];
+          const card = page.locator('.routine-card').nth(1);
+          await card.getByRole('button', {name: /^Open routine/}).click();
+          await card.getByRole('button', {name: /^Edit routine:/}).click();
+          const paper = page.locator('#routine-paper');
+          await paper.waitFor({state: 'visible'});
+          await paper.getByRole('button', {name: /^Exercise options:/}).first().click();
+          await page.getByRole('button', {name: 'Move down', exact: true}).click();
+          await paper.getByRole('button', {name: /^Exercise options:/}).first().click();
+          await page.getByRole('button', {name: 'Replace exercise', exact: true}).click();
+          const picker = page.locator('#exercise-picker');
+          await picker.getByRole('searchbox').fill('Brand new lift');
+          await picker.getByRole('button', {name: /custom/i}).click();
+          await paper.getByRole('button', {name: 'Save', exact: true}).click();
+          await paper.waitFor({state: 'hidden'});
+          const saved = (await readData(page)).routines[1];
+          assert.equal(saved.exercises[0].title, 'Brand new lift');
+          assert.equal(saved.exercises[0].exercise_template_id, undefined);
+          assert.deepEqual(saved.exercises[0].sets, second.exercises[1].sets);
+          assert.equal(saved.exercises[1].title, second.exercises[0].title);
+          assert.deepEqual(saved.exercises.map(e => e.index), saved.exercises.map((_, i) => i));
+          assert.deepEqual(errors, []);
+        } finally {
+          await page.close();
+        }
+      });
+
       await t.test('creates a routine only on save, using your exercises offline', async () => {
         const page = await browser.newPage({viewport: {width: 382, height: 678}, reducedMotion: 'reduce'});
         const errors = [];

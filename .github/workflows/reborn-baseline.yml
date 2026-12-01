@@ -20,11 +20,11 @@ jobs:
           node-version: 22
       - run: npm install --no-save --no-package-lock playwright@1.62.1
       - run: npx playwright install --with-deps chromium webkit
-      - name: Download protected Build 219 baseline
+      - name: Download protected Build 232 baseline
         uses: actions/download-artifact@v4
         with:
           name: form-layout-baseline
-          run-id: 46295504214
+          run-id: 46587705421
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: baseline-reference
       - run: node --test tests/reborn-baseline.browser.cjs

@@ -530,3 +530,8 @@ Exercise bar trailing control is an ellipsis (muted, 44 px) opening an anchored 
 
 ## Build 232 — History corrections
 Edit mode inside the expanded history card: Caption-labelled shared inputs (name, start, minutes; three columns from 420 px container width), set rows with two shared inputs and a 44 px destructive remove target, compact Secondary Cancel and Primary Save changes.
+
+## Build 233 — Digital Paper exercise options
+Edit-mode exercise settings row gains a third mini trigger (ellipsis + More) after Rest and Note, opening the existing 192 px mini menu. Hidden in view mode.
+
+Layout ledger: the protected measurement reference is now the Build 232 capture (Today card adds a full-width first Progress card; all other approved rectangles unchanged).

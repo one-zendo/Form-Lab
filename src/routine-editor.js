@@ -219,7 +219,14 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
       bar.append(name,removeControl('Remove exercise: '+FormMuscles.cleanTitle(exercise.title),'trash-2',()=>removeItem(draft.exercises,exerciseIndex,'Exercise')));section.append(bar);
       const settings=element('div');settings.className='paper-exercise-settings';
       const rest=miniButton(formatRest(exercise.rest_seconds),null,()=>timerMenu(rest,exercise));rest.prepend(FormIcons.create('timer'));rest.setAttribute('aria-label','Rest timer');rest.setAttribute('aria-haspopup','dialog');rest.disabled=!editing;
-      const note=miniButton(exercise.notes?'Note':'Add note',null,()=>{if(openNotes.has(exercise))openNotes.delete(exercise);else openNotes.add(exercise);const open=openNotes.has(exercise);note.setAttribute('aria-expanded',String(open));notes.hidden=!open;notes.inert=!open;});note.prepend(FormIcons.create('notebook-pen'));note.setAttribute('aria-expanded',String(openNotes.has(exercise)));settings.append(rest,note);section.append(settings);
+      const note=miniButton(exercise.notes?'Note':'Add note',null,()=>{if(openNotes.has(exercise))openNotes.delete(exercise);else openNotes.add(exercise);const open=openNotes.has(exercise);note.setAttribute('aria-expanded',String(open));notes.hidden=!open;notes.inert=!open;});note.prepend(FormIcons.create('notebook-pen'));note.setAttribute('aria-expanded',String(openNotes.has(exercise)));
+      const more=miniButton('More',null,()=>showMenu(more,192,panel=>{
+        const move=to=>{if(to<0||to>=draft.exercises.length)return;draft.exercises.splice(to,0,...draft.exercises.splice(exerciseIndex,1));renumber(draft.exercises);render();};
+        if(exerciseIndex>0)choose(panel,'Move up',false,()=>move(exerciseIndex-1));
+        if(exerciseIndex<draft.exercises.length-1)choose(panel,'Move down',false,()=>move(exerciseIndex+1));
+        choose(panel,'Replace exercise',false,()=>FormExercisePicker.open(selection=>{if(!dialog.open||!editing)return;exercise.title=selection.title;if(selection.exercise_template_id)exercise.exercise_template_id=selection.exercise_template_id;else delete exercise.exercise_template_id;render();}));
+      }));more.prepend(FormIcons.create('ellipsis'));more.setAttribute('aria-label','Exercise options: '+FormMuscles.cleanTitle(exercise.title));more.setAttribute('aria-haspopup','menu');more.disabled=!editing;more.hidden=!editing;
+      settings.append(rest,note,more);section.append(settings);
       const notes=field('Exercise note',exercise,'notes',{multiline:true});notes.className='paper-inline-note';notes.hidden=!openNotes.has(exercise);section.append(notes);
       const unit=FormPrefs.unitFor(exercise),range=rangeMode(exercise);
       const labels=element('div');labels.className='paper-table-row paper-table-head';
