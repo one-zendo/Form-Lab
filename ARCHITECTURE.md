@@ -195,3 +195,6 @@ src/workout-history.js: pure summarize/groupByMonth/deleteWorkout/saveAsRoutine 
 
 ## Build 224 — active workout completion
 FormActive (pure) owns all session transitions including removal and rest adjustment; FormActiveUI owns rendering, focus restoration, minimize state (transient UI only, session persisted in the dataset), rest chime and the summary dialog, which reuses FormWorkoutHistory.summarize. update.js also defers reloads while #workout-summary is open.
+
+## Build 225 — routine creation
+FormRoutineEditor.open(routine, trigger, editing, {create}) reuses the single editor; saveRoutine owns the create transaction. FormExercisePicker.setLocalSource(fn) receives the user's exercise list from history.js (data owner); the picker never reads storage itself.

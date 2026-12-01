@@ -4,10 +4,19 @@
 const snapshot = value => JSON.stringify(value);
 const copy = value => JSON.parse(snapshot(value));
 
-function saveRoutine({storage, key, fallback, valid, original, draft}) {
+function saveRoutine({storage, key, fallback, valid, original, draft, create = false}) {
   const raw = storage.getItem(key);
   const data = raw === null ? fallback() : JSON.parse(raw);
   if (!valid(data)) throw new Error('Training data is unavailable. Your draft is still open.');
+  if (create) {
+    if (draft.id !== original.id || data.routines.some(r => r.id === draft.id) || data.workouts.some(w => w.id === draft.id))
+      throw new Error('Could not allocate a routine ID. Your draft is still open.');
+    const stamp = new Date().toISOString();
+    const updated = {...data, routines: [...data.routines, {...draft, created_at: stamp, updated_at: stamp}]};
+    if (!valid(updated)) throw new Error('Review the routine fields before saving.');
+    storage.setItem(key, snapshot(updated));
+    return updated;
+  }
   const matches = data.routines.filter(routine => routine.id === original.id);
   if (matches.length !== 1 || snapshot(matches[0]) !== snapshot(original)) {
     throw new Error('This routine changed elsewhere. Close and reopen it before editing again.');
@@ -79,7 +88,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
   const save = dialog.querySelector('[data-paper-save]');
   const cancel = dialog.querySelector('[data-paper-cancel]');
   const status = dialog.querySelector('[role=status]');
-  let original, draft, opener, editing = false, saving = false, closing = false, sourceCard = null, directEdit=false, returnScroll=0;
+  let creating = false, revealOpener = false, original, draft, opener, editing = false, saving = false, closing = false, sourceCard = null, directEdit=false, returnScroll=0;
   const shell=document.getElementById('shell');
   const grid=document.getElementById('routine-grid');
   function fitPaper(){Layout.fitModal(shell,dialog,'paper');}
@@ -171,6 +180,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
       input.dataset.numerals = 'tabular';
     }
     input.required = Boolean(required);
+    if (required) input.placeholder = label;
     input.value = key==='title' ? FormMuscles.cleanTitle(object[key]) : (object[key] ?? '');
     input.addEventListener('input', () => {
       object[key] = input.type === 'number' ? numberValue(input.value) : input.value;
@@ -200,7 +210,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
         if(success){dialog.close();}else status.textContent='Routine management was not completed.';
       },kind==='delete'));
     }
-    description.append(management);
+    if (!creating) description.append(management);
     for (const [exerciseIndex, exercise] of draft.exercises.entries()) {
       const section=element('section');
       section.className='paper-exercise';
@@ -270,7 +280,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     dialog.focus({preventScroll: true});
     
   });
-  bottom.addEventListener('click',()=>{if(!editing||pendingRow)return;FormExercisePicker.open(selection=>{if(!dialog.open||!editing)return;draft.exercises.push({index:draft.exercises.length,...selection,notes:'',sets:[]});render();body.querySelector('.paper-exercise:last-of-type .paper-exercise-bar input')?.focus();});});
+  bottom.addEventListener('click',()=>{if(!editing||pendingRow)return;FormExercisePicker.open(selection=>{if(!dialog.open||!editing)return;draft.exercises.push({index:draft.exercises.length,...selection,notes:'',rest_seconds:90,sets:[{index:0,type:'normal',weight_kg:null,reps:null}]});render();body.querySelector('.paper-exercise:last-of-type .paper-exercise-bar input')?.focus();});});
   cancel.addEventListener('click', discard);
   close.addEventListener('click', collapse);
   titleToggle.addEventListener('click',()=>{if(!editing)collapse();});
@@ -292,6 +302,8 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     editing = false;
     if(directEdit){const scroll=document.getElementById('scroll');if(scroll)scroll.scrollTop=returnScroll;}
     opener?.focus({preventScroll: true});directEdit=false;
+    if (revealOpener) opener?.closest('.routine-card')?.scrollIntoView({block: 'start'});
+    revealOpener = false;
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -315,7 +327,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     status.textContent = '';
     let updated;
     try {
-      const commit = () => saveRoutine({storage, key, fallback, valid, original, draft});
+      const commit = () => saveRoutine({storage, key, fallback, valid, original, draft, create: creating});
       updated = navigator.locks ? await navigator.locks.request(key, commit) : commit();
     } catch (error) {
       status.textContent = error instanceof DOMException || error instanceof SyntaxError
@@ -329,6 +341,8 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
       save.focus();
       return;
     }
+    revealOpener = creating;
+    creating = false;
     const refreshedOpener = onSave(updated, original.id);
     opener = refreshedOpener || opener;
     if(sourceCard?.isConnected){delete sourceCard.dataset.paperExpanded;sourceCard.style.removeProperty('--paper-reserved-height');}
@@ -337,8 +351,10 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     collapse();
   });
 
-  return function open(routine, trigger, initialEditing=false) {
+  return function open(routine, trigger, initialEditing=false, options = {}) {
     if (dialog.open || closing) return;
+    creating = Boolean(options.create);
+    if (creating) initialEditing = true;
     sourceCard=trigger?.closest('.routine-card')||null;
     const from=sourceCard?.getBoundingClientRect(),startFrom=sourceCard?.querySelector('.routine-start')?.getBoundingClientRect();
 
@@ -355,6 +371,7 @@ function connect({storage, key, fallback, valid, onSave, onManage}) {
     dialog.showModal();
     body.scrollTop = 0;
     dialog.focus({preventScroll:true});
+    if (creating) heading.querySelector('input')?.focus({preventScroll: true});
 
     reserve(true);
     shell.dataset.paperOpen='true';

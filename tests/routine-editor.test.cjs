@@ -57,3 +57,16 @@ test('preserves zero and decimal values and repairs indices after a removal', ()
 });
 
 test('routine management duplicates, reorders and deletes only routines, rejects stale state',()=>{const {data,original,key,values,storage}=setup();const manageRoutine=require('../src/routine-editor.js').manageRoutine;const run=(original,action,newId)=>manageRoutine({storage,key,fallback:fresh,valid:d=>Array.isArray(d?.routines),original,action,newId});const duplicate=run(original,'duplicate','unique-copy');assert.equal(duplicate.data.routines[1].id,'unique-copy');assert.deepEqual(duplicate.data.workouts,data.workouts);const copy=duplicate.data.routines[1];const moved=run(copy,'up');assert.equal(moved.data.routines[0].id,'unique-copy');const deleted=run(copy,'delete');assert.deepEqual(deleted.data.routines,data.routines);assert.deepEqual(deleted.data.workouts,data.workouts);assert.throws(()=>run({...original,title:'stale'},'delete'));assert.deepEqual(JSON.parse(values.get(key)),deleted.data);});
+
+test('create appends a new routine once and never overwrites existing identities',()=>{
+ const {saveRoutine}=require('../src/routine-editor.js');
+ const store=new Map([['k',JSON.stringify({routines:[{id:'a',title:'A',exercises:[]}],workouts:[]})]]);
+ const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+ const valid=d=>d&&Array.isArray(d.routines)&&Array.isArray(d.workouts);
+ const draft={id:'n',title:'New',exercises:[]};
+ const out=saveRoutine({storage,key:'k',fallback:()=>null,valid,original:{...draft,title:''},draft,create:true});
+ assert.deepEqual(out.routines.map(r=>r.id),['a','n']);
+ assert.ok(out.routines[1].created_at);
+ assert.throws(()=>saveRoutine({storage,key:'k',fallback:()=>null,valid,original:{id:'a'},draft:{id:'a',title:'X',exercises:[]},create:true}),/allocate/);
+ assert.equal(JSON.parse(store.get('k')).routines.length,2);
+});

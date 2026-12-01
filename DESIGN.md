@@ -512,3 +512,6 @@ Workouts subpage reached from the existing settings-row group; Secondary back bu
 
 ## Build 224 — Active workout completion
 Header: 44 px minimize chevron, Page headline title with tabular elapsed clock, compact primary Finish. Exercise bar adds a destructive trash target. Set column is a 44 px target showing set number or semantic set-type letter. Completed values use the records color. Rest card: Card title countdown in focus blue while resting, −15s/+15s/Skip hidden when idle, Pause/Resume always available. Summary uses the headline modal bounds, Page headline, card metric tiles (Large title values) and a full-width primary Done. Physical acceptance pending.
+
+## Build 225 — Routine creation and picker
+Header + uses the existing compact secondary 44 px target. New routine paper is the existing edit mode. Picker groups rows under Caption section labels (Your exercises, Catalog); footer actions use the compact button size.

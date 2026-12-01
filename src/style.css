@@ -493,3 +493,9 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 .summary-list h3+small,.summary-list small+h3{margin-top:var(--space-related)}
 .summary-list .summary-record{color:var(--analytics-records)}
 #workout-summary>[data-summary-done]{margin-top:auto;flex:none}
+
+/* Build 225 — header action remains interactive above the glass scroll overlay */
+#shell[data-glass-ready=true]>header #routine-add{pointer-events:auto}
+.picker-section{margin:var(--space-content) 0 var(--space-related);padding-inline:var(--space-associated);color:var(--muted);font:var(--type-caption)}
+.picker-section:first-child{margin-top:0}
+#exercise-picker footer{max-height:none;overflow:visible}

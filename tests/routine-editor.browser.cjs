@@ -117,6 +117,52 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
           await page.close();
         }
       });
+
+      await t.test('creates a routine only on save, using your exercises offline', async () => {
+        const page = await browser.newPage({viewport: {width: 382, height: 678}, reducedMotion: 'reduce'});
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        try {
+          await openWorkouts(page, server.origin, 0);
+          const paper = page.locator('#routine-paper');
+          await page.getByRole('button', {name: 'New routine'}).click();
+          await paper.waitFor({state: 'visible'});
+          assert.equal(await paper.getByLabel('Routine name').evaluate(el => el === document.activeElement), true);
+          await page.keyboard.type('Draft only');
+          await paper.getByRole('button', {name: 'Cancel', exact: true}).click();
+          await paper.waitFor({state: 'hidden'});
+          assert.deepEqual(await readData(page), initial);
+
+          await page.getByRole('button', {name: 'New routine'}).click();
+          await paper.getByRole('button', {name: 'Save', exact: true}).click();
+          assert.equal(await paper.isVisible(), true, 'empty name is rejected');
+          await paper.getByLabel('Routine name').fill('Upper A');
+          await paper.getByRole('button', {name: 'Add exercise'}).click();
+          const picker = page.locator('#exercise-picker');
+          await picker.waitFor({state: 'visible'});
+          const own = initial.routines[0].exercises[0].title;
+          await picker.getByRole('searchbox').fill(own.split(' ')[0]);
+          await picker.getByText('Your exercises', {exact: true}).waitFor();
+          await picker.locator('.library-row', {hasText: own}).first().click();
+          await picker.waitFor({state: 'hidden'});
+          await paper.getByLabel('Weight (kg)').first().fill('30');
+          await paper.getByRole('button', {name: 'Save', exact: true}).click();
+          await paper.waitFor({state: 'hidden'});
+          const data = await readData(page);
+          assert.equal(data.routines.length, initial.routines.length + 1);
+          const created = data.routines.at(-1);
+          assert.equal(created.title, 'Upper A');
+          assert.equal(created.exercises[0].title, own);
+          assert.equal(created.exercises[0].exercise_template_id, initial.routines[0].exercises[0].exercise_template_id);
+          assert.equal(created.exercises[0].sets.length, 1);
+          assert.equal(created.exercises[0].sets[0].weight_kg, 30);
+          assert.deepEqual(data.routines.slice(0, -1), initial.routines);
+          await page.getByRole('heading', {name: 'Upper A'}).waitFor();
+          assert.deepEqual(errors, []);
+        } finally {
+          await page.close();
+        }
+      });
     } finally {
       await browser.close();
       await server.close();
