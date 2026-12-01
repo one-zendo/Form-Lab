@@ -499,3 +499,11 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 .picker-section{margin:var(--space-content) 0 var(--space-related);padding-inline:var(--space-associated);color:var(--muted);font:var(--type-caption)}
 .picker-section:first-child{margin-top:0}
 #exercise-picker footer{max-height:none;overflow:visible}
+
+/* Build 226 — Profile data and backup */
+#data-host,.data-card{min-width:0}
+.data-card h2,.data-summary{margin:0}
+.data-card [data-surface=button]{width:100%}
+.data-persistence,.data-status,.data-note{color:var(--muted);overflow-wrap:anywhere}
+.data-status:empty,.data-persistence:empty{display:none}
+.data-note{display:block;padding-inline:var(--space-padding)}

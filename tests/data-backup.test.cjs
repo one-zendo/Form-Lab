@@ -1,0 +1,30 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const B=require('../src/data-backup.js');const {fresh}=require('../src/demo-data.js');
+const valid=d=>!!d&&Array.isArray(d.workouts)&&Array.isArray(d.routines)&&[...d.workouts,...d.routines].every(w=>w&&typeof w.id==='string'&&Array.isArray(w.exercises));
+const mem=init=>{const m=new Map(Object.entries(init));return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),m};};
+test('backup round-trips training data and preferences; active session is never imported',()=>{
+ const data={...fresh(),formSession:{id:'live'}};
+ const text=JSON.stringify(B.build({data,mode:'personal',preferences:{name:'A'},theme:'dark',now:0}));
+ const p=B.parse(text,valid);
+ assert.equal(p.training.workouts.length,data.workouts.length);assert.equal(p.training.formSession,undefined);
+ assert.deepEqual(p.preferences,{name:'A'});assert.equal(p.theme,'dark');
+ assert.deepEqual(B.parse(JSON.stringify(fresh()),valid).training,fresh(),'bare dataset accepted');
+ assert.throws(()=>B.parse('{',valid),/invalid JSON/);assert.throws(()=>B.parse('{"a":1}',valid),/valid FORM/);
+ assert.throws(()=>B.parse(JSON.stringify({format:'form-backup',version:99,training:fresh()}),valid),/newer/);
+ assert.equal(B.filename(new Date(2026,11,1).getTime()),'form-backup-2026-12-01.json');
+ assert.throws(()=>B.build({data:null}),/no training data/);
+});
+test('restore keeps the replaced dataset and revert puts it back exactly',()=>{
+ const before=JSON.stringify({workouts:[],routines:[{id:'r',title:'Old',exercises:[]}]});
+ const s=mem({k:before});const incoming=fresh();
+ B.restore({storage:s,key:'k',valid,incoming});
+ assert.deepEqual(JSON.parse(s.getItem('k')),incoming);
+ assert.equal(JSON.parse(s.getItem(B.PREVIOUS)).raw,before);
+ B.revert({storage:s,key:'k',valid});
+ assert.equal(s.getItem('k'),before);assert.equal(s.getItem(B.PREVIOUS),null);
+ assert.throws(()=>B.revert({storage:s,key:'k',valid}),/no earlier/);
+ const busy=mem({k:JSON.stringify({workouts:[],routines:[],formSession:{id:'x'}})});
+ assert.throws(()=>B.restore({storage:busy,key:'k',valid,incoming}),/in progress/);
+ assert.equal(JSON.parse(busy.getItem('k')).formSession.id,'x');
+ const empty=mem({});B.restore({storage:empty,key:'k',valid,incoming});assert.equal(empty.getItem(B.PREVIOUS),null);
+});

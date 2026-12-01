@@ -515,3 +515,6 @@ Header: 44 px minimize chevron, Page headline title with tabular elapsed clock, 
 
 ## Build 225 — Routine creation and picker
 Header + uses the existing compact secondary 44 px target. New routine paper is the existing edit mode. Picker groups rows under Caption section labels (Your exercises, Catalog); footer actions use the compact button size.
+
+## Build 226 — Data & backup
+Profile gains a separate settings group row. Data page: Secondary back button, one standard card with Card title, Secondary summary, Caption status lines and full-width standard Primary (Export) and Secondary (Restore, Undo) buttons; explanatory Caption note below the card.

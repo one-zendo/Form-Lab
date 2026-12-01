@@ -198,3 +198,6 @@ FormActive (pure) owns all session transitions including removal and rest adjust
 
 ## Build 225 — routine creation
 FormRoutineEditor.open(routine, trigger, editing, {create}) reuses the single editor; saveRoutine owns the create transaction. FormExercisePicker.setLocalSource(fn) receives the user's exercise list from history.js (data owner); the picker never reads storage itself.
+
+## Build 226 — backup
+src/data-backup.js: pure build/parse/restore/revert (Node-tested) and FormBackup.mount for the Profile Data page. history.js passes getData, the active key, validator and lock, and re-renders all consumers after a restore.
