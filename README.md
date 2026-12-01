@@ -1,7 +1,7 @@
 # FORM Lab
 Diagnostic Build 228. [Live site](https://one-zendo.github.io/Form-Lab/). Read DESIGN.md (design authority), AGENTS.md and ARCHITECTURE.md before editing. Physical device acceptance pending.
 
-## What works (Build 227)
+## What works (Build 228)
 - **Progress** — training metrics by week/month/year, consistency, strength (e1RM), muscle distribution, records and training time, all computed from recorded workouts.
 - **Workouts** — routine cards with performance charts; **+** creates a routine (saved only on Save); pencil edits in Digital Paper; Start/Resume a routine or an empty workout.
 - **Active workout** — previous-performance and planned-range placeholders, set types, add/remove sets and exercises, rest timer with ±15 s/Skip and an end chime, pause, minimize/resume, reload recovery, finish confirmation and a Workout complete summary.
