@@ -192,3 +192,6 @@ The FORM layout baseline workflow now runs on source and index changes; download
 
 ## Build 223 — workout history
 src/workout-history.js: pure summarize/groupByMonth/deleteWorkout/saveAsRoutine (Node-tested) and FormWorkoutHistory.mount UI. history.js remains the single data owner: it supplies getData and a locked transact(op) that reads, validates and writes the active dataset key, then re-renders routines, Progress and History. app.js maps the History page to the Workouts navigation destination.
+
+## Build 224 — active workout completion
+FormActive (pure) owns all session transitions including removal and rest adjustment; FormActiveUI owns rendering, focus restoration, minimize state (transient UI only, session persisted in the dataset), rest chime and the summary dialog, which reuses FormWorkoutHistory.summarize. update.js also defers reloads while #workout-summary is open.

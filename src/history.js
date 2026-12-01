@@ -103,7 +103,7 @@ function renderRoutines(focusId){
     start.className='routine-start';start.dataset.surface='button';
     start.dataset.variant='primary';
     start.addEventListener('click',()=>activeUI.start(routine));
-    start.append(icon('play'),document.createTextNode('Start'));
+    const resuming=data.formSession?.routine_id===routine.id;start.append(icon('play'),document.createTextNode(resuming?'Resume':'Start'));if(resuming)start.setAttribute('aria-label','Resume workout: '+info.title);
     actions.append(counts);
     const preview=node('div');preview.className='routine-preview';preview.hidden=true;
     const previewId='routine-preview-'+data.routines.indexOf(routine);preview.id=previewId;
