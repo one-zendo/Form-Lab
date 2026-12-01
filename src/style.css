@@ -507,3 +507,4 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 .data-persistence,.data-status,.data-note{color:var(--muted);overflow-wrap:anywhere}
 .data-status:empty,.data-persistence:empty{display:none}
 .data-note{display:block;padding-inline:var(--space-padding)}
+#exercise-library-list:empty{display:none}

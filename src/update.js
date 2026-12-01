@@ -20,5 +20,5 @@ async function check(){
 }
 const input=document.getElementById('display-name');
 if(input){input.defaultValue=input.value;document.getElementById('name-form')?.addEventListener('submit',()=>{if(document.getElementById('name-status')?.textContent==='Name saved on this device')input.defaultValue=input.value;});}
-setInterval(check,interval);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});check();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));setInterval(check,interval);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});check();
 })(globalThis);

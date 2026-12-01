@@ -201,3 +201,6 @@ FormRoutineEditor.open(routine, trigger, editing, {create}) reuses the single ed
 
 ## Build 226 — backup
 src/data-backup.js: pure build/parse/restore/revert (Node-tested) and FormBackup.mount for the Profile Data page. history.js passes getData, the active key, validator and lock, and re-renders all consumers after a restore.
+
+## Build 227 — offline
+sw.js is the only network cache owner; the update lifecycle (update.js) registers it and keeps polling version.json directly. Training data stays in localStorage; the worker caches only static application files.
