@@ -221,3 +221,6 @@ src/data-backup.js: pure build/parse/restore/revert (Node-tested) and FormBackup
 
 ## Build 227 — offline
 sw.js is the only network cache owner; the update lifecycle (update.js) registers it and keeps polling version.json directly. Training data stays in localStorage; the worker caches only static application files.
+
+## Build 229 — preferences
+FormPrefs (src/preferences.js) is the only reader/writer of preferences apart from app.js username save (which spreads the existing object). Consumers call FormPrefs.unitFor(exercise)/toUnit/fromUnit/w/vol; history.js re-renders on formprefs. src/settings.js renders the Units, Rest timer and About pages via window.formGo.

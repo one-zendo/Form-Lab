@@ -114,7 +114,7 @@
           index: s.exercises.length,
           title: a.title.trim().slice(0, 120),
           ...(a.exercise_template_id ? {exercise_template_id: a.exercise_template_id} : {}),
-          rest_seconds: 90,
+          rest_seconds: Number.isSafeInteger(a.rest_seconds) && a.rest_seconds >= 0 && a.rest_seconds <= 600 ? a.rest_seconds : 90,
           sets: [{index: 0, type: 'normal', weight_kg: null, reps: null, completed: false}]
         });
         break;

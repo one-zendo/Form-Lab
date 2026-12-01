@@ -518,3 +518,6 @@ Header + uses the existing compact secondary 44 px target. New routine paper is 
 
 ## Build 226 — Data & backup
 Profile gains a separate settings group row. Data page: Secondary back button, one standard card with Card title, Secondary summary, Caption status lines and full-width standard Primary (Export) and Secondary (Restore, Undo) buttons; explanatory Caption note below the card.
+
+## Build 229 — Settings
+Profile groups: Username; Training (Units, Rest timer with trailing values); Data & backup; Theme, Diagnostics, About. Choice pages reuse the Theme row-and-checkmark pattern. Toggle rows use the new shared switch (51×31 CSS px track inside the 56 px settings row, records green when on, white 27 px knob, Standard motion; focus ring uses shared focus tokens) — provisional pending approval. About uses label/value settings rows and a Privacy card.

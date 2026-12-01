@@ -143,13 +143,13 @@
           if (typeLabel[s.type]) label.dataset.setType = s.type === 'drop' ? 'dropset' : s.type;
           label.setAttribute('aria-label', 'Set ' + (i + 1) + (typeLabel[s.type] ? ', ' + s.type : ''));
           const value = num(s.weight_kg) || num(s.reps)
-            ? (num(s.weight_kg) ? s.weight_kg + ' kg × ' : '') + (num(s.reps) ? s.reps + ' reps' : '—')
+            ? (num(s.weight_kg) ? FormPrefs.toUnit(s.weight_kg, FormPrefs.unitFor(e)) + ' ' + FormPrefs.unitFor(e) + ' × ' : '') + (num(s.reps) ? s.reps + ' reps' : '—')
             : num(s.duration_seconds) ? Math.round(s.duration_seconds) + ' s'
             : num(s.distance_meters) ? s.distance_meters + ' m' : '—';
           const v = node('span', value);
           v.dataset.numerals = 'tabular';
           const e1 = estimate(s);
-          row.append(label, v, node('small', e1 ? 'e1RM ' + e1.toFixed(1) : ''));
+          row.append(label, v, node('small', e1 ? 'e1RM ' + FormPrefs.w(e1) : ''));
           row.dataset.type = 'caption';
           section.append(row);
         });
@@ -215,7 +215,7 @@
       toggle.setAttribute('aria-label', (open.has(w.id) ? 'Collapse ' : 'Expand ') + (FormMuscles.cleanTitle(w.title) || 'workout') + ', ' + when.textContent);
       toggle.onclick = () => { open.has(w.id) ? open.delete(w.id) : open.add(w.id); render(w.id); };
       const stats = node('div', undefined, 'history-stats');
-      for (const [label, value] of [['Duration', duration(s.duration)], ['Volume', kg(s.volume)], ['Sets', String(s.sets)]]) {
+      for (const [label, value] of [['Duration', duration(s.duration)], ['Volume', FormPrefs.vol(s.volume)], ['Sets', String(s.sets)]]) {
         const cell = node('div');
         const v = node('strong', value);
         v.dataset.numerals = 'tabular';

@@ -4,7 +4,7 @@ function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.clas
 function button(label,action,icon){const e=element('button','');e.type='button';e.setAttribute('aria-label',label);if(icon)e.append(FormIcons.create(icon));else e.textContent=label;e.addEventListener('click',action);return e;}
 function role(e,type){e.dataset.type=type;return e;}
 function mount({host,metricNames,fmt,stats,getState,onMetric,onPeriod,onOffset,onRender}){
- const display=(v,m)=>m==='Time'?Math.floor(Math.round(v*60)/60)+'h '+Math.round(v*60)%60+'m':m==='Volume'&&v>=1000?(v/1000).toFixed(1)+' t':fmt(v,m)+(m==='Volume'?' kg':'');
+ const display=(v,m)=>m==='Time'?Math.floor(Math.round(v*60)/60)+'h '+Math.round(v*60)%60+'m':m==='Volume'&&v>=1000?(FormPrefs.unit()==='lb'?(v/1000).toFixed(1)+'k lb':(v/1000).toFixed(1)+' t'):fmt(v,m)+(m==='Volume'?' '+FormPrefs.unit():'');
  const color=m=>'var(--analytics-'+meta[m][2]+')';
  const periods=element('div','training-periods');periods.setAttribute('role','group');periods.setAttribute('aria-label','Training period');
  const highlight=element('span','training-period-highlight');highlight.dataset.surface='button';highlight.dataset.size='compact';highlight.dataset.motionHighlight='';highlight.setAttribute('aria-hidden','true');periods.append(highlight);

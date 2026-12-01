@@ -2,7 +2,7 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');
 test('pages, destinations and subpage ownership',()=>{
- assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Progress','Workouts','Exercises','History','Profile','Data','Theme','Username','Diagnostics']);
+ assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Progress','Workouts','Exercises','History','Profile','Data','Units','Rest timer','About','Theme','Username','Diagnostics']);
  const nav=[...html.matchAll(/<button data-nav="([^"]+)"[^>]*aria-label="([^"]+)"/g)].map(m=>[m[1],m[2]]);
  assert.deepEqual(nav,[['Progress','Progress'],['Workouts','Workouts'],['Profile','Profile']]);
  assert.equal((html.match(/class="nav-label" aria-hidden="true"/g)||[]).length,3);

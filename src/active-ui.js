@@ -99,6 +99,19 @@
       return act({type: 'start', routineId: routine?.id ?? null, id: crypto.randomUUID()});
     }
 
+    // Keep the display on during a workout where the Screen Wake Lock API exists (Safari 16.4+).
+    let wake = null;
+    async function holdScreen(on) {
+      try {
+        if (on && FormPrefs.get().keepAwake && !document.hidden && !wake && navigator.wakeLock) {
+          wake = await navigator.wakeLock.request('screen');
+          wake.addEventListener('release', () => { wake = null; });
+        } else if (!on && wake) { await wake.release(); wake = null; }
+      } catch { wake = null; }
+    }
+    dialog.addEventListener('close', () => holdScreen(false));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && dialog.open) holdScreen(true); });
+
     function minimize() {
       minimized = true;
       if (dialog.open) dialog.close();
@@ -117,6 +130,7 @@
 
     // Short two-tone chime via Web Audio when rest ends; vibration where supported. No assets or services.
     function chime() {
+      if (!FormPrefs.get().restAlert) return;
       try {
         navigator.vibrate?.([200, 100, 200]);
         if (!audio) return;
@@ -231,7 +245,8 @@
         }
         if (!collapsed.has(i)) {
           const table = node('div', undefined, 'active-table');
-          for (const x of ['Set', 'Previous', 'kg', 'Reps', '']) table.append(node('small', x));
+          const unit = FormPrefs.unitFor(e), show = kg => FormPrefs.toUnit(kg, unit);
+          for (const x of ['Set', 'Previous', unit, 'Reps', '']) table.append(node('small', x));
           const previous = previousFor(data.workouts, e);
           for (const [j, t] of e.sets.entries()) {
             const prev = previous?.sets[j];
@@ -244,10 +259,10 @@
             setButton.disabled = paused;
             setButton.dataset.activeFocus = i + '-' + j + '-set';
             setButton.setAttribute('aria-label', 'Set ' + (j + 1) + (typeLabel[t.type] ? ', ' + t.type : '') + '. Remove set');
-            table.append(setButton, node('small', prev ? (prev.weight_kg ?? '—') + ' × ' + (prev.reps ?? '—') : '—'));
+            table.append(setButton, node('small', prev ? (num(prev.weight_kg) ? show(prev.weight_kg) : '—') + ' × ' + (prev.reps ?? '—') : '—'));
             const fields = [];
             for (const [label, val, place] of [
-              ['Weight', t.weight_kg, num(prev?.weight_kg) ? String(prev.weight_kg) : ''],
+              ['Weight', num(t.weight_kg) ? show(t.weight_kg) : null, num(prev?.weight_kg) ? String(show(prev.weight_kg)) : ''],
               ['Reps', t.reps, num(prev?.reps) ? String(prev.reps) :
                 t.rep_range && num(t.rep_range.start) ? t.rep_range.start + (num(t.rep_range.end) && t.rep_range.end !== t.rep_range.start ? '–' + t.rep_range.end : '') : '']
             ]) {
@@ -274,7 +289,8 @@
               return integer ? (Number.isSafeInteger(n) ? n : NaN) : n;
             };
             const values = fill => {
-              const weight = parse(fields[0]), reps = parse(fields[1], true);
+              const entered = parse(fields[0]), reps = parse(fields[1], true);
+              const weight = entered === null || Number.isNaN(entered) ? entered : FormPrefs.fromUnit(entered, unit);
               return {exercise: i, set: j, weight: weight === null && fill ? hint.weight : weight, reps: reps === null && fill ? hint.reps : reps};
             };
             for (const input of fields) input.addEventListener('change', () => act({type: 'edit', id: s.id, ...values(false)}, false));
@@ -304,7 +320,7 @@
         body.append(empty);
       }
       const add = button('Add exercise', () => FormExercisePicker.open(selection => {
-        if (dialog.open && getData()?.formSession?.id === s.id) send('addExercise', selection);
+        if (dialog.open && getData()?.formSession?.id === s.id) send('addExercise', {...selection, rest_seconds: FormPrefs.get().restSeconds});
       }), 'secondary');
       add.disabled = paused;
       add.dataset.activeFocus = 'add-exercise';
@@ -336,6 +352,7 @@
       fit();
       shell.dataset.activeWorkout = 'true';
       if (!dialog.open) dialog.showModal();
+      holdScreen(true);
       body.scrollTop = scroll;
       if (focus) [...dialog.querySelectorAll('[data-active-focus]')].find(n => n.dataset.activeFocus === focus)?.focus({preventScroll: true});
       tick();
@@ -354,7 +371,7 @@
       sub.dataset.type = 'caption';
       head.append(t, sub);
       const stats = node('div', undefined, 'summary-stats');
-      for (const [label, value] of [['Duration', FormWorkoutHistory.duration(s.duration)], ['Volume', FormWorkoutHistory.kg(s.volume)],
+      for (const [label, value] of [['Duration', FormWorkoutHistory.duration(s.duration)], ['Volume', FormPrefs.vol(s.volume)],
         ['Sets', String(s.sets)], ['Reps', String(s.reps)]]) {
         const cell = node('div');
         cell.dataset.surface = 'card';
@@ -371,7 +388,7 @@
         h3.dataset.type = 'card-title';
         list.append(h3);
         for (const r of s.records) {
-          const row = node('small', FormMuscles.cleanTitle(r.name) + ' · ' + r.value.toFixed(1) + ' kg e1RM (+' + (r.value - r.previous).toFixed(1) + ')', 'summary-record');
+          const row = node('small', FormMuscles.cleanTitle(r.name) + ' · ' + FormPrefs.w(r.value) + ' e1RM (+' + FormPrefs.w(r.value - r.previous) + ')', 'summary-record');
           list.append(row);
         }
       }
@@ -381,7 +398,7 @@
       for (const e of w.exercises) {
         const best = e.sets.reduce((a, x) => (num(x.weight_kg) && num(x.reps) && x.weight_kg * x.reps > (a ? a.weight_kg * a.reps : -1)) ? x : a, null);
         list.append(node('small', FormMuscles.cleanTitle(e.title) + ' · ' + e.sets.length + (e.sets.length === 1 ? ' set' : ' sets') +
-          (best ? ' · best ' + best.weight_kg + ' kg × ' + best.reps : '')));
+          (best ? ' · best ' + FormPrefs.w(best.weight_kg) + ' × ' + best.reps : '')));
       }
       const done = button('Done', () => summary.close(), 'primary');
       done.dataset.summaryDone = '';

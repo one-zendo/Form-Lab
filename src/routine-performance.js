@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const ns='http://www.w3.org/2000/svg',meta={Volume:['Volume','kg','strength'],Reps:['Reps','reps','muscles'],Time:['Duration','min','time']};
+const ns='http://www.w3.org/2000/svg',meta={Volume:Object.defineProperty(['Volume','kg','strength'],1,{get(){return globalThis.FormPrefs?.unit()||'kg';},enumerable:true}),Reps:['Reps','reps','muscles'],Time:['Duration','min','time']};
 let sequence=0;
 function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function svg(tag,attrs,text){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;}
