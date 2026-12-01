@@ -505,3 +505,7 @@ Preserve the existing safe-area-only Routine Paper policy and headline-reserved 
 
 ## Build 221 — measurement verification and refresh protection
 Retain Build 220 layout and measurements. Compare captured rectangles against the protected Build 219 artifact with a 1 CSS px provisional test tolerance, not a change to design tokens. Preserve the two-second update interval; defer reload while the exercise picker is open, in addition to routine and active workout dialogs and unsaved name editing. Browser comparison and physical acceptance pending.
+
+
+## Build 223 — Workout history
+Workouts subpage reached from the existing settings-row group; Secondary back button, month labels in Secondary/muted, compact cards (13 px inset) with 44 px expand target, three-column Caption/Secondary metric row, records in the records analytics color, expanded set rows using existing set-type colors and tabular numerals. Actions use shared compact Secondary (Save as routine) and Destructive (Delete, confirmed) buttons. Physical acceptance pending.

@@ -15,4 +15,4 @@ jobs:
       - if: ${{ !cancelled() }}
         run: npx playwright install --with-deps chromium webkit
       - if: ${{ !cancelled() }}
-        run: node --test tests/routine-editor.browser.cjs tests/progress.browser.cjs tests/exercise-library.browser.cjs
+        run: node --test tests/routine-editor.browser.cjs tests/progress.browser.cjs tests/exercise-library.browser.cjs tests/history.browser.cjs

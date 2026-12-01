@@ -436,3 +436,28 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 
 /* Build 219 — compact picker containment */
 #exercise-picker{min-width:0}#exercise-picker .picker-list{overscroll-behavior:contain;min-width:0}#exercise-picker footer{min-width:0;max-height:35%;overflow:auto}#exercise-picker footer button{min-width:0;max-width:100%;white-space:normal}#exercise-picker header h2{min-width:0;overflow-wrap:anywhere}#exercise-picker .library-row>span:not(.exercise-media){flex:1;min-width:0}
+
+/* Build 223 — workout history (shared card surfaces, typography roles and spacing tokens) */
+#history-page,#history-host{min-width:0}
+.history-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-associated)}
+.history-month{margin:var(--space-content) 0 var(--space-related);font:var(--type-secondary);color:var(--muted)}
+.history-month:first-child{margin-top:0}
+.history-card{display:grid;gap:var(--space-associated);min-width:0}
+.history-toggle{display:flex;align-items:center;justify-content:space-between;gap:var(--space-content);width:100%;min-height:var(--target);padding:0;text-align:left;background:none;border:0;color:inherit}
+.history-toggle>svg{width:var(--icon-card);height:var(--icon-card);flex:none;color:var(--muted)}
+.history-heading{display:grid;gap:var(--space-related);min-width:0;overflow-wrap:anywhere}
+.history-heading h3{margin:0}
+.history-heading small,.history-stats small,.history-set small,.history-status,.history-empty small{color:var(--muted)}
+.history-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-associated)}
+.history-stats>div{display:grid;gap:var(--space-related);min-width:0}
+.history-stats small{font:var(--type-caption)}
+.history-stats strong{font:var(--type-secondary);font-weight:600;overflow-wrap:anywhere}
+.history-records{color:var(--analytics-records)}
+.history-detail{display:flex;flex-direction:column;gap:var(--space-content);padding-top:var(--space-associated);border-top:var(--outline-width) solid var(--line)}
+.history-exercise{display:grid;gap:var(--space-related);min-width:0}
+.history-exercise-name{display:flex;align-items:center;gap:var(--space-associated);margin:0;font-weight:500;overflow-wrap:anywhere}
+.history-exercise-name .exercise-media{width:32px;height:32px;flex:0 0 32px}
+.history-set{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:var(--space-associated);min-height:24px}
+.history-set-label{text-align:center;font-weight:600}
+.history-actions{display:flex;flex-wrap:wrap;gap:var(--space-associated);justify-content:flex-end}
+.history-empty{grid-column:1/-1}

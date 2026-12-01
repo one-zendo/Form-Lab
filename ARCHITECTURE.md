@@ -188,3 +188,7 @@ Layout.modalBounds owns pure geometry; Layout.fitModal reads shell tokens and ap
 
 ## Build 221 — measurement regression gate
 The FORM layout baseline workflow now runs on source and index changes; downloads the pinned Build 219 baseline and compares each captured rectangle within 1 CSS px. Update lifecycle uses a shared modal selector including the exercise picker. Storage and geometry remain unchanged.
+
+
+## Build 223 — workout history
+src/workout-history.js: pure summarize/groupByMonth/deleteWorkout/saveAsRoutine (Node-tested) and FormWorkoutHistory.mount UI. history.js remains the single data owner: it supplies getData and a locked transact(op) that reads, validates and writes the active dataset key, then re-renders routines, Progress and History. app.js maps the History page to the Workouts navigation destination.
