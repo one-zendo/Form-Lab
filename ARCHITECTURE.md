@@ -11,6 +11,23 @@ Reconstruct only where simplification is beneficial. Retain proven modules and p
 
 Use measured baseline comparisons and behavior tests across all ten configurations in both browser engines. Keep historical build notes until their still-active requirements have been reconciled into a current specification; do not delete them merely to shorten documentation. No performance improvement, absence of conflicts or test success is claimed until measured. This documentation pass does not change the runtime build number.
 
+## Current module ownership (Build 227) — start here
+| Responsibility | Owner |
+| --- | --- |
+| Hardware detection, layout profiles, modal bounds | src/hardware.js, src/layout.js |
+| Shell navigation, page/headline, theme, username | src/app.js, src/navigation.js, src/glass.js |
+| Surfaces, icons, interaction, motion | src/corners.js, src/icons.js, src/interactions.js, src/motion.js |
+| Active dataset (single owner of `data`, storage key, validator, lock, re-rendering) | src/history.js |
+| Routine edit/create/manage transactions + Digital Paper | src/routine-editor.js |
+| Session transitions (pure) / active workout UI + summary | src/active-engine.js / src/active-ui.js |
+| Workout summaries, history page, delete/save-as-routine | src/workout-history.js |
+| Backup/restore/undo + Profile Data page | src/data-backup.js |
+| Progress analytics (pure) / Training card / routine chart | src/progress.js / src/training-card.js / src/routine-performance.js |
+| Exercise catalog mappings, library, picker | src/exercise-catalog.js, src/exercise-library.js, src/exercise-picker.js |
+| Release polling + service worker registration / offline cache | src/update.js / sw.js |
+
+Every storage write is a validated read–modify–write transaction on the active key, serialized with the Web Locks API where available. Pure modules export through `module.exports` for Node tests; browser suites cover all ten configurations.
+
 Build 156 uses the retained strict detector and viewport scale convention. Shared SVG surface renderer and CSS tokens; hardware detection retained, layout profiles retained, Home read-only metrics, Profile username and diagnostics. Workouts includes the saved-routine editor. Username and routine saves are explicit local writes. Physical acceptance remains pending.
 Approved geometry and size tokens are owned by :root in src/style.css. The SVG renderer consumes the CSS curve multiplier and ratio explicitly; its pure curve helper has no independent design defaults. Card content inset is derived in CSS and applied by one shared selector. Local screen layout remains independent; component spacing and typography are globally tokenized. 
 
