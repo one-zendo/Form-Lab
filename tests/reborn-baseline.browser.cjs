@@ -32,7 +32,7 @@ for(const [engineName,engine] of Object.entries({chromium,webkit}))test(engineNa
  await page.addInitScript(({key,fixture,angle})=>{Object.defineProperty(screen,'orientation',{value:Object.assign(new EventTarget(),{angle}),configurable:true});localStorage.setItem('form.training.mode.v1','personal');localStorage.setItem(key,JSON.stringify(fixture));},{key,fixture,angle:id==='FL1'?90:id==='FL2'?270:0});
  await page.goto('http://127.0.0.1:'+server.address().port);
  assert.equal(await page.locator('#shell').getAttribute('data-profile'),id);assert.equal(await page.locator('#shell').getAttribute('data-env'),env);
- await capture(page,stem+'-progress',['#shell','#shell>header','#headline','#scroll','#shell>nav','#performance-card','#streak-card']);
+ await capture(page,stem+'-progress',['#shell','#shell>header','#headline','#scroll','#shell>nav','#today-card','#progress-strength','#progress-calendar']);
  await page.locator('nav [data-nav=Workouts]').click();
  await capture(page,stem+'-workouts',['#shell>header','#scroll','#shell>nav','#routine-grid','.routine-start']);
  await page.getByRole('button',{name:/^Open routine:/}).first().click();

@@ -1,8 +1,8 @@
 # FORM Lab
-Diagnostic Build 235. [Live site](https://one-zendo.github.io/Form-Lab/). Read DESIGN.md (design authority), AGENTS.md and ARCHITECTURE.md (module ownership map at the top) before editing. Physical device acceptance pending.
+Diagnostic Build 236. [Live site](https://one-zendo.github.io/Form-Lab/). Read DESIGN.md (design authority), AGENTS.md and ARCHITECTURE.md (module ownership map at the top) before editing. Physical device acceptance pending.
 
 ## What works
-- **Progress (home)** — Today card (resume, routine scheduled today by weekday name or least recently done, last workout, first-use state); Training metrics by week/month/year; consistency; strength (e1RM); muscle distribution; records; training time. All from recorded workouts.
+- **Progress (home)** — Today card (resume, routine scheduled today by weekday name or least recently done, last workout, first-use state); rolling Last 7 days (workouts, volume, sets, time vs the 7 days before); strength movers (e1RM, 6 weeks); consistency calendar; 28-day training split. All from recorded workouts.
 - **Workouts** — routine cards with performance charts; create (+), edit, duplicate, reorder, archive/restore, delete; exercise reorder/replace, rest, notes, set types, rep ranges, per-exercise units in Digital Paper.
 - **Active workout** — start a routine, an empty workout or Repeat a past one; previous-performance and target placeholders; weight/reps, timed (seconds) and distance sets; set types; add/remove/reorder/replace exercises and sets; rest timer (±15 s, skip, end alert); pause; minimize/resume; reload recovery; screen wake lock; finish confirmation and summary.
 - **Exercise library and picker** — your own exercises first (offline), ExerciseDB catalog search/filters/details/media online, custom exercises.

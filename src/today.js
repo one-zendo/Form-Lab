@@ -55,6 +55,59 @@
       return b;
     };
 
+    // Rolling seven days (Build 236): count, day strip and volume/sets/time against the seven days before.
+    function week(data, now) {
+      const r = FormProgress.rolling(data.workouts || [], now);
+      const short = d => d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+      const section = node('section', undefined, 'today-week');
+      section.setAttribute('aria-label', 'Last 7 days');
+      const head = node('div', undefined, 'today-week-head');
+      const h = node('h3', 'Last 7 days');
+      h.dataset.type = 'card-title';
+      const range = node('small', short(r.days[0].date) + ' – ' + short(r.days[6].date));
+      range.dataset.type = 'caption';
+      head.append(h, range);
+      const count = node('p', undefined, 'today-week-count');
+      const n = node('strong', String(r.current.count));
+      n.dataset.type = 'display-metric';
+      n.dataset.numerals = 'tabular';
+      const unit = node('span', r.current.count === 1 ? 'workout' : 'workouts');
+      unit.dataset.type = 'secondary';
+      const before = node('small', r.prior.count + ' the 7 days before');
+      before.dataset.type = 'caption';
+      count.append(n, unit, before);
+      const strip = node('ol', undefined, 'today-week-days');
+      strip.setAttribute('aria-label', 'Training days');
+      for (const d of r.days) {
+        const li = node('li', undefined, 'today-week-day' + (d.trained ? ' trained' : '') + (d.today ? ' today' : ''));
+        const label = d.today ? 'Today' : d.date.toLocaleDateString('en-US', {weekday: 'short'});
+        li.setAttribute('aria-label', d.date.toLocaleDateString('en-US', {weekday: 'long', month: 'short', day: 'numeric'}) + (d.trained ? ', trained' : ', no training'));
+        const mark = node('span', undefined, 'today-week-mark');
+        mark.setAttribute('aria-hidden', 'true');
+        const text = node('span', label);
+        text.setAttribute('aria-hidden', 'true');
+        li.append(mark, text);
+        strip.append(li);
+      }
+      const time = m => FormWorkoutHistory.duration(m * 60000);
+      const tiles = node('div', undefined, 'today-week-tiles');
+      for (const [name, value, prior] of [
+        ['Volume', FormPrefs.vol(r.current.volume), FormPrefs.vol(r.prior.volume)],
+        ['Sets', String(r.current.sets), String(r.prior.sets)],
+        ['Time', time(r.current.minutes), time(r.prior.minutes)]
+      ]) {
+        const tile = node('div', undefined, 'today-week-tile');
+        const a = node('span', name); a.dataset.type = 'caption';
+        const b = node('strong', value); b.dataset.type = 'card-title'; b.dataset.numerals = 'tabular';
+        const c = node('small', prior + ' before'); c.dataset.type = 'micro'; c.dataset.numerals = 'tabular';
+        tile.append(a, b, c);
+        tile.setAttribute('aria-label', name + ' ' + value + ', ' + prior + ' the 7 days before');
+        tiles.append(tile);
+      }
+      section.append(head, count, strip, tiles);
+      return section;
+    }
+
     function render() {
       const data = getData(), now = new Date();
       const label = node('h2', undefined, 'progress-card-label');
@@ -92,6 +145,7 @@
           parts.push(title, meta, button('Create a routine', onCreate, 'primary', 'plus'));
         }
       }
+      if (data) parts.push(week(data, now));
       const last = latest(data);
       if (last) {
         const summary = FormWorkoutHistory.summarize(last, data.workouts);
