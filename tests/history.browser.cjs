@@ -43,7 +43,7 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
             await first.locator(':scope > .form-surface > path[d]').waitFor({state: 'attached'});
             await page.locator('#history-back').click();
             assert.equal(await page.locator('#headline').textContent(), 'Workouts');
-            assert.equal(await page.locator('#history-count').textContent(), '4');
+            assert.equal(await page.locator('#history-count').textContent(), '4 workouts');
             assert.deepEqual(await readData(page), initial);
             assert.deepEqual(errors, []);
           } finally {
@@ -115,7 +115,7 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
           assert.equal(await page.locator('.history-card').count(), 3);
           await page.reload();
           await page.locator('nav').getByRole('button', {name: 'Workouts', exact: true}).click();
-          assert.equal(await page.locator('#history-count').textContent(), '3');
+          assert.equal(await page.locator('#history-count').textContent(), '3 workouts');
           assert.equal(await page.locator('.routine-card').count(), initial.routines.length + 1);
           assert.deepEqual(errors, []);
         } finally {

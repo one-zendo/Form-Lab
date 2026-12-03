@@ -65,7 +65,7 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
           await page.getByText('Backup restored: 2 workouts').waitFor();
           assert.deepEqual(await readData(page), smaller);
           await page.locator('nav').getByRole('button', {name: 'Workouts', exact: true}).click();
-          assert.equal(await page.locator('#history-count').textContent(), '2');
+          assert.equal(await page.locator('#history-count').textContent(), '2 workouts');
           await page.locator('nav').getByRole('button', {name: 'Profile', exact: true}).click();
           await page.locator('#data-open').click();
 

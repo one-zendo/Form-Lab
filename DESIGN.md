@@ -546,3 +546,11 @@ Supersedes the Build 181–190 Progress card set, the Build 107 training/consist
 - Training split: working sets by muscle group over 28 days; 16 px segmented bar (top four groups in volume, consistency, strength, muscles colors, remainder "Other" muted) and a two-column Caption legend with tabular counts.
 - Layout: single column by default; when the Progress page is at least 600 CSS px wide (FL1/FL2/UL) "today strength" / "calendar split". Obsidian renders trained marks in ink.
 - Volume and sets follow the existing workout summary definition (all recorded sets); estimates use the existing e1RM formula. No fabricated data, no storage change.
+
+## Build 237 — Workouts, History and Profile polish (owner-approved)
+From the approved canvas mockups, adapted where expansion requires each item to stay its own card.
+- Workouts: routine cards keep header, muscles and preview expansion; the counts row adds "Last done {Mon D}" and ends with a 48 px circular Start (primary for the Today-suggested routine, secondary otherwise; Resume stays a labelled primary button). A Micro semibold "Today" tag follows the suggested routine's title. Exercise library and Workout history become two card tiles (Card title + Caption; history shows "n workouts"); Start empty workout is a full-width standard Secondary button.
+- History: three summary tiles (Workouts, Since, Last 28 days; Large title values); Monday-first week groups ("This week", "Last week", "Nov 16 – 22") with workout count and total time in Caption; each workout card shows title with the date trailing and one Caption line "duration · volume · sets · n records".
+- Profile: header card (56 px avatar with initial or person glyph, name or "Add your name", Caption "n workouts since {date}") opening Username; captioned groups Training (Units, Rest timer), App (Data & backup, Theme, Diagnostics), Info (About with trailing build); Caption storage note.
+- Back actions on subpages are plain leading links in focus blue (Secondary 500), not full-width capsules.
+- New text-safe success token --success-ink (#248a3d light, #30d158 dark, ink in Obsidian) for completed set values and checks, workout summary records, History records and Progress gains; records green (#34c759) remains for fills only.

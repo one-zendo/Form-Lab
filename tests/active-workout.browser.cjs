@@ -70,7 +70,7 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
             assert.equal(saved.exercises.length, 1);
             assert.equal(saved.exercises[0].sets.length, 1);
             assert.deepEqual(data.routines, initial.routines);
-            assert.equal(await page.locator('#history-count').textContent(), String(initial.workouts.length + 1));
+            assert.equal(await page.locator('#history-count').textContent(), (initial.workouts.length + 1) + ' workouts');
             assert.deepEqual(errors, []);
           } finally {
             await page.close();

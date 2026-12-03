@@ -116,7 +116,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 
 #routine-add{grid-column:3;grid-row:1;align-self:start;margin-top:calc(var(--headline-axis) - var(--target)/2);padding-inline:0;width:var(--target)}#routine-add[hidden]{display:none}
 
-#workout-empty{display:flex;align-items:center;justify-content:center;gap:var(--space-associated);align-self:center;color:var(--focus-color);padding:0 var(--space-padding)}#workout-empty svg{width:var(--icon-card);height:var(--icon-card);flex:none}
+#workout-empty{display:flex;align-items:center;justify-content:center;gap:var(--space-associated);width:100%;color:var(--focus-color);padding:0 var(--space-padding)}#workout-empty svg:not(.form-surface){width:var(--icon-card);height:var(--icon-card);flex:none}
 
 
 /* Build 167 — Routine overview and Digital Paper. */
@@ -317,7 +317,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .routine-header-controls{flex:none;display:flex;align-items:center}.routine-open{flex:1}
 
 /* Build 198: active workout paper, shared surfaces and safe-area layout. */
-#active-paper{position:fixed;margin:0;border:0;max-width:none;max-height:none;min-width:0;min-height:0;background:var(--canvas);color:var(--ink);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:var(--space-associated);padding:var(--space-associated)}#active-paper:not([open]){display:none}#active-paper::backdrop{background:color-mix(in srgb,var(--canvas) 80%,transparent)}#shell[data-active-workout]>:is(header,nav,#scroll){visibility:hidden}.active-header,.active-exercise-bar,.active-timer,.active-add{display:flex;align-items:center;gap:var(--space-associated);min-width:0}.active-header>div,.active-exercise-bar h3,.active-timer>div,.active-add>input{flex:1;min-width:0}.active-header h2,.active-exercise-bar h3{margin:0;overflow-wrap:anywhere}.active-header output,.active-timer output{font-variant-numeric:tabular-nums}.active-header small,.active-body small,.active-timer small{font:var(--type-caption);color:var(--muted)}.active-body{min-height:0;overflow:auto;scrollbar-width:none}.active-table{display:grid;grid-template-columns:var(--target) minmax(40px,1fr) minmax(44px,1fr) minmax(44px,1fr) var(--target);gap:var(--space-related);align-items:center;text-align:center}.active-field{min-height:var(--target);min-width:0;display:grid;place-items:center}.active-field input{width:100%;min-width:0;text-align:center;border:0;background:transparent;font:var(--type-secondary);padding:0}.active-check{width:var(--target);height:var(--target);min-height:var(--target);display:grid;place-items:center}.active-check svg:not(.form-surface),.active-exercise-bar svg:not(.form-surface){width:var(--icon-card);height:var(--icon-card)}.active-check[aria-pressed=true]{color:var(--analytics-records)}.active-footer{display:grid;gap:var(--space-related)}.active-timer output{display:block}.active-status:empty{display:none}.active-status{font:var(--type-caption);color:var(--destructive-ink)}.active-add{flex-wrap:wrap}.active-add input{max-width:100%;font:var(--type-secondary);min-height:var(--target)}
+#active-paper{position:fixed;margin:0;border:0;max-width:none;max-height:none;min-width:0;min-height:0;background:var(--canvas);color:var(--ink);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:var(--space-associated);padding:var(--space-associated)}#active-paper:not([open]){display:none}#active-paper::backdrop{background:color-mix(in srgb,var(--canvas) 80%,transparent)}#shell[data-active-workout]>:is(header,nav,#scroll){visibility:hidden}.active-header,.active-exercise-bar,.active-timer,.active-add{display:flex;align-items:center;gap:var(--space-associated);min-width:0}.active-header>div,.active-exercise-bar h3,.active-timer>div,.active-add>input{flex:1;min-width:0}.active-header h2,.active-exercise-bar h3{margin:0;overflow-wrap:anywhere}.active-header output,.active-timer output{font-variant-numeric:tabular-nums}.active-header small,.active-body small,.active-timer small{font:var(--type-caption);color:var(--muted)}.active-body{min-height:0;overflow:auto;scrollbar-width:none}.active-table{display:grid;grid-template-columns:var(--target) minmax(40px,1fr) minmax(44px,1fr) minmax(44px,1fr) var(--target);gap:var(--space-related);align-items:center;text-align:center}.active-field{min-height:var(--target);min-width:0;display:grid;place-items:center}.active-field input{width:100%;min-width:0;text-align:center;border:0;background:transparent;font:var(--type-secondary);padding:0}.active-check{width:var(--target);height:var(--target);min-height:var(--target);display:grid;place-items:center}.active-check svg:not(.form-surface),.active-exercise-bar svg:not(.form-surface){width:var(--icon-card);height:var(--icon-card)}.active-check[aria-pressed=true]{color:var(--success-ink)}.active-footer{display:grid;gap:var(--space-related)}.active-timer output{display:block}.active-status:empty{display:none}.active-status{font:var(--type-caption);color:var(--destructive-ink)}.active-add{flex-wrap:wrap}.active-add input{max-width:100%;font:var(--type-secondary);min-height:var(--target)}
 
 /* Training: one component{gap:var(--space-related);container-type:inline-size}
 
@@ -356,7 +356,7 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 .history-stats>div{display:grid;gap:var(--space-related);min-width:0}
 .history-stats small{font:var(--type-caption)}
 .history-stats strong{font:var(--type-secondary);font-weight:600;overflow-wrap:anywhere}
-.history-records{color:var(--analytics-records)}
+.history-records{color:var(--success-ink);font-weight:600}
 .history-detail{display:flex;flex-direction:column;gap:var(--space-content);padding-top:var(--space-associated);border-top:var(--outline-width) solid var(--line)}
 .history-exercise{display:grid;gap:var(--space-related);min-width:0}
 .history-exercise-name{display:flex;align-items:center;gap:var(--space-associated);margin:0;font-weight:500;overflow-wrap:anywhere}
@@ -372,7 +372,7 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 .active-exercise-bar>.active-remove{color:var(--destructive-ink)}
 .active-set{min-height:var(--target);min-width:var(--target);font:var(--type-secondary);font-weight:600;font-variant-numeric:tabular-nums}
 .active-field input::placeholder{color:var(--muted);opacity:.7}
-.active-field[data-done=true] input{color:var(--analytics-records);font-weight:600}
+.active-field[data-done=true] input{color:var(--success-ink);font-weight:600}
 .active-note{white-space:pre-line;overflow-wrap:anywhere}
 .active-add-set{min-height:var(--target);width:100%;font:var(--type-secondary);font-weight:500}
 .active-empty{text-align:center;padding:var(--space-section) 0}
@@ -395,7 +395,7 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 .summary-stats strong{font:var(--type-large-title);overflow-wrap:anywhere}
 .summary-list{display:flex;flex-direction:column;overflow-wrap:anywhere}
 .summary-list h3+small,.summary-list small+h3{margin-top:var(--space-related)}
-.summary-list .summary-record{color:var(--analytics-records)}
+.summary-list .summary-record{color:var(--success-ink)}
 #workout-summary>[data-summary-done]{margin-top:auto;flex:none}
 
 /* Build 225 — header action remains interactive above the glass scroll overlay */
@@ -499,9 +499,8 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 .progress-mover{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-related) var(--space-content);padding:var(--space-associated) 0;border-bottom:var(--outline-width) solid var(--line)}
 .progress-mover:last-child{border-bottom:0;padding-bottom:0}.progress-mover>span:first-child{overflow-wrap:anywhere}
 .progress-mover-change{font:var(--type-secondary);font-weight:600;color:var(--muted);text-align:right}
-:root:not([data-theme=obsidian]) .progress-mover-change.up{color:#248a3d}
+:root:not([data-theme=obsidian]) .progress-mover-change.up{color:var(--success-ink)}
 :root:not([data-theme=obsidian]) .progress-mover-change.down{color:var(--destructive-ink)}
-:root[data-appearance=dark]:not([data-theme=obsidian]) .progress-mover-change.up{color:#30d158}
 .progress-mover-track{height:6px;border-radius:3px;background:var(--selected);overflow:hidden}
 .progress-mover-bar{display:block;height:100%;border-radius:3px;background:var(--analytics-strength)}
 .progress-mover-bar.down{background:var(--destructive-ink)}
@@ -520,3 +519,44 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 #split-legend li>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
 .split-dot{width:10px;height:10px;border-radius:50%;flex:none}
 :root[data-theme=obsidian] .calendar-day.trained,:root[data-theme=obsidian] .today-week-day.trained .today-week-mark{background:var(--ink)}
+
+/* Build 237 History: summary tiles, weekly groups, one-line workout rows */
+.history-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-associated)}
+.history-summary-tile{display:grid;gap:2px;min-width:0;padding:var(--space-content) var(--inset)}
+.history-summary-tile small{color:var(--muted)}.history-summary-tile strong{overflow-wrap:anywhere}
+.history-card{gap:var(--space-related)}
+.history-heading{flex:1;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:var(--space-associated)}
+.history-heading .history-when{white-space:nowrap}
+@container (max-width:360px){.history-heading{grid-template-columns:minmax(0,1fr)}.history-heading .history-when{white-space:normal}}
+.history-line{margin:0;color:var(--muted);overflow-wrap:anywhere}
+.history-month{font:var(--type-caption)}
+
+/* Build 237 Workouts: compact routine cards, round Start, links as tiles */
+.routine-card>.routine-actions{display:flex;align-items:center;gap:var(--space-content)}
+.routine-card>.routine-actions>.routine-counts{flex:1}
+.routine-card .routine-start[data-surface=circle]{flex:none}
+.routine-card .routine-start[data-surface=button]{flex:none;height:var(--standard);padding:0 var(--space-padding);gap:var(--space-related)}
+.routine-start[data-surface=circle][data-variant=secondary]{color:var(--focus-color)}
+.routine-today-tag{display:inline-block;margin-left:var(--space-associated);padding:2px var(--space-associated);border-radius:8px;background:color-mix(in srgb,var(--focus-color) 12%,transparent);color:var(--primary-fill);font:var(--type-micro);font-weight:600;vertical-align:middle}
+:root[data-theme=obsidian] .routine-today-tag{background:var(--selected);color:var(--ink)}
+.workouts-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-associated)}
+.workouts-link{display:grid;align-content:start;gap:var(--space-related);min-width:0;min-height:var(--target);text-align:left;font:inherit;color:inherit;border:0;background:none}
+.workouts-link>*{overflow-wrap:anywhere}.workouts-link small{color:var(--muted)}
+@container (max-width:340px){.workouts-links{grid-template-columns:minmax(0,1fr)}}
+
+/* Build 237 Profile: header card, captioned groups */
+.profile-card{display:flex;align-items:center;gap:var(--space-padding);width:100%;min-height:var(--target);text-align:left;font:inherit;color:inherit;border:0;background:none}
+.profile-avatar{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:50%;background:var(--selected);color:var(--muted);font:var(--type-large-title)}
+.profile-avatar:empty::before{content:"";width:24px;height:24px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='5'/%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='5'/%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3C/svg%3E") center/contain no-repeat}
+.profile-text{display:grid;gap:2px;flex:1;min-width:0}.profile-text>*{overflow-wrap:anywhere}.profile-text small{color:var(--muted)}
+.profile-card>svg:not(.form-surface){width:var(--icon-card);height:var(--icon-card);flex:none;color:var(--muted)}
+.settings-caption{margin:var(--space-section) 4px var(--space-associated);color:var(--muted);font-weight:400}
+.settings-caption+.settings-group[data-surface=card]{margin-top:0}
+[data-page=Profile] .settings-group[data-surface=card]+.settings-group[data-surface=card]{margin-top:var(--space-content)}
+.settings-note{margin:0 4px;color:var(--muted)}
+
+/* Build 237: back actions are plain leading links, not full-width capsules */
+[data-back],#history-back,#exercise-library-back,#exercise-detail-back{align-self:flex-start;justify-self:start;width:auto;min-height:var(--target);padding:0 var(--space-related);margin-left:calc(var(--space-related) * -1);background:none;border:0;color:var(--focus-color);font:var(--type-secondary);font-weight:500}
+
+/* Build 237: text-safe success color (records green fails 4.5:1 as text on light surfaces) */
+:root{--success-ink:#248a3d}:root[data-appearance=dark]{--success-ink:#30d158}:root[data-theme=obsidian]{--success-ink:var(--ink)}

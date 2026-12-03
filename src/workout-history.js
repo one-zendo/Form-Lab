@@ -60,6 +60,26 @@
     return groups;
   }
 
+  // Build 237: Monday-first weeks, newest first, with workout count and total minutes.
+  function groupByWeek(workouts, now = new Date()) {
+    const monday = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; };
+    const current = monday(now).getTime(), short = d => d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+    const groups = [];
+    for (const w of workouts.filter(w => Number.isFinite(time(w))).sort((a, b) => time(b) - time(a))) {
+      const start = monday(time(w)), key = start.getTime();
+      if (groups.at(-1)?.key !== key) {
+        const end = new Date(start); end.setDate(end.getDate() + 6);
+        const label = key === current ? 'This week' : key === current - 7 * 86400000 ? 'Last week' :
+          short(start) + ' – ' + (end.getMonth() === start.getMonth() ? end.getDate() : short(end)) + (start.getFullYear() !== new Date(now).getFullYear() ? ', ' + start.getFullYear() : '');
+        groups.push({key, label, workouts: [], minutes: 0});
+      }
+      const g = groups.at(-1), m = (Date.parse(w.end_time) - time(w)) / 60000;
+      g.workouts.push(w);
+      if (Number.isFinite(m) && m > 0) g.minutes += m;
+    }
+    return groups;
+  }
+
   // Storage transaction: delete exactly one recorded workout; routines and other records are preserved.
   function deleteWorkout({storage, key, fallback, valid, original}) {
     const raw = storage.getItem(key), data = raw === null ? fallback() : JSON.parse(raw);
@@ -138,7 +158,7 @@
   }
   const kg = v => Math.round(v).toLocaleString('en-US') + ' kg';
 
-  const api = {estimate, summarize, groupByMonth, deleteWorkout, updateWorkout, validCorrection, saveAsRoutine, duration, kg};
+  const api = {estimate, summarize, groupByMonth, groupByWeek, deleteWorkout, updateWorkout, validCorrection, saveAsRoutine, duration, kg};
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
 
   // ---------- History page UI ----------
@@ -348,27 +368,22 @@
       const heading = node('span', undefined, 'history-heading');
       const title = node('h3', FormMuscles.cleanTitle(w.title) || 'Workout');
       title.dataset.type = 'card-title';
-      const when = node('small', date.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'}) +
-        ' · ' + date.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'}));
+      const when = node('small', date.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'}), 'history-when');
+      when.title = date.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'});
       when.dataset.type = 'caption';
       heading.append(title, when);
       toggle.append(heading, FormIcons.create(open.has(w.id) ? 'chevron-up' : 'chevron-down'));
-      toggle.setAttribute('aria-label', (open.has(w.id) ? 'Collapse ' : 'Expand ') + (FormMuscles.cleanTitle(w.title) || 'workout') + ', ' + when.textContent);
+      toggle.setAttribute('aria-label', (open.has(w.id) ? 'Collapse ' : 'Expand ') + (FormMuscles.cleanTitle(w.title) || 'workout') + ', ' + when.textContent + ' ' + when.title);
       toggle.onclick = () => { open.has(w.id) ? open.delete(w.id) : open.add(w.id); render(w.id); };
-      const stats = node('div', undefined, 'history-stats');
-      for (const [label, value] of [['Duration', duration(s.duration)], ['Volume', FormPrefs.vol(s.volume)], ['Sets', String(s.sets)]]) {
-        const cell = node('div');
-        const v = node('strong', value);
-        v.dataset.numerals = 'tabular';
-        cell.append(node('small', label), v);
-        stats.append(cell);
-      }
-      article.append(toggle, stats);
+      const line = node('p', undefined, 'history-line');
+      line.dataset.type = 'caption';
+      line.dataset.numerals = 'tabular';
+      line.append(document.createTextNode([duration(s.duration), FormPrefs.vol(s.volume), s.sets + (s.sets === 1 ? ' set' : ' sets')].join(' · ')));
       if (s.records.length) {
-        const pr = node('small', s.records.length + (s.records.length === 1 ? ' personal record' : ' personal records'), 'history-records');
-        pr.dataset.type = 'caption';
-        article.append(pr);
+        const pr = node('span', s.records.length + (s.records.length === 1 ? ' record' : ' records'), 'history-records');
+        line.append(document.createTextNode(' · '), pr);
       }
+      article.append(toggle, line);
       if (open.has(w.id)) article.append(detail(w));
       return article;
     }
@@ -388,10 +403,22 @@
         list.replaceChildren(empty);
         return;
       }
-      const children = [];
-      for (const group of groupByMonth(workouts)) {
-        const h = node('h2', group.label + ' · ' + group.workouts.length, 'history-month');
-        h.dataset.type = 'secondary';
+      const children = [], now = new Date(), first = Math.min(...workouts.map(time).filter(Number.isFinite));
+      const recent = workouts.filter(w => time(w) >= +now - 28 * 86400000 && time(w) <= +now).length;
+      const summary = node('div', undefined, 'history-summary');
+      for (const [label, value] of [['Workouts', String(workouts.length)], ['Since', new Date(first).toLocaleDateString('en-US', {month: 'short', day: 'numeric', ...(new Date(first).getFullYear() !== now.getFullYear() ? {year: 'numeric'} : {})})], ['Last 28 days', String(recent)]]) {
+        const tile = node('div', undefined, 'history-summary-tile');
+        tile.dataset.surface = 'card';
+        const a = node('small', label); a.dataset.type = 'caption';
+        const b = node('strong', value); b.dataset.type = 'large-title'; b.dataset.numerals = 'tabular';
+        tile.append(a, b);
+        summary.append(tile);
+      }
+      children.push(summary);
+      for (const group of groupByWeek(workouts, now)) {
+        const n = group.workouts.length;
+        const h = node('h2', group.label + ' · ' + n + (n === 1 ? ' workout' : ' workouts') + (group.minutes ? ' · ' + duration(group.minutes * 60000) : ''), 'history-month');
+        h.dataset.type = 'caption';
         children.push(h, ...group.workouts.map(w => {
           const c = card(w, workouts);
           c.dataset.workoutId = w.id;
