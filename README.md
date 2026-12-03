@@ -1,5 +1,5 @@
 # FORM Lab
-Diagnostic Build 237. [Live site](https://one-zendo.github.io/Form-Lab/). Read DESIGN.md (design authority), AGENTS.md and ARCHITECTURE.md (module ownership map at the top) before editing. Physical device acceptance pending.
+Build 238 (production). [Live site](https://one-zendo.github.io/Form-Lab/). Read DESIGN.md (design authority), AGENTS.md and ARCHITECTURE.md (module ownership map at the top) before editing. Physical device acceptance pending.
 
 ## What works
 - **Progress (home)** — Today card (resume, routine scheduled today by weekday name or least recently done, last workout, first-use state); rolling Last 7 days (workouts, volume, sets, time vs the 7 days before); strength movers (e1RM, 6 weeks); consistency calendar; 28-day training split. All from recorded workouts.
@@ -7,7 +7,7 @@ Diagnostic Build 237. [Live site](https://one-zendo.github.io/Form-Lab/). Read D
 - **Active workout** — start a routine, an empty workout or Repeat a past one; previous-performance and target placeholders; weight/reps, timed (seconds) and distance sets; set types; add/remove/reorder/replace exercises and sets; rest timer (±15 s, skip, end alert); pause; minimize/resume; reload recovery; screen wake lock; finish confirmation and summary.
 - **Exercise library and picker** — your own exercises first (offline), ExerciseDB catalog search/filters/details/media online, custom exercises.
 - **History** — month-grouped sessions, detail, Edit (corrections recalculate Progress), Repeat, Save as routine, Delete.
-- **Profile** — Username; Units (kg/lb); Rest timer (default, alert, keep screen on); Data & backup (export, restore, undo); Theme; Diagnostics; About (version, privacy, platform limits).
+- **Profile** — Username; Units (kg/lb); Rest timer (default, alert, keep screen on); Data & backup (export, restore, undo); Theme; About (version, privacy, platform limits).
 - **Offline** — opens and records workouts without a connection after the first visit.
 
 ## Not available (by platform or scope)

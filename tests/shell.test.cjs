@@ -2,7 +2,7 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');
 const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');
 test('pages, destinations and subpage ownership',()=>{
- assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Progress','Workouts','Exercises','History','Profile','Data','Units','Rest timer','About','Theme','Username','Diagnostics']);
+ assert.deepEqual([...html.matchAll(/data-page="([^"]+)"/g)].map(m=>m[1]),['Progress','Workouts','Exercises','History','Profile','Data','Units','Rest timer','About','Theme','Username']);
  const nav=[...html.matchAll(/<button data-nav="([^"]+)"[^>]*aria-label="([^"]+)"/g)].map(m=>[m[1],m[2]]);
  assert.deepEqual(nav,[['Progress','Progress'],['Workouts','Workouts'],['Profile','Profile']]);
  assert.equal((html.match(/class="nav-label" aria-hidden="true"/g)||[]).length,3);
@@ -16,7 +16,7 @@ test('build marker, asset versions and release manifest agree',()=>{
  const versions=new Set([...html.matchAll(/\?v=(\d+)/g)].map(m=>m[1]));
  assert.deepEqual([...versions],[build]);
  assert.equal(JSON.parse(fs.readFileSync('version.json','utf8')).build,Number(build));
- assert.match(html,new RegExp('Build '+build+' · Unknown'));
+ assert.doesNotMatch(html,/· Unknown|id="headline-build"/);
  for(const m of html.matchAll(/<script src="([^"?]+)\?v=/g))assert.ok(fs.existsSync(m[1]),m[1]);
 });
 test('headline keeps natural casing and the header action stays reachable above the glass overlay',()=>{

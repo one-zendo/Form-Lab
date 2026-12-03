@@ -806,3 +806,6 @@ Owner-approved polish from the canvas. Workouts: compact routine cards with last
 
 ## Layout reference re-pinned (Build 237)
 Layout gate run 47027778766: the only differences in all ten configurations and both engines were the intentional Workouts changes (#routine-grid height and the round .routine-start position/size; routine preview pencil y in landscape profiles). Progress, Digital Paper and Active Workout captures matched the Build 236 reference within 1 CSS px. Quality 47027778637 green in Chromium and WebKit; Pages 47027776010 deployed.
+
+## Build 238 — production release
+Removed the headline build/profile marker, the Diagnostics page and Profile row, src/diagnostics.js, the #overlay guide layer and their CSS; tools/bump-build.sh no longer rewrites a headline label. About shows the build. Release manifest series unchanged (update polling compatibility). Tests updated: shell page list and build marker checks, reset checks for the removed label/overlay. Verification (local): unit 89/89; Chromium browser 89/89 across all ten configurations; WebKit and layout gate by CI. Open owner decision: viewport zoom (disabled since Build 125).

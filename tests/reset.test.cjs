@@ -55,7 +55,6 @@ test('shared component dimensions and independent compact hit targets',()=>{
  assert.equal(rule('[data-surface=input]'),'min-height:var(--input);min-width:var(--target)');
  assert.match(rule('.input-wrap input'),/min-height:var\(--input\)/);
  assert.match(rule('.settings-row'),/min-height:var\(--large\)/);
- assert.match(rule('.diagnostic-switch'),/width:var\(--target\);height:var\(--target\)/);
  assert.equal(rule('[data-surface=card]:not(nav),[data-surface=settings]'),'padding:var(--inset)');
  assert.ok(![...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].some(m=>m[1].trim()==='.progress-segments button'&&/height|width|padding/.test(m[2])));
  const js=fs.readFileSync('src/corners.js','utf8');
@@ -142,10 +141,10 @@ test('shared review metadata follows existing detector across all ten configurat
  assert.equal(H.reviewLabel(161,H.detect(...size,angle)),'Build 161 · '+id+' '+env);
  }
  for(const h of [null,undefined,H.detect(1,1,0),{id:'FP',env:'Unknown'},{id:'Unknown',env:'Safari'},{id:'toString',env:'Native'}])assert.equal(H.reviewLabel(161,h),'Build 161 · Unknown');
- assert.equal((html.match(/id="headline-build"/g)||[]).length,1);
+ assert.equal((html.match(/id="headline-build"/g)||[]).length,0);
  const app=fs.readFileSync('src/app.js','utf8');
  assert.match(app,/const build=document\.querySelector\('meta\[name="form-build"\]'\)\.content/);
- assert.match(app,/function refresh\(\)\{hardware=Hardware\.read\(\);Layout\.apply\(hardware\);const label=Hardware\.reviewLabel\(build,hardware\);if\(\$\('headline-build'\)\.textContent!==label\)\$\('headline-build'\)\.textContent=label;/);
+ assert.match(app,/function refresh\(\)\{hardware=Hardware\.read\(\);Layout\.apply\(hardware\);dispatchEvent/);assert.doesNotMatch(app,/reviewLabel/);
  assert.match(app,/addEventListener\('resize',refresh\)/);
  assert.match(app,/visualViewport\?\.addEventListener\('resize',refresh\)/);
  assert.match(app,/orientation\?\.addEventListener\('change',refresh\)/);
@@ -186,9 +185,9 @@ test('portrait navigation meets safe bottom without changing rail or landscape a
 
 test('adaptive Glass Rim uses shared outline width and all navigation orientations',()=>{assert.ok(css.includes('--glass-rim:rgba(100,100,115,.27)'));assert.ok(css.includes('--glass-rim:rgba(255,255,255,.30)'));assert.ok(css.includes('#shell>nav[data-glass-clip=true]>.form-surface>path{fill:transparent;stroke:var(--glass-rim)}'));assert.ok(css.includes('stroke-width:var(--outline-width)'));assert.ok(css.includes('linear-gradient(180deg,var(--glass-rim-light),transparent 4px)'));assert.ok(css.includes('#shell>nav[data-glass-clip=true]>.form-surface>path{fill:var(--surface);stroke:var(--outline)}'));});
 
-test('Progress date is a single muted caption sharing the first-line axis',()=>{const app=fs.readFileSync('src/app.js','utf8');assert.ok(html.includes('<div id="progress-date"><time id="date-value"></time></div>'));assert.ok(app.includes("weekday:'short',month:'short',day:'numeric'"));assert.ok(!app.includes("$('weekday')"));assert.ok(css.includes("#progress-date{text-align:right;white-space:nowrap;color:var(--muted);margin-left:var(--space-associated);align-self:first baseline}"));assert.ok(css.includes('#progress-date,#name-status,[data-type=caption]{font:var(--type-caption)}'));assert.ok(css.includes('.headline-build{display:inline-block;color:var(--muted);white-space:nowrap;vertical-align:baseline}'));});
+test('Progress date is a single muted caption sharing the first-line axis',()=>{const app=fs.readFileSync('src/app.js','utf8');assert.ok(html.includes('<div id="progress-date"><time id="date-value"></time></div>'));assert.ok(app.includes("weekday:'short',month:'short',day:'numeric'"));assert.ok(!app.includes("$('weekday')"));assert.ok(css.includes("#progress-date{text-align:right;white-space:nowrap;color:var(--muted);margin-left:var(--space-associated);align-self:first baseline}"));assert.ok(css.includes('#progress-date,#name-status,[data-type=caption]{font:var(--type-caption)}'));assert.ok(!css.includes('.headline-build'));});
 
-test('FL1 Safari camera protection and diagnostic alignment',()=>{const H=require('../src/hardware.js'),L=require('../src/layout.js');assert.deepEqual(H.refs.FL1.offset,[84,0]);assert.deepEqual(H.refs.FL1.camera,[48,48]);assert.deepEqual(H.refs.FL1.safari,[594,466]);assert.equal(L.resolve('FL1','Native').top,76);assert.ok(!css.includes('#shell[data-profile=FL1][data-env=Safari] .headline-row'));assert.equal(L.resolve('FL1','Safari').top+22,H.refs.FL1.camera[1]);assert.equal(H.refs.FL1.offset[0]+L.resolve('FL1','Safari').margin,92);const d=fs.readFileSync('src/diagnostics.js','utf8');assert.ok(d.includes('x:b.x-bounds.x,y:b.y-bounds.y'));assert.ok(d.includes('new ResizeObserver(schedule)'));});
+test('FL1 Safari camera protection and production without diagnostics',()=>{const H=require('../src/hardware.js'),L=require('../src/layout.js');assert.deepEqual(H.refs.FL1.offset,[84,0]);assert.deepEqual(H.refs.FL1.camera,[48,48]);assert.deepEqual(H.refs.FL1.safari,[594,466]);assert.equal(L.resolve('FL1','Native').top,76);assert.ok(!css.includes('#shell[data-profile=FL1][data-env=Safari] .headline-row'));assert.equal(L.resolve('FL1','Safari').top+22,H.refs.FL1.camera[1]);assert.equal(H.refs.FL1.offset[0]+L.resolve('FL1','Safari').margin,92);assert.ok(!fs.existsSync('src/diagnostics.js'),'production build ships no diagnostic overlay');});
 
 test('Workouts inherits shared surfaces and adaptive routine layout',()=>{assert.match(html,/id="workout-empty" data-surface="button" data-variant="secondary" type="button" disabled/);assert.match(html,/id="routine-grid"/);assert.match(css,/#routine-grid\{display:grid/);assert.match(css,/#routine-grid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);assert.match(fs.readFileSync('src/history.js','utf8'),/data\.routines/);});
 
