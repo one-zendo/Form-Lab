@@ -47,6 +47,11 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
             assert.ok(Number.isSafeInteger(set.reps));
             assert.ok(session.restUntil > Date.now() - 5000);
             assert.match(await paper.locator('.active-timer output').textContent(), /^\d+:\d\d$/);
+            assert.equal(await paper.locator('.active-timer').getAttribute('data-state'), 'resting');
+            assert.match(await paper.locator('.active-timer-label').textContent(), /^Rest · next: .+ set \d+$/);
+            assert.ok(await paper.getByRole('button', {name: 'Skip rest'}).isVisible());
+            const fill = await paper.locator('.active-timer-bar>span').evaluate(e => e.getBoundingClientRect().width / e.parentElement.getBoundingClientRect().width);
+            assert.ok(fill > 0.5 && fill <= 1, 'rest bar drains from full');
             await paper.getByRole('button', {name: 'Minimize workout'}).click();
             await paper.waitFor({state: 'hidden'});
             assert.match(await page.locator('#workout-empty').textContent(), /Resume workout/);
@@ -183,6 +188,8 @@ for (const [name, engine] of Object.entries({chromium, webkit})) {
           await paper.getByRole('button', {name: 'Extend rest by 15 seconds'}).click();
           await paper.getByRole('button', {name: 'Pause workout'}).click();
           await paper.getByRole('button', {name: 'Resume workout'}).waitFor();
+          assert.equal(await paper.locator('.active-timer').getAttribute('data-state'), 'paused');
+          assert.ok(await paper.getByRole('button', {name: 'Skip rest'}).isHidden());
           assert.equal(await paper.getByLabel('Zercher test lift set 1 Weight').isDisabled(), true);
           await paper.getByRole('button', {name: 'Resume workout'}).click();
           await paper.getByRole('button', {name: 'Discard workout'}).click();

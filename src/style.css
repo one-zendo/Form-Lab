@@ -316,7 +316,7 @@ nav[data-touch=true] #nav-indicator>.form-surface>path{filter:drop-shadow(0 2px 
 .routine-header-controls{flex:none;display:flex;align-items:center}.routine-open{flex:1}
 
 /* Build 198: active workout paper, shared surfaces and safe-area layout. */
-#active-paper{position:fixed;margin:0;border:0;max-width:none;max-height:none;min-width:0;min-height:0;background:var(--canvas);color:var(--ink);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:var(--space-associated);padding:var(--space-associated)}#active-paper:not([open]){display:none}#active-paper::backdrop{background:color-mix(in srgb,var(--canvas) 80%,transparent)}#shell[data-active-workout]>:is(header,nav,#scroll){visibility:hidden}.active-header,.active-exercise-bar,.active-timer,.active-add{display:flex;align-items:center;gap:var(--space-associated);min-width:0}.active-header>div,.active-exercise-bar h3,.active-timer>div,.active-add>input{flex:1;min-width:0}.active-header h2,.active-exercise-bar h3{margin:0;overflow-wrap:anywhere}.active-header output,.active-timer output{font-variant-numeric:tabular-nums}.active-header small,.active-body small,.active-timer small{font:var(--type-caption);color:var(--muted)}.active-body{min-height:0;overflow:auto;scrollbar-width:none}.active-table{display:grid;grid-template-columns:var(--target) minmax(40px,1fr) minmax(44px,1fr) minmax(44px,1fr) var(--target);gap:var(--space-related);align-items:center;text-align:center}.active-field{min-height:var(--target);min-width:0;display:grid;place-items:center}.active-field input{width:100%;min-width:0;text-align:center;border:0;background:transparent;font:var(--type-secondary);padding:0}.active-check{width:var(--target);height:var(--target);min-height:var(--target);display:grid;place-items:center}.active-check svg:not(.form-surface),.active-exercise-bar svg:not(.form-surface){width:var(--icon-card);height:var(--icon-card)}.active-check[aria-pressed=true]{color:var(--success-ink)}.active-footer{display:grid;gap:var(--space-related)}.active-timer output{display:block}.active-status:empty{display:none}.active-status{font:var(--type-caption);color:var(--destructive-ink)}.active-add{flex-wrap:wrap}.active-add input{max-width:100%;font:var(--type-secondary);min-height:var(--target)}
+#active-paper{position:fixed;margin:0;border:0;max-width:none;max-height:none;min-width:0;min-height:0;background:var(--canvas);color:var(--ink);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:var(--space-associated);padding:var(--space-associated)}#active-paper:not([open]){display:none}#active-paper::backdrop{background:color-mix(in srgb,var(--canvas) 80%,transparent)}#shell[data-active-workout]>:is(header,nav,#scroll){visibility:hidden}.active-header,.active-exercise-bar,.active-add{display:flex;align-items:center;gap:var(--space-associated);min-width:0}.active-header>div,.active-exercise-bar h3,.active-add>input{flex:1;min-width:0}.active-header h2,.active-exercise-bar h3{margin:0;overflow-wrap:anywhere}.active-header output,.active-timer output{font-variant-numeric:tabular-nums}.active-header small,.active-body small,.active-timer small{font:var(--type-caption);color:var(--muted)}.active-body{min-height:0;overflow:auto;scrollbar-width:none}.active-table{display:grid;grid-template-columns:var(--target) minmax(40px,1fr) minmax(44px,1fr) minmax(44px,1fr) var(--target);gap:var(--space-related);align-items:center;text-align:center}.active-field{min-height:var(--target);min-width:0;display:grid;place-items:center}.active-field input{width:100%;min-width:0;text-align:center;border:0;background:transparent;font:var(--type-secondary);padding:0}.active-check{width:var(--target);height:var(--target);min-height:var(--target);display:grid;place-items:center}.active-check svg:not(.form-surface),.active-exercise-bar svg:not(.form-surface){width:var(--icon-card);height:var(--icon-card)}.active-check[aria-pressed=true]{color:var(--success-ink)}.active-footer{display:grid;gap:var(--space-related)}.active-timer output{display:block}.active-status:empty{display:none}.active-status{font:var(--type-caption);color:var(--destructive-ink)}.active-add{flex-wrap:wrap}.active-add input{max-width:100%;font:var(--type-secondary);min-height:var(--target)}
 
 /* Training: one component{gap:var(--space-related);container-type:inline-size}
 
@@ -378,10 +378,10 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 .active-body>[data-surface=button]{width:100%;margin-top:var(--space-associated)}
 .active-body>article+article{margin-top:var(--space-associated)}
 .active-timer{position:relative}
-.active-timer>button{min-width:var(--target);min-height:var(--target);padding:0 var(--space-related);font:var(--type-secondary);font-weight:500;font-variant-numeric:tabular-nums;flex:none}
+
 .active-timer output{font:var(--type-card-title);font-variant-numeric:tabular-nums}
 .active-timer[data-resting=true] output{color:var(--focus-color)}
-.active-timer[data-resting=false]>button:is(:nth-of-type(1),:nth-of-type(2),:nth-of-type(3)){visibility:hidden}
+
 .active-discard{min-height:var(--target);color:var(--destructive-ink);font:var(--type-secondary)}
 #workout-summary{position:fixed;margin:0;border:0;max-width:none;max-height:none;min-width:0;min-height:0;background:var(--canvas);color:var(--ink);overflow:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:var(--space-content);padding:var(--space-padding)}
 #workout-summary:not([open]){display:none}
@@ -559,3 +559,24 @@ button.library-row{width:100%;text-align:left;justify-content:flex-start;font:va
 
 /* Build 237: text-safe success color (records green fails 4.5:1 as text on light surfaces) */
 :root{--success-ink:#248a3d}:root[data-appearance=dark]{--success-ink:#30d158}:root[data-theme=obsidian]{--success-ink:var(--ink)}
+
+/* Build 239 rest timer bar */
+.active-timer{display:grid;gap:var(--space-content);min-width:0}
+.active-timer-top{display:flex;align-items:center;gap:var(--space-content);min-width:0}
+.active-timer-info{flex:1;min-width:0;display:grid}
+.active-timer-label{overflow-wrap:anywhere}
+.active-timer[data-state=resting] output{font:var(--type-display-metric);font-variant-numeric:tabular-nums;color:var(--focus-color)}
+.active-timer[data-state=paused] output{font:var(--type-display-metric);font-variant-numeric:tabular-nums;color:var(--muted)}
+.active-timer[data-state=ready] .active-timer-info{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:var(--space-associated)}
+.active-timer[data-state=ready] output{order:-1;font:var(--type-card-title)}
+.active-timer-pause{flex:none}
+.active-timer-pause[data-surface=button]{height:var(--standard);padding:0 var(--space-padding);gap:var(--space-related);display:inline-flex;align-items:center}
+.active-timer-pause svg:not(.form-surface){width:var(--icon-card);height:var(--icon-card)}
+.active-timer-bar{height:6px;border-radius:3px;background:var(--selected);overflow:hidden}
+.active-timer-bar>span{display:block;height:100%;width:calc(var(--rest-progress,0) * 100%);border-radius:3px;background:var(--analytics-volume);transition:width 1s linear}
+.active-timer[data-state=paused] .active-timer-bar>span{background:var(--muted);transition:none}
+.active-timer-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-associated)}
+.active-timer-controls>button{min-height:var(--target);font-variant-numeric:tabular-nums}
+.active-timer:is([data-state=ready],[data-state=paused]) .active-timer-controls,.active-timer[data-state=ready] .active-timer-bar{display:none}
+:root[data-theme=obsidian] .active-timer-bar>span{background:var(--ink)}
+@media (prefers-reduced-motion:reduce){.active-timer-bar>span{transition:none}}

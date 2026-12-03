@@ -222,8 +222,13 @@
       const remaining = s.pausedAt === null ? s.restUntil - now : s.restRemaining;
       const resting = remaining > 0;
       const timer = footer.querySelector('.active-timer');
+      const state = s.pausedAt !== null ? 'paused' : resting ? 'resting' : 'ready';
       timer.dataset.resting = String(resting);
-      timer.querySelector('output').textContent = resting ? clock(remaining) : s.pausedAt !== null ? 'Paused' : 'Ready';
+      if (timer.dataset.state !== state) { timer.dataset.state = state; requestAnimationFrame(() => dispatchEvent(new Event('labgeometry'))); }
+      timer.querySelector('output').textContent = resting ? clock(remaining) : state === 'paused' ? 'Paused' : 'Ready';
+      const label = timer.querySelector('.active-timer-label');
+      label.textContent = state === 'resting' ? ['Rest', label.dataset.next].filter(Boolean).join(' · ') :
+        state === 'paused' ? 'Paused · workout clock stopped' : 'Rest ' + label.dataset.rest + ' starts when you complete a set';
       const total = (s.restSeconds || 0) * 1000;
       timer.style.setProperty('--rest-progress', resting && total ? String(Math.min(1, remaining / total)) : '0');
     }
@@ -405,22 +410,40 @@
       add.dataset.activeFocus = 'add-exercise';
       body.append(add, FormExerciseCatalog.attribution());
 
+      // Build 239 rest timer bar: countdown + draining bar + −15s/+15s/Skip while resting; one line when ready; Resume when paused.
       const timer = node('div', undefined, 'active-timer');
       timer.dataset.surface = 'card';
       timer.dataset.padding = 'compact';
-      const info = node('div');
-      info.append(node('small', 'Rest timer'), node('output'));
+      timer.setAttribute('role', 'group');
+      timer.setAttribute('aria-label', 'Rest timer');
+      const next = s.exercises.flatMap(e => e.sets.map((t, j) => ({e, t, j}))).find(x => !x.t.completed);
+      const top = node('div', undefined, 'active-timer-top');
+      const info = node('div', undefined, 'active-timer-info');
+      const label = node('small', undefined, 'active-timer-label');
+      label.dataset.next = next ? 'next: ' + FormMuscles.cleanTitle(next.e.title) + ' set ' + (next.j + 1) : '';
+      label.dataset.rest = FormWorkoutHistory.duration((s.restSeconds || FormPrefs.get().restSeconds || 0) * 1000);
+      info.append(label, node('output'));
       info.querySelector('output').setAttribute('aria-live', 'off');
-      const less = button('−15s', () => send('restAdjust', {seconds: -15}));
-      less.setAttribute('aria-label', 'Shorten rest by 15 seconds');
-      const more = button('+15s', () => send('restAdjust', {seconds: 15}));
-      more.setAttribute('aria-label', 'Extend rest by 15 seconds');
-      const skip = button('Skip', () => send('skip'));
-      skip.setAttribute('aria-label', 'Skip rest');
-      const pause = button(paused ? 'Resume' : 'Pause', () => send(paused ? 'resume' : 'pause'));
+      const pause = button(paused ? 'Resume' : '', () => send(paused ? 'resume' : 'pause'), paused ? 'primary' : undefined);
+      if (!paused) { pause.dataset.surface = 'circle'; pause.dataset.variant = 'secondary'; }
+      pause.prepend(FormIcons.create(paused ? 'play' : 'pause'));
+      pause.className = 'active-timer-pause';
       pause.setAttribute('aria-label', paused ? 'Resume workout' : 'Pause workout');
+      top.append(info, pause);
+      const bar = node('div', undefined, 'active-timer-bar');
+      bar.setAttribute('aria-hidden', 'true');
+      bar.append(node('span'));
+      const controls = node('div', undefined, 'active-timer-controls');
+      const less = button('−15s', () => send('restAdjust', {seconds: -15}), 'secondary');
+      less.setAttribute('aria-label', 'Shorten rest by 15 seconds');
+      const more = button('+15s', () => send('restAdjust', {seconds: 15}), 'secondary');
+      more.setAttribute('aria-label', 'Extend rest by 15 seconds');
+      const skip = button('Skip', () => send('skip'), 'primary');
+      skip.setAttribute('aria-label', 'Skip rest');
+      controls.append(less, more, skip);
       for (const [b, id] of [[less, 'less'], [more, 'more'], [skip, 'skip'], [pause, 'pause']]) b.dataset.activeFocus = 'timer-' + id;
-      timer.append(info, less, more, skip, pause);
+      timer.dataset.state = paused ? 'paused' : 'ready';
+      timer.append(top, bar, controls);
       const discard = button('Discard workout', () => {
         if (confirm('Discard this workout? Logged sets will be lost.')) send('cancel');
       });

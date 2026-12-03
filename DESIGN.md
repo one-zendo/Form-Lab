@@ -557,3 +557,10 @@ From the approved canvas mockups, adapted where expansion requires each item to 
 
 ## Build 238 — Production release (owner-approved)
 The temporary diagnostic/review metadata is removed for production as Build 140/147 notes anticipated: no inline build marker or detected profile/environment in the shared headline (the title row keeps its calibrated axis, margins and wrapping rules), no Diagnostics page, Profile row, measurement overlay or visual guides. The build number is shown only in Profile › About (trailing value). Hardware detection, layout profiles and calibration are unchanged; Hardware.reviewLabel remains as a pure helper. The release manifest series name stays "form-diagnostic" so installed copies keep receiving updates. Viewport zoom remains disabled (Build 125) — still an open owner decision for production.
+
+## Build 239 — Rest timer bar (owner-approved)
+Supersedes the Build 224 single-row rest card. The Active Workout footer timer is a compact card with three states (data-state):
+- Resting: Caption "Rest · next: {exercise} set {n}", Display metric countdown in focus blue, 48 px circular secondary Pause icon trailing; a 6 px bar (selected track, volume-blue fill) whose width is remaining ÷ rest duration, draining linearly (no transition under reduced motion); a three-column row of standard buttons −15s, +15s (Secondary) and Skip (Primary).
+- Paused: Caption "Paused · workout clock stopped", muted Display metric (remaining rest or "Paused"), muted frozen bar, primary "Resume" button with play icon; adjust/skip hidden.
+- Ready: one line — Card title "Ready" with Caption "Rest {duration} starts when you complete a set" — and the circular Pause icon; no bar or adjust buttons.
+Obsidian renders the fill in ink. Lucide "pause" added to the icon set.

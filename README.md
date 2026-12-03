@@ -1,5 +1,5 @@
 # FORM Lab
-Build 238 (production). [Live site](https://one-zendo.github.io/Form-Lab/). Read DESIGN.md (design authority), AGENTS.md and ARCHITECTURE.md (module ownership map at the top) before editing. Physical device acceptance pending.
+Build 239 (production). [Live site](https://one-zendo.github.io/Form-Lab/). Read DESIGN.md (design authority), AGENTS.md and ARCHITECTURE.md (module ownership map at the top) before editing. Physical device acceptance pending.
 
 ## What works
 - **Progress (home)** — Today card (resume, routine scheduled today by weekday name or least recently done, last workout, first-use state); rolling Last 7 days (workouts, volume, sets, time vs the 7 days before); strength movers (e1RM, 6 weeks); consistency calendar; 28-day training split. All from recorded workouts.

@@ -809,3 +809,6 @@ Layout gate run 47027778766: the only differences in all ten configurations and 
 
 ## Build 238 — production release
 Removed the headline build/profile marker, the Diagnostics page and Profile row, src/diagnostics.js, the #overlay guide layer and their CSS; tools/bump-build.sh no longer rewrites a headline label. About shows the build. Release manifest series unchanged (update polling compatibility). Tests updated: shell page list and build marker checks, reset checks for the removed label/overlay. Verification (local): unit 89/89; Chromium browser 89/89 across all ten configurations; WebKit and layout gate by CI. Open owner decision: viewport zoom (disabled since Build 125).
+
+## Build 239 — rest timer bar
+Owner-approved redesign of the Active Workout rest timer: resting shows the next set, a large countdown, a draining progress bar and −15s/+15s/Skip (Skip primary) with Pause as a circular icon; paused greys the clock and bar and offers a primary Resume; ready collapses to a single line. Adds the Lucide pause icon. Active workout browser suite asserts resting/paused states, the next-set label and the draining bar. Verification (local): unit 89/89; Chromium browser 89/89 across all ten configurations; WebKit and layout gate by CI.
