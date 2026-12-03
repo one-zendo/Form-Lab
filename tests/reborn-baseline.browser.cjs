@@ -1,4 +1,4 @@
-// Clock is fixed at the protected reference capture time (run 46295504214; reference re-pinned to Build 236 run 47023336762 captured with the same fixed clock) so date-dependent analytics content
+// Clock is fixed at the protected reference capture time (run 46295504214; reference re-pinned to Build 237 run 47027778766 captured with the same fixed clock) so date-dependent analytics content
 // cannot change card heights between capture and comparison.
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
